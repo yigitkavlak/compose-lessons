@@ -148,6 +148,88 @@ fun WeightedWidth() {
 
 </details>
 
+<a id="lesson-07e"></a>
+
+## 07e · Verilen genişliğe göre yerleşim
+
+BoxWithConstraints, bu kutuya üst bileşenin verdiği boyut sınırlarını sunar. Örnekte 180 dp eşiği, içeriğin satır mı sütun mu olacağını belirler.
+
+[AvailableWidth.kt](../../app/src/main/java/dev/lessons/compose/layout/AvailableWidth.kt) · [07e ▶](../../.run/07e-AvailableWidth.run.xml)
+
+```kotlin
+@Composable
+fun AvailableWidth() {
+    var wide by remember { mutableStateOf(false) }
+    Column {
+        Button(onClick = { wide = !wide }) { Text("Toggle available width") }
+        BoxWithConstraints(Modifier.width(if (wide) 240.dp else 140.dp)) {
+            // maxWidth ekranın genişliği değil, üst bileşenin bu alana verdiği üst sınırdır.
+            if (maxWidth >= 180.dp) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text("Summary")
+                    Text("Wide")
+                }
+            } else {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Summary")
+                    Text("Compact")
+                }
+            }
+        }
+    }
+}
+```
+
+**Cihazda dene** — 320 dp genişliğinde bir önizlemede kutuyu 140 ve 240 dp arasında değiştir. İki etiketin birbirine göre konumuna bak.
+
+**Tahmin et** — Telefon dik konumda kalırken yerleşim değişebilir mi?
+
+<details>
+<summary>Cevabı ve gerekçesini göster</summary>
+
+Evet. Dar kutuda etiketler alt alta, geniş kutuda aynı satırda görünür. Üst bileşen 180 dp’den daha az yer veriyorsa iki ayarda da dar yerleşim kullanılır.
+
+</details>
+
+Koşul maxWidth değerini dp cinsinden okur. SpaceBetween satırdaki boşluğu iki etiket arasına dağıtır. spacedBy ise sütunda sabit bir dikey aralık bırakır. 07b dersinde hizalama, var olan kutu içindeki rozeti taşır. Burada ise bileşene gerçekten verilen alana göre yerleşimin kendisi değişir. Aynı kural bir panel içine yerleştirilen bileşen için de geçerlidir.
+
+<a id="lesson-07f"></a>
+
+## 07f · Boyut sınırlarının zincirde ilerleyişi
+
+Art arda iki size çağrısı, kare için farklı boyutlar ister. Dıştaki çağrı içtekinin alacağı sınırları belirler.
+
+[SizeConstraints.kt](../../app/src/main/java/dev/lessons/compose/layout/SizeConstraints.kt) · [07f ▶](../../.run/07f-SizeConstraints.run.xml)
+
+```kotlin
+@Composable
+fun SizeConstraints() {
+    var smallFirst by remember { mutableStateOf(false) }
+    val outer = if (smallFirst) 48.dp else 96.dp
+    val inner = if (smallFirst) 96.dp else 48.dp
+    Column {
+        Text("Outer: ${outer.value.toInt()} dp")
+        Text("Inner: ${inner.value.toInt()} dp")
+        // Dıştaki size, izin verilen boyutu sabitler. İçteki size bu sınırları devralır.
+        Box(Modifier.size(outer).size(inner).background(MaterialTheme.colorScheme.primary))
+        Button(onClick = { smallFirst = !smallFirst }) { Text("Swap sizes") }
+    }
+}
+```
+
+**Cihazda dene** — 96 ve 48 dp değerlerinin sırasını değiştir. Kareye bak ve zinciri soldan sağa izle.
+
+**Tahmin et** — Yeterli alan varken size(96.dp).size(48.dp) zincirindeki karenin kenarı kaç dp olur?
+
+<details>
+<summary>Cevabı ve gerekçesini göster</summary>
+
+96 dp. Dıştaki çağrı içeriye hem alt hem üst sınırı 96 dp olan bir aralık verir. Çağrıların sırası değişince kare 48 dp olur. Üst bileşenin daha küçük bir üst sınır vermesi sonucu değiştirebilir.
+
+</details>
+
+size, gelen sınırlar içinde bir boyut ister. sizeIn bir aralık belirtir. fillMaxWidth ise genişlik sınırlıysa kullanılabilir üst sınırı doldurur. requiredSize içeriği üst bileşenin beklediği alanın dışında ölçebilir. Böyle bir durumda taşan kısmın nasıl gösterileceğini de düşün. 07c dersinde aynı dıştan içe sırayı bu kez dokunma alanı için izle.
+
 <a id="lesson-07p"></a>
 
 ## 07p · Dar ekranda bilet seçici · başlangıç
@@ -204,6 +286,12 @@ fun TicketSolution() {
 Döndürdüğünde yine dört bilet ve 48 kredi görürsün. **Less** düğmesine bir kez basınca üç bilet kalır ve toplam 36 krediye düşer.
 
 </details>
+
+### Kaydırılabilir bir listede yüksekliği kim belirler?
+
+08a dersindeki `ProductList`, dikey kaydırılabilen ders ekranının içinde bir `LazyColumn` gösterir. Örnekte listeye verilen 240 dp yükseklik bir görüntüleme alanı tanımlar. Aynı yönde kaydırılan üst bileşen, alt öğesine sınırsız yükseklik verebilir. Böyle bir durumda iç listeye de sınırsız yükseklik bırakmak ölçüm hatasına yol açabilir. Tek bir akış istiyorsan başlığı ve ürünleri aynı `LazyColumn` içine koy. İki bağımsız alan istiyorsan iç listeye sonlu bir yükseklik ver. **Kontrol:** Parmağını ürünlerin üzerinde ve listenin dışında kaydır. İki hareket hangi alanı kaydırıyor?
+
+Boyutları yorumlarken birimi de kontrol et. `dp` ekran yoğunluğundan bağımsız boyut, `sp` kullanıcının yazı boyutu tercihini dikkate alan metin birimidir. 07d’de büyük yazı boyutu ve dar satırı birlikte dene. 10d’de özel yerleşim bloğunda okuduğun genişlikler ise pikseldir. [Kısıtlar ve Modifier sırası](https://developer.android.com/develop/ui/compose/layouts/constraints-modifiers)
 
 ### Bölüm ödevi
 

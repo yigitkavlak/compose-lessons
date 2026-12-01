@@ -584,6 +584,128 @@ private fun NameBadge(name: String, modifier: Modifier = Modifier) {
 @Composable
 private fun ThemeAndInputPreview() { ThemeAndInput() }
 </pre></details></article>
+<article id="06d"><small>JETPACK COMPOSE / 06d</small><h1>An observable collection</h1><p>A snapshot state list records structural changes. Both labels read the same list in composition.</p><h2>Predict</h2><p>Would remembering an ordinary MutableList make add observable?</p><aside>Add two members, then remove the last. Read the count and names after each tap.</aside><button onclick="runDemo('06d')">▶ Run on emulator</button> <a href="composelessons://lesson/06d">Open on Android</a><details><summary>Explain the result</summary><p>No. An ordinary list keeps the new element but has no snapshot write to notify these readers. Use a state list for in-place edits, or store an immutable list in state and assign a new list. The sequence here is 1, 2, 3, 2.</p></details><details><summary>ObservableList.kt · Full code</summary><pre>package dev.lessons.compose.state
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.tooling.preview.Preview
+
+@Preview(showBackground = true)
+@Composable
+fun ObservableList() {
+    val names = remember { mutableStateListOf(&quot;Ada&quot;) }
+    Column {
+        // size ve joinToString listeyi okur. Ekleme ve silmeler bu okumaları etkiler.
+        Text(&quot;Members: ${names.size}&quot;)
+        Text(names.joinToString())
+        Button(onClick = { names.add(&quot;Guest ${names.size}&quot;) }) { Text(&quot;Add member&quot;) }
+        Button(enabled = names.size &gt; 1, onClick = { names.removeAt(names.lastIndex) }) {
+            Text(&quot;Remove last&quot;)
+        }
+    }
+}
+</pre></details></article>
+<article id="06e"><small>JETPACK COMPOSE / 06e</small><h1>Restoring a custom value</h1><p>The screen owns a Bookmark. A listSaver describes how to save and restore its page number and mark.</p><h2>Predict</h2><p>Which values does Android need in order to restore the bookmark?</p><aside>Go to page 3, mark it and rotate the device. Read both labels after the Activity is recreated.</aside><button onclick="runDemo('06e')">▶ Run on emulator</button> <a href="composelessons://lesson/06e">Open on Android</a><details><summary>Explain the result</summary><p>The Int page number and Boolean mark. restore rebuilds a Bookmark from those values. Expect Page: 3 and Marked after recreation.</p></details><details><summary>SavedBookmark.kt · Full code</summary><pre>package dev.lessons.compose.state
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.tooling.preview.Preview
+
+private data class Bookmark(val page: Int, val marked: Boolean)
+
+private val bookmarkSaver = listSaver&lt;Bookmark, Any&gt;(
+    save = { listOf(it.page, it.marked) },
+    restore = { Bookmark(it[0] as Int, it[1] as Boolean) }
+)
+
+@Preview(showBackground = true)
+@Composable
+fun SavedBookmark() {
+    // Android iki küçük değeri saklar. Saver geri yükleme sırasında Bookmark nesnesini kurar.
+    var bookmark by rememberSaveable(stateSaver = bookmarkSaver) {
+        mutableStateOf(Bookmark(1, false))
+    }
+    Column {
+        Text(&quot;Page: ${bookmark.page}&quot;)
+        Text(if (bookmark.marked) &quot;Marked&quot; else &quot;Unmarked&quot;)
+        Button(onClick = { bookmark = bookmark.copy(page = bookmark.page + 1) }) { Text(&quot;Next page&quot;) }
+        Button(onClick = { bookmark = bookmark.copy(marked = !bookmark.marked) }) { Text(&quot;Toggle mark&quot;) }
+    }
+}
+</pre></details></article>
+<article id="06f"><small>JETPACK COMPOSE / 06f</small><h1>Values supplied to a subtree</h1><p>Two labels call the same composable. Only the second is inside a CompositionLocalProvider.</p><h2>Predict</h2><p>Why does the outside label keep its initial value?</p><aside>Read Outside and Inside, then change the inner mode twice.</aside><button onclick="runDemo('06f')">▶ Run on emulator</button> <a href="composelessons://lesson/06f">Open on Android</a><details><summary>Explain the result</summary><p>A read of current uses the nearest provider above that call. Outside uses the default Standard. Inside changes from Compact to Large and back.</p></details><details><summary>LocalReadingStyle.kt · Full code</summary><pre>package dev.lessons.compose.state
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.tooling.preview.Preview
+
+private val LocalReadingMode = compositionLocalOf { &quot;Standard&quot; }
+
+@Preview(showBackground = true)
+@Composable
+fun LocalReadingStyle() {
+    var large by remember { mutableStateOf(false) }
+    Column {
+        ReadingModeLabel(&quot;Outside&quot;)
+        CompositionLocalProvider(LocalReadingMode provides if (large) &quot;Large&quot; else &quot;Compact&quot;) {
+            ReadingModeLabel(&quot;Inside&quot;)
+        }
+        Button(onClick = { large = !large }) { Text(&quot;Change inner mode&quot;) }
+    }
+}
+
+@Composable
+private fun ReadingModeLabel(location: String) {
+    // current en yakın sağlayıcının değerini okur. Sağlayıcı yoksa varsayılan değer kullanılır.
+    Text(&quot;$location: ${LocalReadingMode.current}&quot;)
+}
+</pre></details></article>
+<article id="06g"><small>JETPACK COMPOSE / 06g</small><h1>Resetting a remembered draft</h1><p>The counter is remembered at one call site with the current topic as a key.</p><h2>Predict</h2><p>Does switching back recover the first count of two?</p><aside>Edit twice, switch topic, then switch back before making any further edits.</aside><button onclick="runDemo('06g')">▶ Run on emulator</button> <a href="composelessons://lesson/06g">Open on Android</a><details><summary>Explain the result</summary><p>No. A key change replaces the remembered value at that position. Both switches initialize a fresh zero.</p></details><details><summary>KeyedDraft.kt · Full code</summary><pre>package dev.lessons.compose.state
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.tooling.preview.Preview
+
+@Preview(showBackground = true)
+@Composable
+fun KeyedDraft() {
+    var topic by remember { mutableStateOf(&quot;State&quot;) }
+    // Anahtar değişince bu konumdaki önceki değer bırakılır ve sayaç yeniden oluşturulur.
+    var edits by remember(topic) { mutableIntStateOf(0) }
+    Column {
+        Text(&quot;Topic: $topic&quot;)
+        Text(&quot;Draft edits: $edits&quot;)
+        Button(onClick = { edits++ }) { Text(&quot;Edit draft&quot;) }
+        Button(onClick = { topic = if (topic == &quot;State&quot;) &quot;Layout&quot; else &quot;State&quot; }) { Text(&quot;Switch topic&quot;) }
+    }
+}
+</pre></details></article>
 <article id="07a"><small>JETPACK COMPOSE / 07a</small><h1>The phases of a frame</h1><p>Composition determines content, layout measures and places it, and drawing paints pixels. The phase that reads state affects which work runs again.</p><h2>Predict</h2><p>Which change can update pixels without measuring the box again?</p><aside>Try Content, Size and Color. Find the phase that reads the color state.</aside><button onclick="runDemo('07a')">▶ Run on emulator</button> <a href="composelessons://lesson/07a">Open on Android</a><details><summary>Explain the result</summary><p>Color is read inside drawBehind. Changing it invalidates drawing. Size is read during composition and changing it can require measurement and placement.</p></details><details><summary>FramePhases.kt · Full code</summary><pre>package dev.lessons.compose.layout
 
 import androidx.compose.foundation.layout.Box
@@ -750,6 +872,81 @@ private fun WeightedWidthPreview() {
     MaterialTheme { WeightedWidth() }
 }
 
+</pre></details></article>
+<article id="07e"><small>JETPACK COMPOSE / 07e</small><h1>Adapting to available width</h1><p>BoxWithConstraints exposes the constraints supplied to this container. A 180 dp threshold chooses a row or column.</p><h2>Predict</h2><p>Can the layout change while the phone stays in portrait?</p><aside>At a preview width of 320 dp, toggle the container between 140 and 240 dp. Watch the two labels.</aside><button onclick="runDemo('07e')">▶ Run on emulator</button> <a href="composelessons://lesson/07e">Open on Android</a><details><summary>Explain the result</summary><p>Yes. The small box stacks the labels; the wide box places them on one row. If the parent offers under 180 dp, both settings stay compact.</p></details><details><summary>AvailableWidth.kt · Full code</summary><pre>package dev.lessons.compose.layout
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+
+@Preview(showBackground = true, widthDp = 320)
+@Composable
+fun AvailableWidth() {
+    var wide by remember { mutableStateOf(false) }
+    Column {
+        Button(onClick = { wide = !wide }) { Text(&quot;Toggle available width&quot;) }
+        BoxWithConstraints(Modifier.width(if (wide) 240.dp else 140.dp)) {
+            // maxWidth ekranın genişliği değil, üst bileşenin bu alana verdiği üst sınırdır.
+            if (maxWidth &gt;= 180.dp) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text(&quot;Summary&quot;)
+                    Text(&quot;Wide&quot;)
+                }
+            } else {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(&quot;Summary&quot;)
+                    Text(&quot;Compact&quot;)
+                }
+            }
+        }
+    }
+}
+</pre></details></article>
+<article id="07f"><small>JETPACK COMPOSE / 07f</small><h1>Tracing size modifiers</h1><p>Two size modifiers request different square sizes. The outer request changes the constraints seen by the inner one.</p><h2>Predict</h2><p>With enough space, what is the side length for size(96.dp).size(48.dp)?</p><aside>Swap the 96 and 48 dp requests. Compare the square, then trace the chain from left to right.</aside><button onclick="runDemo('07f')">▶ Run on emulator</button> <a href="composelessons://lesson/07f">Open on Android</a><details><summary>Explain the result</summary><p>96 dp. The outer modifier passes tight 96 dp constraints inward. Swapping the calls yields 48 dp. The parent can still impose a smaller maximum.</p></details><details><summary>SizeConstraints.kt · Full code</summary><pre>package dev.lessons.compose.layout
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+
+@Preview(showBackground = true)
+@Composable
+fun SizeConstraints() {
+    var smallFirst by remember { mutableStateOf(false) }
+    val outer = if (smallFirst) 48.dp else 96.dp
+    val inner = if (smallFirst) 96.dp else 48.dp
+    Column {
+        Text(&quot;Outer: ${outer.value.toInt()} dp&quot;)
+        Text(&quot;Inner: ${inner.value.toInt()} dp&quot;)
+        // Dıştaki size, izin verilen boyutu sabitler. İçteki size bu sınırları devralır.
+        Box(Modifier.size(outer).size(inner).background(MaterialTheme.colorScheme.primary))
+        Button(onClick = { smallFirst = !smallFirst }) { Text(&quot;Swap sizes&quot;) }
+    }
+}
 </pre></details></article>
 <article id="07p"><small>JETPACK COMPOSE / 07p</small><h1>Build a ticket selector</h1><p>The starter shows a long title and one ticket. Add a bounded quantity and a total using a single owner.</p><h2>Predict</h2><p>Which values require saved state?</p><aside>Reserve space for Less and More, support one to four tickets at 12 credits each, then rotate.</aside><button onclick="runDemo('07p')">▶ Run on emulator</button> <a href="composelessons://lesson/07p">Open on Android</a><details><summary>Explain the result</summary><p>Save the quantity. Calculate the total and whether each button is enabled from that same number.</p></details><details><summary>TicketPractice.kt · Full code</summary><pre>package dev.lessons.compose.layout
 
@@ -1249,6 +1446,94 @@ fun EffectKeysLab() {
 @Composable
 private fun EffectKeysLabPreview() {
     MaterialTheme { EffectKeysLab() }
+}
+</pre></details></article>
+<article id="10c1"><small>JETPACK COMPOSE / 10c1</small><h1>Registering and removing a listener</h1><p>DisposableEffect attaches one listener to a signal. rememberUpdatedState lets it invoke the newest callback without registering again.</p><h2>Predict</h2><p>Why does sending while disconnected leave the last received message unchanged?</p><aside>Send on A. Switch to B and send. Disconnect, switch back to A and send. Finally reconnect and send again.</aside><button onclick="runDemo('10c1')">▶ Run on emulator</button> <a href="composelessons://lesson/10c1">Open on Android</a><details><summary>Explain the result</summary><p>Leaving the branch runs onDispose and clears the listener. The last B message remains. Reconnecting registers a new listener, so the next signal reports A.</p></details><details><summary>ListenerLifetime.kt · Full code</summary><pre>package dev.lessons.compose.runtime
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.tooling.preview.Preview
+
+private class Signal {
+    var listener: (() -&gt; Unit)? = null
+    fun send() = listener?.invoke()
+}
+
+@Preview(showBackground = true)
+@Composable
+fun ListenerLifetime() {
+    val signal = remember { Signal() }
+    var connected by remember { mutableStateOf(true) }
+    var channel by remember { mutableStateOf(&quot;A&quot;) }
+    var received by remember { mutableStateOf(&quot;No signal yet&quot;) }
+    Column {
+        if (connected) {
+            val message = &quot;Received on $channel&quot;
+            Listen(signal) { received = message }
+        }
+        Text(&quot;Channel: $channel&quot;)
+        Text(received)
+        Button(onClick = { channel = if (channel == &quot;A&quot;) &quot;B&quot; else &quot;A&quot; }) { Text(&quot;Switch channel&quot;) }
+        Button(onClick = { connected = !connected }) { Text(if (connected) &quot;Disconnect&quot; else &quot;Connect&quot;) }
+        Button(onClick = { signal.send() }) { Text(&quot;Send signal&quot;) }
+    }
+}
+
+@Composable
+private fun Listen(signal: Signal, onSignal: () -&gt; Unit) {
+    val currentCallback by rememberUpdatedState(onSignal)
+    DisposableEffect(signal) {
+        // Dinleyici aynı kalır. Sinyal geldiğinde en güncel geri çağırma fonksiyonu çalışır.
+        signal.listener = { currentCallback() }
+        onDispose { signal.listener = null }
+    }
+}
+</pre></details></article>
+<article id="10c2"><small>JETPACK COMPOSE / 10c2</small><h1>Starting work from a user event</h1><p>rememberCoroutineScope supplies a scope tied to this call. The click launches the job and its handle allows early cancellation.</p><h2>Predict</h2><p>Should recomposition by itself send a second message?</p><aside>Send and cancel within two seconds. Wait, then send again and let it finish.</aside><button onclick="runDemo('10c2')">▶ Run on emulator</button> <a href="composelessons://lesson/10c2">Open on Android</a><details><summary>Explain the result</summary><p>No. Launch runs inside the click callback. The first job ends as Cancelled; the next completes as Sent. Leaving this screen cancels jobs in its scope.</p></details><details><summary>EventCoroutine.kt · Full code</summary><pre>package dev.lessons.compose.runtime
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.tooling.preview.Preview
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+@Preview(showBackground = true)
+@Composable
+fun EventCoroutine() {
+    val scope = rememberCoroutineScope()
+    var job by remember { mutableStateOf&lt;Job?&gt;(null) }
+    var status by remember { mutableStateOf(&quot;Ready&quot;) }
+    Column {
+        Text(status)
+        Button(enabled = status != &quot;Sending&quot;, onClick = {
+            status = &quot;Sending&quot;
+            // İş dokununca başlar. Bu çağrı ekrandan kaldırıldığında scope işi iptal eder.
+            job = scope.launch {
+                delay(2000)
+                status = &quot;Sent&quot;
+            }
+        }) { Text(&quot;Send message&quot;) }
+        Button(enabled = status == &quot;Sending&quot;, onClick = {
+            job?.cancel()
+            status = &quot;Cancelled&quot;
+        }) { Text(&quot;Cancel send&quot;) }
+    }
 }
 </pre></details></article>
 <article id="10d"><small>JETPACK COMPOSE / 10d</small><h1>Measurement and placement</h1><p>The measure policy measures a child and returns a placement block. The state read in that block tracks where the child must be placed.</p><h2>Predict</h2><p>Which read makes the marker move without changing its measured width?</p><aside>Move the marker twice. Trace the constraints, measured size and relative x coordinate.</aside><button onclick="runDemo('10d')">▶ Run on emulator</button> <a href="composelessons://lesson/10d">Open on Android</a><details><summary>Explain the result</summary><p>The placement block reads atEnd.value. The child keeps its measured width. The end position is the available width minus the marker width, relative to the layout direction.</p></details><details><summary>PlacementLab.kt · Full code</summary><pre>package dev.lessons.compose.runtime

@@ -12,13 +12,13 @@ Selamlamadaki adı değiştir. Favori düğmesine dokunulduğunda XML ve Compose
 
 ## Durum neden kayboluyor?
 
-[03](02-composition.md#lesson-03) → [04a](02-composition.md#lesson-04a) → [04b](02-composition.md#lesson-04b) → [05a](02-composition.md#lesson-05a) → [05](02-composition.md#lesson-05) → [06a](03-state.md#lesson-06a) → [06b](03-state.md#lesson-06b) → [06c](03-state.md#lesson-06c)
+[03](02-composition.md#lesson-03) → [04a](02-composition.md#lesson-04a) → [04b](02-composition.md#lesson-04b) → [05a](02-composition.md#lesson-05a) → [05](02-composition.md#lesson-05) → [06a](03-state.md#lesson-06a) → [06b](03-state.md#lesson-06b) → [06c](03-state.md#lesson-06c) → [06d](03-state.md#lesson-06d) → [06e](03-state.md#lesson-06e) → [06f](03-state.md#lesson-06f) → [06g](03-state.md#lesson-06g)
 
 Bir bileşen gizlendiğinde, yeniden çalıştığında ve cihaz döndürüldüğünde değere ne olacağını ayrı ayrı tahmin et. İki bileşen aynı adı gösteriyorsa adın nerede saklandığını kodda bul.
 
 ## Dar bir ekrana nasıl yerleşim tasarlarım?
 
-[07a](04-layout.md#lesson-07a) → [07b](04-layout.md#lesson-07b) → [07c](04-layout.md#lesson-07c) → [07d](04-layout.md#lesson-07d) → [07p](04-layout.md#lesson-07p) → [07s](04-layout.md#lesson-07s)
+[07a](04-layout.md#lesson-07a) → [07b](04-layout.md#lesson-07b) → [07c](04-layout.md#lesson-07c) → [07d](04-layout.md#lesson-07d) → [07e](04-layout.md#lesson-07e) → [07f](04-layout.md#lesson-07f) → [07p](04-layout.md#lesson-07p) → [07s](04-layout.md#lesson-07s)
 
 Bir profil satırı çiz. İki kutunun kenarına dokununca hangi sayacın arttığını karşılaştır. Ardından bilet örneğinin 280 dp genişliğindeki önizlemesinde başlık kısalsa da **Less** ve **More** düğmelerinin görünür kaldığını kontrol et.
 
@@ -30,7 +30,7 @@ Sıralamada açık kartın hangi ürünü izlediğini gözle. Kendi katalog çö
 
 ## Compose hangi işlemleri tekrarlıyor?
 
-[10a](07-runtime.md#lesson-10a) → [10b](07-runtime.md#lesson-10b) → [10c](07-runtime.md#lesson-10c) → [10d](08-performance.md#lesson-10d) → [10e](08-performance.md#lesson-10e)
+[10a](07-runtime.md#lesson-10a) → [10b](07-runtime.md#lesson-10b) → [10c](07-runtime.md#lesson-10c) → [10c1](07-runtime.md#lesson-10c1) → [10c2](07-runtime.md#lesson-10c2) → [10d](08-performance.md#lesson-10d) → [10e](08-performance.md#lesson-10e)
 
 Listenin neden yeniden işlendiğini derleyici raporuyla araştır. Snapshot deneyinde üç ayrı okumayı karşılaştır. Kanal deneyinde çalışan işin ne zaman iptal edildiğini izle. Son iki deneyde ise öğelerin nasıl yerleştirildiğini ve rozetin hangi değeri okuduğunu kodda göster.
 
@@ -57,10 +57,16 @@ Android Studio’da **Project** görünümünü seç ve `app/src/main/java/dev/l
 | [06a · Durumun ömrü](03-state.md#lesson-06a) | [state](../../app/src/main/java/dev/lessons/compose/state) | [StateLifetime.kt](../../app/src/main/java/dev/lessons/compose/state/StateLifetime.kt) | [06a ▶](../../.run/06a-StateLifetime.run.xml) |
 | [06b · Durumun sahibi](03-state.md#lesson-06b) | [state](../../app/src/main/java/dev/lessons/compose/state) | [StateOwnership.kt](../../app/src/main/java/dev/lessons/compose/state/StateOwnership.kt) | [06b ▶](../../.run/06b-StateOwnership.run.xml) |
 | [06c · Metin girişi ve tema](03-state.md#lesson-06c) | [state](../../app/src/main/java/dev/lessons/compose/state) | [ThemeAndInput.kt](../../app/src/main/java/dev/lessons/compose/state/ThemeAndInput.kt) | [06c ▶](../../.run/06c-ThemeAndInput.run.xml) |
+| [06d · Gözlemlenebilir liste](03-state.md#lesson-06d) | [state](../../app/src/main/java/dev/lessons/compose/state) | [ObservableList.kt](../../app/src/main/java/dev/lessons/compose/state/ObservableList.kt) | [06d ▶](../../.run/06d-ObservableList.run.xml) |
+| [06e · Özel bir türü geri yüklemek](03-state.md#lesson-06e) | [state](../../app/src/main/java/dev/lessons/compose/state) | [SavedBookmark.kt](../../app/src/main/java/dev/lessons/compose/state/SavedBookmark.kt) | [06e ▶](../../.run/06e-SavedBookmark.run.xml) |
+| [06f · Alt bileşenlere ortak değer sağlamak](03-state.md#lesson-06f) | [state](../../app/src/main/java/dev/lessons/compose/state) | [LocalReadingStyle.kt](../../app/src/main/java/dev/lessons/compose/state/LocalReadingStyle.kt) | [06f ▶](../../.run/06f-LocalReadingStyle.run.xml) |
+| [06g · Anahtar değiştiğinde taslağı sıfırlamak](03-state.md#lesson-06g) | [state](../../app/src/main/java/dev/lessons/compose/state) | [KeyedDraft.kt](../../app/src/main/java/dev/lessons/compose/state/KeyedDraft.kt) | [06g ▶](../../.run/06g-KeyedDraft.run.xml) |
 | [07a · Bir karenin aşamaları](04-layout.md#lesson-07a) | [layout](../../app/src/main/java/dev/lessons/compose/layout) | [FramePhases.kt](../../app/src/main/java/dev/lessons/compose/layout/FramePhases.kt) | [07a ▶](../../.run/07a-FramePhases.run.xml) |
 | [07b · Row, Column ve Box ile profil](04-layout.md#lesson-07b) | [layout](../../app/src/main/java/dev/lessons/compose/layout) | [ProfileLayout.kt](../../app/src/main/java/dev/lessons/compose/layout/ProfileLayout.kt) | [07b ▶](../../.run/07b-ProfileLayout.run.xml) |
 | [07c · Modifier sırası ve dokunma alanı](04-layout.md#lesson-07c) | [layout](../../app/src/main/java/dev/lessons/compose/layout) | [TouchTargets.kt](../../app/src/main/java/dev/lessons/compose/layout/TouchTargets.kt) | [07c ▶](../../.run/07c-TouchTargets.run.xml) |
 | [07d · Dar bir satırda genişliği paylaştırmak](04-layout.md#lesson-07d) | [layout](../../app/src/main/java/dev/lessons/compose/layout) | [WeightedWidth.kt](../../app/src/main/java/dev/lessons/compose/layout/WeightedWidth.kt) | [07d ▶](../../.run/07d-WeightedWidth.run.xml) |
+| [07e · Verilen genişliğe göre yerleşim](04-layout.md#lesson-07e) | [layout](../../app/src/main/java/dev/lessons/compose/layout) | [AvailableWidth.kt](../../app/src/main/java/dev/lessons/compose/layout/AvailableWidth.kt) | [07e ▶](../../.run/07e-AvailableWidth.run.xml) |
+| [07f · Boyut sınırlarının zincirde ilerleyişi](04-layout.md#lesson-07f) | [layout](../../app/src/main/java/dev/lessons/compose/layout) | [SizeConstraints.kt](../../app/src/main/java/dev/lessons/compose/layout/SizeConstraints.kt) | [07f ▶](../../.run/07f-SizeConstraints.run.xml) |
 | [07p · Dar ekranda bilet seçici · başlangıç](04-layout.md#lesson-07p) | [layout](../../app/src/main/java/dev/lessons/compose/layout) | [TicketPractice.kt](../../app/src/main/java/dev/lessons/compose/layout/TicketPractice.kt) | [07p ▶](../../.run/07p-TicketPractice.run.xml) |
 | [07s · Dar ekranda bilet seçici · çözüm](04-layout.md#lesson-07s) | [layout](../../app/src/main/java/dev/lessons/compose/layout) | [TicketSolution.kt](../../app/src/main/java/dev/lessons/compose/layout/TicketSolution.kt) | [07s ▶](../../.run/07s-TicketSolution.run.xml) |
 | [08a · Listeyi sıraya göre tanımak](05-lists.md#lesson-08a) | [collections](../../app/src/main/java/dev/lessons/compose/collections) | [PositionalList.kt](../../app/src/main/java/dev/lessons/compose/collections/PositionalList.kt) | [08a ▶](../../.run/08a-PositionalList.run.xml) |
@@ -72,5 +78,7 @@ Android Studio’da **Project** görünümünü seç ve `app/src/main/java/dev/l
 | [10a · Kararlı girdiler ve çağrıların atlanması (strong skipping)](07-runtime.md#lesson-10a) | [runtime](../../app/src/main/java/dev/lessons/compose/runtime) | [SkippingLab.kt](../../app/src/main/java/dev/lessons/compose/runtime/SkippingLab.kt) | [10a ▶](../../.run/10a-SkippingLab.run.xml) |
 | [10b · Bir snapshot içindeki değişiklik ne zaman görünür?](07-runtime.md#lesson-10b) | [runtime](../../app/src/main/java/dev/lessons/compose/runtime) | [SnapshotLab.kt](../../app/src/main/java/dev/lessons/compose/runtime/SnapshotLab.kt) | [10b ▶](../../.run/10b-SnapshotLab.run.xml) |
 | [10c · LaunchedEffect ne zaman iptal edilir?](07-runtime.md#lesson-10c) | [runtime](../../app/src/main/java/dev/lessons/compose/runtime) | [EffectKeysLab.kt](../../app/src/main/java/dev/lessons/compose/runtime/EffectKeysLab.kt) | [10c ▶](../../.run/10c-EffectKeysLab.run.xml) |
+| [10c1 · Dinleyici eklemek ve kaldırmak](07-runtime.md#lesson-10c1) | [runtime](../../app/src/main/java/dev/lessons/compose/runtime) | [ListenerLifetime.kt](../../app/src/main/java/dev/lessons/compose/runtime/ListenerLifetime.kt) | [10c1 ▶](../../.run/10c1-ListenerLifetime.run.xml) |
+| [10c2 · Kullanıcı eylemiyle iş başlatmak](07-runtime.md#lesson-10c2) | [runtime](../../app/src/main/java/dev/lessons/compose/runtime) | [EventCoroutine.kt](../../app/src/main/java/dev/lessons/compose/runtime/EventCoroutine.kt) | [10c2 ▶](../../.run/10c2-EventCoroutine.run.xml) |
 | [10d · Ölçüm ve yerleştirmeyi ayır](08-performance.md#lesson-10d) | [runtime](../../app/src/main/java/dev/lessons/compose/runtime) | [PlacementLab.kt](../../app/src/main/java/dev/lessons/compose/runtime/PlacementLab.kt) | [10d ▶](../../.run/10d-PlacementLab.run.xml) |
 | [10e · Türetilmiş durum ve eşik](08-performance.md#lesson-10e) | [runtime](../../app/src/main/java/dev/lessons/compose/runtime) | [ThresholdLab.kt](../../app/src/main/java/dev/lessons/compose/runtime/ThresholdLab.kt) | [10e ▶](../../.run/10e-ThresholdLab.run.xml) |

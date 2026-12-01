@@ -132,6 +132,108 @@ Yeniden bağlanınca seçili olan B kanalı için yeni bir iş başlar. Bekleme 
 
 </details>
 
+<a id="lesson-10c1"></a>
+
+## 10c1 · Dinleyici eklemek ve kaldırmak
+
+DisposableEffect sinyal kaynağına bir dinleyici ekler. rememberUpdatedState sayesinde dinleyiciyi yeniden eklemeden güncel geri çağırma fonksiyonunu kullanabiliriz.
+
+[ListenerLifetime.kt](../../app/src/main/java/dev/lessons/compose/runtime/ListenerLifetime.kt) · [10c1 ▶](../../.run/10c1-ListenerLifetime.run.xml)
+
+```kotlin
+private class Signal {
+    var listener: (() -> Unit)? = null
+    fun send() = listener?.invoke()
+}
+
+@Composable
+fun ListenerLifetime() {
+    val signal = remember { Signal() }
+    var connected by remember { mutableStateOf(true) }
+    var channel by remember { mutableStateOf("A") }
+    var received by remember { mutableStateOf("No signal yet") }
+    Column {
+        if (connected) {
+            val message = "Received on $channel"
+            Listen(signal) { received = message }
+        }
+        Text("Channel: $channel")
+        Text(received)
+        Button(onClick = { channel = if (channel == "A") "B" else "A" }) { Text("Switch channel") }
+        Button(onClick = { connected = !connected }) { Text(if (connected) "Disconnect" else "Connect") }
+        Button(onClick = { signal.send() }) { Text("Send signal") }
+    }
+}
+
+@Composable
+private fun Listen(signal: Signal, onSignal: () -> Unit) {
+    val currentCallback by rememberUpdatedState(onSignal)
+    DisposableEffect(signal) {
+        // Dinleyici aynı kalır. Sinyal geldiğinde en güncel geri çağırma fonksiyonu çalışır.
+        signal.listener = { currentCallback() }
+        onDispose { signal.listener = null }
+    }
+}
+```
+
+**Cihazda dene** — A kanalında sinyal gönder. B’ye geçip tekrar gönder. Bağlantıyı kes, A’ya dön ve bir sinyal daha gönder. Son olarak yeniden bağlanıp tekrar dene.
+
+**Tahmin et** — Bağlantı kesikken sinyal göndermek son mesajı neden değiştirmiyor?
+
+<details>
+<summary>Cevabı ve gerekçesini göster</summary>
+
+Koşullu çağrı kaldırıldığında onDispose dinleyiciyi temizler. Son alınan B mesajı ekranda kalır. Yeniden bağlanınca dinleyici tekrar eklenir ve sonraki sinyal A kanalını gösterir.
+
+</details>
+
+Anahtar, dinleyicinin bağlı olduğu kaynağı tanımlar. Geri çağırma fonksiyonu o çalıştırmada oluşturulan mesajı kullanır. Yalnızca ilk fonksiyonu saklasaydık kanal değiştikten sonra eski mesaj gelebilirdi. 10c dersinde anahtar değişikliği isteği yeniden başlatmalıydı. Burada ise amaç mesajı güncel tutarken aynı kaynağı dinlemeyi sürdürmektir.
+
+<a id="lesson-10c2"></a>
+
+## 10c2 · Kullanıcı eylemiyle iş başlatmak
+
+rememberCoroutineScope, bu çağrının ömrüne bağlı bir coroutine kapsamı sağlar. İşi düğmeye basıldığında başlatırız. Dönen Job, işi tamamlanmadan iptal edebilmemizi sağlar.
+
+[EventCoroutine.kt](../../app/src/main/java/dev/lessons/compose/runtime/EventCoroutine.kt) · [10c2 ▶](../../.run/10c2-EventCoroutine.run.xml)
+
+```kotlin
+@Composable
+fun EventCoroutine() {
+    val scope = rememberCoroutineScope()
+    var job by remember { mutableStateOf<Job?>(null) }
+    var status by remember { mutableStateOf("Ready") }
+    Column {
+        Text(status)
+        Button(enabled = status != "Sending", onClick = {
+            status = "Sending"
+            // İş dokununca başlar. Bu çağrı ekrandan kaldırıldığında scope işi iptal eder.
+            job = scope.launch {
+                delay(2000)
+                status = "Sent"
+            }
+        }) { Text("Send message") }
+        Button(enabled = status == "Sending", onClick = {
+            job?.cancel()
+            status = "Cancelled"
+        }) { Text("Cancel send") }
+    }
+}
+```
+
+**Cihazda dene** — Gönder düğmesine basıp iki saniye içinde işlemi iptal et. Biraz bekle, tekrar gönder ve bu kez tamamlanmasını bekle.
+
+**Tahmin et** — Fonksiyonun yeniden çalışması ikinci bir mesaj gönderir mi?
+
+<details>
+<summary>Cevabı ve gerekçesini göster</summary>
+
+Hayır. launch çağrısı düğmenin tıklama bloğundadır. İlk işlem Cancelled durumunda kalır, ikinci işlem Sent ile tamamlanır. Ekrandan çıkmak bu kapsamdaki çalışan işleri iptal eder.
+
+</details>
+
+Bir iş çağrı ekrana girdiğinde başlamalı veya anahtar değişince yeniden başlamalıysa LaunchedEffect uygundur. İşi başlatan bir düğmeye dokunmaksa burada olduğu gibi hatırlanan kapsamı kullanabilirsin. SideEffect ise Compose değişiklikleri uyguladıktan sonra çalışır. Örnekteki gecikme yerel bir işi temsil eder, dolayısıyla deneyi çevrimdışıyken de tekrarlayabilirsin.
+
 **Derleyici raporunu incele.** Aşağıdaki komutu projenin ana klasöründe çalıştır.
 
 ```sh
@@ -139,6 +241,12 @@ Yeniden bağlanınca seçili olan B kanalı için yeni bir iş başlar. Bekleme 
 ```
 
 `app/build/lesson-reports` klasöründeki raporda `LabelSummary` fonksiyonunu bul. `restartable` ve `skippable` fonksiyonun özelliklerini, `unstable labels` ise parametrenin kararlılığını belirtir. Raporu açık tutarak 10a’daki deneyi önce aynı listeyle, sonra yeni bir listeyle tekrarla.
+
+### Akış ile Compose durumu arasında hangi yönde veri taşıyorsun?
+
+09b’de bir `StateFlow` ekrana veri sağlar. `collectAsStateWithLifecycle` bu akışı yaşam döngüsünü gözeterek Compose durumuna dönüştürür. Ters yönde, Compose durumundaki değişiklikleri bir coroutine içinde akış olarak gözlemlemek için `snapshotFlow` kullanabilirsin. Örneğin `snapshotFlow { listState.firstVisibleItemIndex > 0 }`, ilk öğeden uzaklaşılıp uzaklaşılmadığını izler. Dizinin 1’den 2’ye çıkması sonucu değiştirmez. Yalnızca ekranda bir rozet göstermek istiyorsan 10e’deki `derivedStateOf` daha doğrudan bir çözümdür.
+
+`produceState` ise dışarıdaki bir veri kaynağını ekranda okunabilen bir `State` değerine uyarlamak için kullanılabilir. Üretici, çağrı kaldırıldığında iptal edilir. Dış kaynak abone kaydı kullanıyorsa kaydı `awaitDispose` içinde kaldır. 10c1’de aynı temizleme sorumluluğunu `DisposableEffect` ile izleyebilirsin. [Yan etki API’leri](https://developer.android.com/develop/ui/compose/side-effects)
 
 ### Bölüm ödevi
 

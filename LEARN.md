@@ -29,12 +29,16 @@ For the exact Kotlin file and Run configuration for each exercise, open the [exa
 |---|---|---|
 | 00–02b · From XML to composables | Add a second greeting with a different argument. Put a third card around a heading and a button. | Point to the startup call in MainActivity, the UI-producing lambda and the event handler. Explain why one definition yields two greetings. |
 | 03–05 · Composition and observable state | In the two-counter demo, increment each to a different number. Hide the upper one. Predict the values after it returns. Then change an ordinary field in 05a. | Distinguish retaining an object from observing a read. Identify the write, reader and lifetime of each counter. You can revisit compiler details later. |
-| 06a–06c · Input and reusable UI | Add a second badge that reads the same name. Change its outer padding. Rotate with text entered. | Explain who owns the input, which value survives recreation, and how both badges receive the update. |
-| 07a–07d · Layout | Sketch a contact row. Add a status badge on the avatar and a long name beside a fixed-width action. Try a narrow preview and large system font. | Choose Row, Column and Box for specific children. Keep the action visible and explain the effect of changing modifier order. |
+| 06a–06g · Input and reusable UI | Add a second badge that reads the same name. Change its outer padding. Rotate with text entered. | Explain who owns the input, which value survives recreation, and how both badges receive the update. |
+| 07a–07f · Layout | Sketch a contact row. Add a status badge on the avatar and a long name beside a fixed-width action. Try a narrow preview and large system font. | Choose Row, Column and Box for specific children. Keep the action visible and explain the effect of changing modifier order. |
 | 08a–08c · Lists and screen states | Expand the first item, reverse the list, then repeat with stable keys. Run the simulated failed request and retry it. | Explain which product owns expanded state. Draw the three legal request states and identify the event that moves between them. |
 | 09p → 09 · Independent build | Build the catalog in CatalogPractice.kt. Follow the milestones below before looking at the reference. | Run both acceptance tests against your own code and explain why clearing a filter brings products back. |
 | 09b · Shared screen state | Open a topic, mark it complete, rotate and return to the list with Back. Find the one write that changes both views. | Explain the different owners and lifetimes of screen selection and topic completion. |
 | 10a–10e · Internals | Pick a claim about skipping, snapshots or layout. Write down a predicted sequence, run the lab and compare the result with the prediction. | Distinguish observed UI behavior from a claim about runtime cost. |
+
+## Additional experiments
+
+Run 06d–06g to compare collection edits, restoration, inherited values and keyed resets. In 07e–07f, predict the arrangement and square size before changing the constraints. Use 10c1 to disconnect a listener, then compare it with explicitly cancelling a click-triggered job in 10c2.
 
 ## Build the catalog yourself
 

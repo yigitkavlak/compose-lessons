@@ -63,6 +63,22 @@ val checkpoints = mapOf(
         "What changes when the caller puts padding around the Surface?",
         "The gap is outside the colored surface. Padding on the inner Text adds space inside the colored area. The theme switch changes the colors while the name stays in state."
     ),
+    "06d" to Checkpoint(
+        "Would remembering an ordinary MutableList make add observable?",
+        "No. An ordinary list keeps the new element but has no snapshot write to notify these readers. Use a state list for in-place edits, or store an immutable list in state and assign a new list. The sequence here is 1, 2, 3, 2."
+    ),
+    "06e" to Checkpoint(
+        "Which values does Android need in order to restore the bookmark?",
+        "The Int page number and Boolean mark. restore rebuilds a Bookmark from those values. Expect Page: 3 and Marked after recreation."
+    ),
+    "06f" to Checkpoint(
+        "Why does the outside label keep its initial value?",
+        "A read of current uses the nearest provider above that call. Outside uses the default Standard. Inside changes from Compact to Large and back."
+    ),
+    "06g" to Checkpoint(
+        "Does switching back recover the first count of two?",
+        "No. A key change replaces the remembered value at that position. Both switches initialize a fresh zero."
+    ),
     "07a" to Checkpoint(
         "Which change can update pixels without measuring the box again?",
         "Color is read inside drawBehind. Changing it invalidates drawing. Size is read during composition and changing it can require measurement and placement."
@@ -78,6 +94,14 @@ val checkpoints = mapOf(
     "07d" to Checkpoint(
         "Why does the price have room in the second row?",
         "The Row measures the unweighted price first. The title receives the remaining width through weight. maxLines and ellipsis control how its text fits there."
+    ),
+    "07e" to Checkpoint(
+        "Can the layout change while the phone stays in portrait?",
+        "Yes. The small box stacks the labels; the wide box places them on one row. If the parent offers under 180 dp, both settings stay compact."
+    ),
+    "07f" to Checkpoint(
+        "With enough space, what is the side length for size(96.dp).size(48.dp)?",
+        "96 dp. The outer modifier passes tight 96 dp constraints inward. Swapping the calls yields 48 dp. The parent can still impose a smaller maximum."
     ),
     "07p" to Checkpoint(
         "Which values require saved state?",
@@ -122,6 +146,14 @@ val checkpoints = mapOf(
     "10c" to Checkpoint(
         "When does the delayed reply run again?",
         "Changing the channel cancels the old delay and starts a job for the new key. Removing the call cancels its job. Re-entering starts a new job even for the same channel."
+    ),
+    "10c1" to Checkpoint(
+        "Why does sending while disconnected leave the last received message unchanged?",
+        "Leaving the branch runs onDispose and clears the listener. The last B message remains. Reconnecting registers a new listener, so the next signal reports A."
+    ),
+    "10c2" to Checkpoint(
+        "Should recomposition by itself send a second message?",
+        "No. Launch runs inside the click callback. The first job ends as Cancelled; the next completes as Sent. Leaving this screen cancels jobs in its scope."
     ),
     "10d" to Checkpoint(
         "Which read makes the marker move without changing its measured width?",

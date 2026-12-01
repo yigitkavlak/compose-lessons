@@ -120,6 +120,174 @@ private fun NameBadge(name: String, modifier: Modifier = Modifier) {
 
 </details>
 
+<a id="lesson-06d"></a>
+
+## 06d · Gözlemlenebilir liste
+
+Bu örnekte üye sayısı ve adlar aynı listeden okunur. mutableStateListOf ile oluşturulan liste, öğe ekleme ve silme işlemlerini Compose’a bildirir.
+
+[ObservableList.kt](../../app/src/main/java/dev/lessons/compose/state/ObservableList.kt) · [06d ▶](../../.run/06d-ObservableList.run.xml)
+
+```kotlin
+@Composable
+fun ObservableList() {
+    val names = remember { mutableStateListOf("Ada") }
+    Column {
+        // size ve joinToString listeyi okur. Ekleme ve silmeler bu okumaları etkiler.
+        Text("Members: ${names.size}")
+        Text(names.joinToString())
+        Button(onClick = { names.add("Guest ${names.size}") }) { Text("Add member") }
+        Button(enabled = names.size > 1, onClick = { names.removeAt(names.lastIndex) }) {
+            Text("Remove last")
+        }
+    }
+}
+```
+
+**Cihazda dene** — İki üye ekle ve son üyeyi çıkar. Her dokunuştan sonra hem sayıyı hem de ekranda kalan adları kontrol et.
+
+**Tahmin et** — Sıradan bir MutableList nesnesini remember ile saklasan add çağrısı ekranı günceller miydi?
+
+<details>
+<summary>Cevabı ve gerekçesini göster</summary>
+
+Liste yeni üyeyi saklar ama Compose’a değişiklik bildirmez. Öğeleri aynı liste üzerinde değiştireceksen gözlemlenebilir bir liste kullanabilirsin. Başka bir seçenek de değiştirilemeyen bir listeyi durum olarak tutup her düzenlemede yeni liste atamaktır. Bu deneyde üye sayısı sırasıyla 1, 2, 3 ve 2 olur.
+
+</details>
+
+İki liste türünü karşılaştırmak için geçici olarak mutableStateListOf yerine mutableListOf yazıp dersi yeniden başlat. Sonraki bir yeniden çalıştırmada yeni üye görünebilir. Ayrıca gözlemlenebilir liste kullanmak, öğenin içindeki sıradan bir alanı izlenebilir hâle getirmez. Bir veri sınıfındaki alan değiştiğinde güncel kopyayı aynı sıraya atayabilirsin.
+
+<a id="lesson-06e"></a>
+
+## 06e · Özel bir türü geri yüklemek
+
+Bu ekranda sayfa numarası ve işaret bilgisi bir Bookmark nesnesinde tutulur. listSaver, nesnenin hangi değerlerle kaydedileceğini ve bu değerlerden nasıl yeniden oluşturulacağını tanımlar.
+
+[SavedBookmark.kt](../../app/src/main/java/dev/lessons/compose/state/SavedBookmark.kt) · [06e ▶](../../.run/06e-SavedBookmark.run.xml)
+
+```kotlin
+private data class Bookmark(val page: Int, val marked: Boolean)
+
+private val bookmarkSaver = listSaver<Bookmark, Any>(
+    save = { listOf(it.page, it.marked) },
+    restore = { Bookmark(it[0] as Int, it[1] as Boolean) }
+)
+
+@Preview(showBackground = true)
+@Composable
+fun SavedBookmark() {
+    // Android iki küçük değeri saklar. Saver geri yükleme sırasında Bookmark nesnesini kurar.
+    var bookmark by rememberSaveable(stateSaver = bookmarkSaver) {
+        mutableStateOf(Bookmark(1, false))
+    }
+    Column {
+        Text("Page: ${bookmark.page}")
+        Text(if (bookmark.marked) "Marked" else "Unmarked")
+        Button(onClick = { bookmark = bookmark.copy(page = bookmark.page + 1) }) { Text("Next page") }
+        Button(onClick = { bookmark = bookmark.copy(marked = !bookmark.marked) }) { Text("Toggle mark") }
+    }
+}
+```
+
+**Cihazda dene** — Üçüncü sayfaya ilerle, sayfayı işaretle ve cihazı döndür. Activity yeniden oluşturulunca iki etiketi de kontrol et.
+
+**Tahmin et** — Aynı yer imini geri yüklemek için hangi iki bilgiyi kaydetmek yeterli?
+
+<details>
+<summary>Cevabı ve gerekçesini göster</summary>
+
+Sayfa numarasını ve sayfanın işaretli olup olmadığını saklamak yeterli. restore bu iki değerden yeni bir Bookmark oluşturur. Döndürdükten sonra Page: 3 ve Marked görünmeli.
+
+</details>
+
+Kaydedilen gösterimi küçük tut. save ile restore alanların sırası ve türü konusunda birbiriyle uyumlu olmalı. Dersi katalogdan tekrar açınca yeni bir örnek başlar. Buradaki amaç Android ekranı yeniden oluşturduğunda okuma yerini korumaktır. Kullanıcının kalıcı yer imleri için ayrı bir depolama gerekir.
+
+<a id="lesson-06f"></a>
+
+## 06f · Alt bileşenlere ortak değer sağlamak
+
+İki etiket de aynı fonksiyonu çağırır. Yalnızca ikinci etiket bir CompositionLocalProvider içinde yer alır.
+
+[LocalReadingStyle.kt](../../app/src/main/java/dev/lessons/compose/state/LocalReadingStyle.kt) · [06f ▶](../../.run/06f-LocalReadingStyle.run.xml)
+
+```kotlin
+private val LocalReadingMode = compositionLocalOf { "Standard" }
+
+@Preview(showBackground = true)
+@Composable
+fun LocalReadingStyle() {
+    var large by remember { mutableStateOf(false) }
+    Column {
+        ReadingModeLabel("Outside")
+        CompositionLocalProvider(LocalReadingMode provides if (large) "Large" else "Compact") {
+            ReadingModeLabel("Inside")
+        }
+        Button(onClick = { large = !large }) { Text("Change inner mode") }
+    }
+}
+
+@Composable
+private fun ReadingModeLabel(location: String) {
+    // current en yakın sağlayıcının değerini okur. Sağlayıcı yoksa varsayılan değer kullanılır.
+    Text("$location: ${LocalReadingMode.current}")
+}
+```
+
+**Cihazda dene** — Outside ve Inside etiketlerini oku. İçteki okuma modunu iki kez değiştir.
+
+**Tahmin et** — Dıştaki etiket neden Standard göstermeye devam eder?
+
+<details>
+<summary>Cevabı ve gerekçesini göster</summary>
+
+current, çağrıyı çevreleyen en yakın sağlayıcının değerini okur. Dışta sağlayıcı olmadığı için Standard kullanılır. İçteki değer Compact ile Large arasında değişir.
+
+</details>
+
+MaterialTheme de alt bileşenlere renk ve yazı stili gibi ortak değerleri bu yolla sunar. Bir alt ağaçta pek çok bileşen aynı bağlama ihtiyaç duyuyorsa bu yaklaşım işe yarar. Belirli bir ekran değerini düzenleyen bileşende ise değeri ve değişiklik isteğini parametrelerle iletmek, verinin nereden geldiğini görmeyi kolaylaştırır. Deneyde etkin modun kapsamını göstermek için modun adı yazıyla belirtilir.
+
+<a id="lesson-06g"></a>
+
+## 06g · Anahtar değiştiğinde taslağı sıfırlamak
+
+Sayaç tek bir çağrı yerinde saklanır. remember çağrısına anahtar olarak seçili konu verilir.
+
+[KeyedDraft.kt](../../app/src/main/java/dev/lessons/compose/state/KeyedDraft.kt) · [06g ▶](../../.run/06g-KeyedDraft.run.xml)
+
+```kotlin
+@Composable
+fun KeyedDraft() {
+    var topic by remember { mutableStateOf("State") }
+    // Anahtar değişince bu konumdaki önceki değer bırakılır ve sayaç yeniden oluşturulur.
+    var edits by remember(topic) { mutableIntStateOf(0) }
+    Column {
+        Text("Topic: $topic")
+        Text("Draft edits: $edits")
+        Button(onClick = { edits++ }) { Text("Edit draft") }
+        Button(onClick = { topic = if (topic == "State") "Layout" else "State" }) { Text("Switch topic") }
+    }
+}
+```
+
+**Cihazda dene** — İki düzenleme yap. Konuyu değiştir ve yeni bir düzenleme yapmadan ilk konuya dön.
+
+**Tahmin et** — İlk konuya dönünce önceki iki düzenleme geri gelir mi?
+
+<details>
+<summary>Cevabı ve gerekçesini göster</summary>
+
+Hayır. Anahtar değişince Compose o konumda sakladığı değeri bırakıp başlangıç değerini yeniden hesaplar. Bu yüzden her iki geçişte de sıfır görürsün.
+
+</details>
+
+Anahtarı kaldırıp deneyi tekrarla. Çağrı yerinde kaldığı sürece iki konu da artık aynı sayacı kullanır. Her konu için ayrı taslak saklamak istiyorsan taslakları konu kimliğine göre tutan bir veri yapısı gerekir. remember anahtarı tek başına bütün eski değerleri saklamaz.
+
+### Durum yazmak her zaman yeniden çalıştırır mı?
+
+05a dersindeki gözlemlenebilir sayıyı artıran satırı geçici olarak aynı değeri atayacak biçimde değiştir. Etikette ne görmeyi beklersin? Varsayılan eşitlik ilkesini kullanan `mutableStateOf`, yeni değer eskisine eşitse bunu bir değişiklik olarak bildirmez. Ayrıca bir değer değişse bile hangi işin gerektiğini **okumanın yeri** belirler. 05 dersinde okuma metni oluştururken, 07a’daki renk örneğinde ise çizim sırasında gerçekleşir.
+
+Durumu nereye koyacağına karar verirken önce onu okuyanları ve değiştirenleri bul. Ardından şu ayrımı yap: Yalnızca aynı çağrı yerinde mi korunmalı (`remember`)? Ekran yeniden oluşturulunca geri mi gelmeli (`rememberSaveable`)? Liste ve ayrıntı ekranları aynı iş verisini mi kullanıyor (09b’deki `ViewModel`)? Kullanıcının daha sonra yeniden açtığında bulması gereken kayıtlar için kalıcı depolama gerekir. [Durum ve Compose](https://developer.android.com/develop/ui/compose/state)
+
 ### Bölüm ödevi
 
 Aynı adı iki rozette göster. Temayı ve cihaz yönünü değiştir. İkinci rozete ayrı bir metin alanı açmadan sonuçları tahmin et.

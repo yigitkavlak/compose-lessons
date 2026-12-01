@@ -255,6 +255,12 @@ Only Pickup. Each call passes a different content lambda to the same Notice func
 
 </details>
 
+### What belongs in a composable body?
+
+Calling `Greeting("Ada")` again with the same input should describe the same greeting. Compose may skip a call or abandon a recomposition. Counting executions of a function therefore cannot tell you how often a person clicked. Tap once in 02b: `onClick` handles one user event, while `Text` reads the current count whenever its content is evaluated. For work outside the UI description, compare the [event and effect examples](07-runtime.md#lesson-10c2).
+
+In 01a the `AndroidView` factory creates a View. Its listener updates both properties, so the example owns those changes on the View side. If an existing View should also display data owned by a parent composable, read that input in `update` and assign it to the View. A change such as an externally supplied title can then reach the screen without another click. [Views in Compose](https://developer.android.com/develop/ui/compose/migrate/interoperability-apis/views-in-compose)
+
 ### Chapter challenge
 
 Add a caption below the favorite button that stays visible in both states. Write down the initial appearance and what you see after each of two taps.

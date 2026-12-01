@@ -255,6 +255,12 @@ Yalnızca **Pickup** kartı değişir. İki çağrıda da `Notice` çalışır a
 
 </details>
 
+### Bir composable çağrısına hangi işi koymalısın?
+
+`Greeting("Ada")` aynı girdiyle yeniden çalıştığında aynı selamı tarif edebilmelidir. Compose bir çağrıyı atlayabilir veya başladığı bir yeniden hesaplamayı bırakabilir. Fonksiyonun kaç kez çalıştığını “kullanıcı kaç kez tıkladı?” sorusunun cevabı olarak kullanamazsın. Denemek için 02b’deki düğmeye bir kez dokun. `onClick` tek bir kullanıcı eylemini işler. Yeni sayıyı gösteren `Text` ise içerik her değerlendirildiğinde güncel değeri okur. Ekranın dışındaki bir nesneyi güncellemen gerekiyorsa [olay ve yan etki örneklerine](07-runtime.md#lesson-10c2) geç.
+
+01a’daki `AndroidView` içinde `factory` bir View oluşturur. İki özelliği de tıklama dinleyicisi güncellediği için bu örnek bütün değişiklikleri View tarafında işler. Aynı View bir üst Compose bileşeninden gelen değeri de gösterecekse `update` bloğunda o değeri oku ve View özelliğine ata. Böylece kullanıcı tıklamadan da örneğin dışarıdan gelen bir başlık değişikliği ekrana yansır. [AndroidView ile birlikte kullanım](https://developer.android.com/develop/ui/compose/migrate/interoperability-apis/views-in-compose)
+
 ### Bölüm ödevi
 
 Favori düğmesinin altına her iki durumda da görünen bir açıklama ekle. İlk dokunuştan önce, ilk dokunuştan sonra ve ikinci dokunuştan sonra açıklamada ne yazacağını belirt.

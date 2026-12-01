@@ -132,6 +132,108 @@ Changing the channel cancels the old delay and starts a job for the new key. Rem
 
 </details>
 
+<a id="lesson-10c1"></a>
+
+## 10c1 · Registering and removing a listener
+
+DisposableEffect attaches one listener to a signal. rememberUpdatedState lets it invoke the newest callback without registering again.
+
+[ListenerLifetime.kt](../../app/src/main/java/dev/lessons/compose/runtime/ListenerLifetime.kt) · [10c1 ▶](../../.run/10c1-ListenerLifetime.run.xml)
+
+```kotlin
+private class Signal {
+    var listener: (() -> Unit)? = null
+    fun send() = listener?.invoke()
+}
+
+@Composable
+fun ListenerLifetime() {
+    val signal = remember { Signal() }
+    var connected by remember { mutableStateOf(true) }
+    var channel by remember { mutableStateOf("A") }
+    var received by remember { mutableStateOf("No signal yet") }
+    Column {
+        if (connected) {
+            val message = "Received on $channel"
+            Listen(signal) { received = message }
+        }
+        Text("Channel: $channel")
+        Text(received)
+        Button(onClick = { channel = if (channel == "A") "B" else "A" }) { Text("Switch channel") }
+        Button(onClick = { connected = !connected }) { Text(if (connected) "Disconnect" else "Connect") }
+        Button(onClick = { signal.send() }) { Text("Send signal") }
+    }
+}
+
+@Composable
+private fun Listen(signal: Signal, onSignal: () -> Unit) {
+    val currentCallback by rememberUpdatedState(onSignal)
+    DisposableEffect(signal) {
+
+        signal.listener = { currentCallback() }
+        onDispose { signal.listener = null }
+    }
+}
+```
+
+**Try it on a device** — Send on A. Switch to B and send. Disconnect, switch back to A and send. Finally reconnect and send again.
+
+**Predict** — Why does sending while disconnected leave the last received message unchanged?
+
+<details>
+<summary>Reveal the answer and reasoning</summary>
+
+Leaving the branch runs onDispose and clears the listener. The last B message remains. Reconnecting registers a new listener, so the next signal reports A.
+
+</details>
+
+The key identifies the subscribed source. The callback captures a message from the current composition. If you stored the original callback directly, a channel change could leave the listener using the old message. Compare with 10c: changing a request key should restart work, whereas a callback update here should keep the subscription.
+
+<a id="lesson-10c2"></a>
+
+## 10c2 · Starting work from a user event
+
+rememberCoroutineScope supplies a scope tied to this call. The click launches the job and its handle allows early cancellation.
+
+[EventCoroutine.kt](../../app/src/main/java/dev/lessons/compose/runtime/EventCoroutine.kt) · [10c2 ▶](../../.run/10c2-EventCoroutine.run.xml)
+
+```kotlin
+@Composable
+fun EventCoroutine() {
+    val scope = rememberCoroutineScope()
+    var job by remember { mutableStateOf<Job?>(null) }
+    var status by remember { mutableStateOf("Ready") }
+    Column {
+        Text(status)
+        Button(enabled = status != "Sending", onClick = {
+            status = "Sending"
+
+            job = scope.launch {
+                delay(2000)
+                status = "Sent"
+            }
+        }) { Text("Send message") }
+        Button(enabled = status == "Sending", onClick = {
+            job?.cancel()
+            status = "Cancelled"
+        }) { Text("Cancel send") }
+    }
+}
+```
+
+**Try it on a device** — Send and cancel within two seconds. Wait, then send again and let it finish.
+
+**Predict** — Should recomposition by itself send a second message?
+
+<details>
+<summary>Reveal the answer and reasoning</summary>
+
+No. Launch runs inside the click callback. The first job ends as Cancelled; the next completes as Sent. Leaving this screen cancels jobs in its scope.
+
+</details>
+
+Use LaunchedEffect when work should start with a call or restart with a changed key. Use the remembered scope when a user event starts the work. SideEffect runs after a successful composition is applied; it is not a click handler. Here delay represents local work so you can repeat the experiment offline.
+
 **Inspect the compiler decision.** Run from the project root.
 
 ```sh
@@ -139,6 +241,12 @@ Changing the channel cancels the old delay and starts a job for the new key. Rem
 ```
 
 Find LabelSummary in the composables report under app/build/lesson-reports. Read the restartable/skippable properties separately from the stability of the labels parameter. Then repeat the same-instance/new-instance experiment in 10a.
+
+### Which way should data travel between Flow and Compose state?
+
+In 09b a `StateFlow` supplies screen data. `collectAsStateWithLifecycle` turns that flow into Compose state while respecting the lifecycle. In the other direction, `snapshotFlow` lets a coroutine observe snapshot state as a flow. For example, `snapshotFlow { listState.firstVisibleItemIndex > 0 }` observes whether the first item has scrolled away. Moving from index 1 to 2 leaves that result unchanged. To display a badge in the UI, `derivedStateOf` in 10e is the more direct option.
+
+`produceState` can adapt an external data source into a `State` that composables read. The producer is cancelled when the call leaves composition. If the external source uses a subscription, unregister it in `awaitDispose`. In 10c1, follow that same cleanup responsibility in `DisposableEffect`. [Effect APIs](https://developer.android.com/develop/ui/compose/side-effects)
 
 ### Chapter challenge
 

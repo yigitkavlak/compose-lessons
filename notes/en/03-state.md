@@ -120,6 +120,172 @@ The gap is outside the colored surface. Padding on the inner Text adds space ins
 
 </details>
 
+<a id="lesson-06d"></a>
+
+## 06d · An observable collection
+
+A snapshot state list records structural changes. Both labels read the same list in composition.
+
+[ObservableList.kt](../../app/src/main/java/dev/lessons/compose/state/ObservableList.kt) · [06d ▶](../../.run/06d-ObservableList.run.xml)
+
+```kotlin
+@Composable
+fun ObservableList() {
+    val names = remember { mutableStateListOf("Ada") }
+    Column {
+
+        Text("Members: ${names.size}")
+        Text(names.joinToString())
+        Button(onClick = { names.add("Guest ${names.size}") }) { Text("Add member") }
+        Button(enabled = names.size > 1, onClick = { names.removeAt(names.lastIndex) }) {
+            Text("Remove last")
+        }
+    }
+}
+```
+
+**Try it on a device** — Add two members, then remove the last. Read the count and names after each tap.
+
+**Predict** — Would remembering an ordinary MutableList make add observable?
+
+<details>
+<summary>Reveal the answer and reasoning</summary>
+
+No. An ordinary list keeps the new element but has no snapshot write to notify these readers. Use a state list for in-place edits, or store an immutable list in state and assign a new list. The sequence here is 1, 2, 3, 2.
+
+</details>
+
+As a temporary comparison, replace mutableStateListOf with mutableListOf and repeat from a fresh launch. An unrelated recomposition could later reveal that ordinary write. A state list tracks changes to its elements, not arbitrary field writes inside an element. For editable data classes, replace the element with a modified copy.
+
+<a id="lesson-06e"></a>
+
+## 06e · Restoring a custom value
+
+The screen owns a Bookmark. A listSaver describes how to save and restore its page number and mark.
+
+[SavedBookmark.kt](../../app/src/main/java/dev/lessons/compose/state/SavedBookmark.kt) · [06e ▶](../../.run/06e-SavedBookmark.run.xml)
+
+```kotlin
+private data class Bookmark(val page: Int, val marked: Boolean)
+
+private val bookmarkSaver = listSaver<Bookmark, Any>(
+    save = { listOf(it.page, it.marked) },
+    restore = { Bookmark(it[0] as Int, it[1] as Boolean) }
+)
+
+@Preview(showBackground = true)
+@Composable
+fun SavedBookmark() {
+    var bookmark by rememberSaveable(stateSaver = bookmarkSaver) {
+        mutableStateOf(Bookmark(1, false))
+    }
+    Column {
+        Text("Page: ${bookmark.page}")
+        Text(if (bookmark.marked) "Marked" else "Unmarked")
+        Button(onClick = { bookmark = bookmark.copy(page = bookmark.page + 1) }) { Text("Next page") }
+        Button(onClick = { bookmark = bookmark.copy(marked = !bookmark.marked) }) { Text("Toggle mark") }
+    }
+}
+```
+
+**Try it on a device** — Go to page 3, mark it and rotate the device. Read both labels after the Activity is recreated.
+
+**Predict** — Which values does Android need in order to restore the bookmark?
+
+<details>
+<summary>Reveal the answer and reasoning</summary>
+
+The Int page number and Boolean mark. restore rebuilds a Bookmark from those values. Expect Page: 3 and Marked after recreation.
+
+</details>
+
+Keep the representation small and keep save and restore in agreement about order and type. Reopen the lesson from the catalog to start fresh. Saved instance state is for rebuilding a screen after supported recreation. A library of permanently saved bookmarks belongs in persistent storage.
+
+<a id="lesson-06f"></a>
+
+## 06f · Values supplied to a subtree
+
+Two labels call the same composable. Only the second is inside a CompositionLocalProvider.
+
+[LocalReadingStyle.kt](../../app/src/main/java/dev/lessons/compose/state/LocalReadingStyle.kt) · [06f ▶](../../.run/06f-LocalReadingStyle.run.xml)
+
+```kotlin
+private val LocalReadingMode = compositionLocalOf { "Standard" }
+
+@Preview(showBackground = true)
+@Composable
+fun LocalReadingStyle() {
+    var large by remember { mutableStateOf(false) }
+    Column {
+        ReadingModeLabel("Outside")
+        CompositionLocalProvider(LocalReadingMode provides if (large) "Large" else "Compact") {
+            ReadingModeLabel("Inside")
+        }
+        Button(onClick = { large = !large }) { Text("Change inner mode") }
+    }
+}
+
+@Composable
+private fun ReadingModeLabel(location: String) {
+    Text("$location: ${LocalReadingMode.current}")
+}
+```
+
+**Try it on a device** — Read Outside and Inside, then change the inner mode twice.
+
+**Predict** — Why does the outside label keep its initial value?
+
+<details>
+<summary>Reveal the answer and reasoning</summary>
+
+A read of current uses the nearest provider above that call. Outside uses the default Standard. Inside changes from Compact to Large and back.
+
+</details>
+
+Follow the same idea in MaterialTheme, which makes colors and typography available to descendants. A local is useful for contextual values used throughout a subtree. Prefer a value and callback when a component directly edits a specific piece of screen state. This lab displays the mode as text so its scope is visible.
+
+<a id="lesson-06g"></a>
+
+## 06g · Resetting a remembered draft
+
+The counter is remembered at one call site with the current topic as a key.
+
+[KeyedDraft.kt](../../app/src/main/java/dev/lessons/compose/state/KeyedDraft.kt) · [06g ▶](../../.run/06g-KeyedDraft.run.xml)
+
+```kotlin
+@Composable
+fun KeyedDraft() {
+    var topic by remember { mutableStateOf("State") }
+
+    var edits by remember(topic) { mutableIntStateOf(0) }
+    Column {
+        Text("Topic: $topic")
+        Text("Draft edits: $edits")
+        Button(onClick = { edits++ }) { Text("Edit draft") }
+        Button(onClick = { topic = if (topic == "State") "Layout" else "State" }) { Text("Switch topic") }
+    }
+}
+```
+
+**Try it on a device** — Edit twice, switch topic, then switch back before making any further edits.
+
+**Predict** — Does switching back recover the first count of two?
+
+<details>
+<summary>Reveal the answer and reasoning</summary>
+
+No. A key change replaces the remembered value at that position. Both switches initialize a fresh zero.
+
+</details>
+
+Remove topic from the remember call and repeat. The same counter now outlives both topic selections while the call stays present. To preserve one draft per topic, use an owner that actually stores multiple drafts indexed by topic ID. A remember key alone is not such a store.
+
+### Does every write trigger recomposition?
+
+Temporarily change the observable counter in 05a to assign its current value. What should the label show? With the default equality policy, `mutableStateOf` does not report an equal assignment as a change. Even when the value changes, the **read site** determines what work is needed. In 05 the read builds text during composition. In 07a the color is read during drawing.
+
+Locate every reader and writer before choosing an owner. Then decide how long the value is needed. Use `remember` at a surviving call site and `rememberSaveable` for small inputs that should be restored with the screen. In 09b, the list and detail share business state in a `ViewModel`. A record the user should find on a future visit needs persistence. [State and Compose](https://developer.android.com/develop/ui/compose/state)
+
 ### Chapter challenge
 
 Show the same name on two badges. Change theme and rotate the device. Predict both badges without adding a second text field.

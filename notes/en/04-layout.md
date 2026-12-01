@@ -6,11 +6,13 @@ When designing a profile row, sketch the parent-child relationships. The parent 
 
 Arrangement distributes children along the main axis. Alignment can position a child across that axis. Box can stack children. Two buttons with the same appearance may have different interaction bounds: inspect which modifier wraps the padding and which parent scope supplies an alignment.
 
+<a id="lesson-07a"></a>
+
 ## 07a · The phases of a frame
 
 Composition determines content, layout measures and places it, and drawing paints pixels. The phase that reads state affects which work runs again.
 
-[FramePhases.kt](../../app/src/main/java/dev/lessons/compose/FramePhases.kt)
+[FramePhases.kt](../../app/src/main/java/dev/lessons/compose/layout/FramePhases.kt)
 
 ```kotlin
 @Composable
@@ -42,11 +44,13 @@ Color is read inside drawBehind. Changing it invalidates drawing. Size is read d
 
 </details>
 
+<a id="lesson-07b"></a>
+
 ## 07b · Row, Column and Box
 
 Parents pass constraints to their children and place them after measurement. Row places children horizontally, Column vertically, and Box can layer them.
 
-[ProfileLayout.kt](../../app/src/main/java/dev/lessons/compose/ProfileLayout.kt)
+[ProfileLayout.kt](../../app/src/main/java/dev/lessons/compose/layout/ProfileLayout.kt)
 
 ```kotlin
 @Composable
@@ -76,11 +80,13 @@ BoxScope.align positions a child inside its Box. Row uses a different alignment 
 
 </details>
 
+<a id="lesson-07c"></a>
+
 ## 07c · Modifier order
 
 A clickable modifier around padding includes the padded area. Padding outside clickable leaves the surrounding space outside its hit area.
 
-[TouchTargets.kt](../../app/src/main/java/dev/lessons/compose/TouchTargets.kt)
+[TouchTargets.kt](../../app/src/main/java/dev/lessons/compose/layout/TouchTargets.kt)
 
 ```kotlin
 @Composable
@@ -107,11 +113,13 @@ Only the first. Its clickable wraps the padding. Both inner targets are at least
 
 </details>
 
+<a id="lesson-07d"></a>
+
 ## 07d · Weight in a Row
 
 Row measures unweighted children first. The weighted title uses the remaining space after the price is measured.
 
-[WeightedWidth.kt](../../app/src/main/java/dev/lessons/compose/WeightedWidth.kt)
+[WeightedWidth.kt](../../app/src/main/java/dev/lessons/compose/layout/WeightedWidth.kt)
 
 ```kotlin
 @Composable
@@ -137,6 +145,63 @@ fun WeightedWidth() {
 <summary>Reveal the answer and reasoning</summary>
 
 The Row measures the unweighted price first. The title receives the remaining width through weight. maxLines and ellipsis control how its text fits there.
+
+</details>
+
+<a id="lesson-07p"></a>
+
+## 07p · A ticket selector on a narrow screen · starter
+
+Start from the static row in 07p. Store a saveable quantity in the parent. Pass the quantity and a change callback to the row. Add Less and More, display the total below and inspect a preview at 280 dp.
+
+[TicketPractice.kt](../../app/src/main/java/dev/lessons/compose/layout/TicketPractice.kt) · [Assignment and acceptance criteria](../../homework/02-tickets/README.md)
+
+```kotlin
+@Composable
+fun TicketPractice() {
+
+    Row {
+        Text("Evening ticket for the city museum")
+        Text("1")
+    }
+}
+```
+
+**Does the total need a second saveable number?**
+
+<details>
+<summary>Reveal the answer</summary>
+
+Saving quantity is enough. Total and button availability can be recalculated from that input.
+
+</details>
+
+<a id="lesson-07s"></a>
+
+## 07s · A ticket selector on a narrow screen · solution
+
+TicketSolution stores the quantity with rememberSaveable and calculates the total as quantity × 12. TicketRow displays the value and proposes a replacement via onQuantityChange. Both labels use the same updated input. The enabled conditions disable actions at the limits. Weight gives the title the remaining width, while maxLines and ellipsis fit text within it. Storing a separate total would allow the two numbers to drift after a missed write.
+
+[TicketSolution.kt](../../app/src/main/java/dev/lessons/compose/layout/TicketSolution.kt) · [Worked example and screenshot](../../homework/02-tickets/solution.md)
+
+```kotlin
+@Composable
+fun TicketSolution() {
+    var quantity by rememberSaveable { mutableIntStateOf(1) }
+    Column {
+        TicketRow(quantity) { quantity = it }
+
+        Text("Total: ${quantity * 12} credits")
+    }
+}
+```
+
+**Rotate at four tickets and tap Less. What total do you expect?**
+
+<details>
+<summary>Reveal the answer</summary>
+
+Rotation restores 4 and the total is 48 credits. One decrement gives 3 and the total becomes 36 credits.
 
 </details>
 

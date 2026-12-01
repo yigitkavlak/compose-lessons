@@ -6,11 +6,15 @@ List the changing inputs first: query, onlyFavorites and favoriteIds. The source
 
 The semantics tree exposes a control's label, role, state and action to accessibility services and UI tests. Row.toggleable handles the action and role here. The inner Checkbox draws the same value with onCheckedChange = null. The label and box can therefore act as one control. In the UI test, check what the user sees and whether they can recover from the empty filter.
 
+[Catalog assignment and acceptance criteria](../../homework/03-catalog/README.md)
+
+<a id="lesson-09p"></a>
+
 ## 09p · Build your own catalog
 
 This is your editable starting screen. Implement search and favorites before opening the reference implementation in lesson 09.
 
-[CatalogPractice.kt](../../app/src/main/java/dev/lessons/compose/CatalogPractice.kt)
+[CatalogPractice.kt](../../app/src/main/java/dev/lessons/compose/workshop/CatalogPractice.kt)
 
 ```kotlin
 @Composable
@@ -33,11 +37,13 @@ Turn Favorites only off after removing the last favorite. All three products sho
 
 </details>
 
+<a id="lesson-09"></a>
+
 ## 09 · Catalog workshop
 
 The screen owns the query, filter and favorite IDs. Visible products are calculated from those inputs.
 
-[CatalogWorkshop.kt](../../app/src/main/java/dev/lessons/compose/CatalogWorkshop.kt)
+[CatalogWorkshop.kt](../../app/src/main/java/dev/lessons/compose/workshop/CatalogWorkshop.kt)
 
 ```kotlin
 var query by rememberSaveable { mutableStateOf("") }
@@ -58,11 +64,13 @@ None. Store query, favorites and the filter choice. Derive the visible items. Re
 
 </details>
 
+<a id="lesson-09b"></a>
+
 ## 09b · List, detail and a state holder
 
 The ViewModel owns completed topics and exposes a StateFlow. The UI collects the flow while active. A saveable selection determines which screen is visible.
 
-[ReadingList.kt](../../app/src/main/java/dev/lessons/compose/ReadingList.kt)
+[ReadingList.kt](../../app/src/main/java/dev/lessons/compose/workshop/ReadingList.kt)
 
 ```kotlin
 class ReadingListViewModel : ViewModel() {

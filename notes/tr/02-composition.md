@@ -6,11 +6,13 @@ Composition, çağrıların ve hatırlanan değerlerin yaşayan kaydıdır. Bir 
 
 remember { … } içindeki hesap aynı konumda tekrar kullanılır. remember(key) biçiminde anahtar değişirse hesap yenilenir. Dönen nesnenin alanlarını izlemek ayrı bir karardır. State okumasını metni kuran fonksiyonda bul, yazmayı olayda bul. Fonksiyon gövdesinde ağ isteği veya sayaç artırma gibi dış etkiler başlatırsan yeniden çalışma bu işleri tekrarlayabilir.
 
+<a id="lesson-03"></a>
+
 ## 03 · Derleyici ve Composer
 
 Kotlin eklentisi composable çağrılarını dönüştürür. Taşınan Composer bağlamı, çalışma zamanının önceki çağrı kayıtlarıyla yeni çalışmayı eşleştirmesine yardım eder. Uygulama kodu bu parametreyi elle geçmez.
 
-[CompilerExample.kt](../../app/src/main/java/dev/lessons/compose/CompilerExample.kt)
+[CompilerExample.kt](../../app/src/main/java/dev/lessons/compose/composition/CompilerExample.kt)
 
 ```kotlin
 @Composable
@@ -39,11 +41,13 @@ Ebeveyn yeni String ile Message çağırır. Compose bu tarifin gerektirdiği de
 
 </details>
 
+<a id="lesson-04a"></a>
+
 ## 04a · Çağrı yerinin kimliği
 
 Aynı LocalCounter tanımı iki konumdan çağrılır. Her konumdaki remember kendi sayaç nesnesini saklar.
 
-[IndependentCounters.kt](../../app/src/main/java/dev/lessons/compose/IndependentCounters.kt) · [SharedExamples.kt](../../app/src/main/java/dev/lessons/compose/SharedExamples.kt)
+[IndependentCounters.kt](../../app/src/main/java/dev/lessons/compose/composition/IndependentCounters.kt) · [SharedExamples.kt](../../app/src/main/java/dev/lessons/compose/SharedExamples.kt)
 
 ```kotlin
 @Composable
@@ -73,11 +77,13 @@ fun LocalCounter(name: String) {
 
 </details>
 
+<a id="lesson-04b"></a>
+
 ## 04b · Composition'dan ayrılmak
 
 Runtime, remember sonucunu çağrının konumuyla ilişkilendirir. Slot table bu ilişkiyi sürdüren kayıtları barındırır. Koşullu dal kaldırıldığında ona ait kayıt unutulur.
 
-[ConditionalCounter.kt](../../app/src/main/java/dev/lessons/compose/ConditionalCounter.kt) · [SharedExamples.kt](../../app/src/main/java/dev/lessons/compose/SharedExamples.kt)
+[ConditionalCounter.kt](../../app/src/main/java/dev/lessons/compose/composition/ConditionalCounter.kt) · [SharedExamples.kt](../../app/src/main/java/dev/lessons/compose/SharedExamples.kt)
 
 ```kotlin
 @Composable
@@ -102,11 +108,13 @@ fun ConditionalCounter() {
 
 </details>
 
+<a id="lesson-05a"></a>
+
 ## 05a · Saklamak ve gözlemlemek
 
 remember sıradan bir Kotlin nesnesini de koruyabilir. Nesnenin normal alanı kendine yazıldığını Compose'a bildirmez. Snapshot state ise okumanın yapıldığı kapsamı izlemeye yarar.
 
-[PlainAndObservable.kt](../../app/src/main/java/dev/lessons/compose/PlainAndObservable.kt)
+[PlainAndObservable.kt](../../app/src/main/java/dev/lessons/compose/composition/PlainAndObservable.kt)
 
 ```kotlin
 private class PlainCounter(var value: Int = 0)
@@ -137,11 +145,13 @@ fun PlainAndObservable() {
 
 </details>
 
+<a id="lesson-05"></a>
+
 ## 05 · Okuma ve yeniden çalışma
 
 State nesnesini bir çocuğa iletmek ile .value değerini okumak farklı işlemlerdir. CounterValue değeri metni kurarken okuduğu için değişiklikten haberdar olacak kapsam burada oluşur.
 
-[StateReads.kt](../../app/src/main/java/dev/lessons/compose/StateReads.kt)
+[StateReads.kt](../../app/src/main/java/dev/lessons/compose/composition/StateReads.kt)
 
 ```kotlin
 @Composable

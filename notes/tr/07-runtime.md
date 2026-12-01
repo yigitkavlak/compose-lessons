@@ -6,11 +6,13 @@ Bir composable'ın derleyici raporunda skippable görünmesi, her çağrıda atl
 
 Snapshot deneyinde üç okuma yerini yaz. Bir iş aynı state nesnesine sahipken bile hangi snapshot içinde okuduğu gördüğü sürümü değiştirir. Effect deneyinde ise bir zaman çizgisi çiz: giriş, anahtar değişimi, çıkış, tekrar giriş. SideEffect başarıyla uygulanan composition'dan sonra gözlem yapmak için, LaunchedEffect ise yaşam döngülü askıya alınabilir iş için kullanılır.
 
+<a id="lesson-10a"></a>
+
 ## 10a · Kararlı girdiler ve strong skipping
 
 Derleyici yeniden başlatılabilir bir fonksiyon için atlama yolu üretebilir. Strong skipping altında buradaki kararsız List girdisinde nesne kimliği karşılaştırılır.
 
-[SkippingLab.kt](../../app/src/main/java/dev/lessons/compose/SkippingLab.kt)
+[SkippingLab.kt](../../app/src/main/java/dev/lessons/compose/runtime/SkippingLab.kt)
 
 ```kotlin
 @Composable
@@ -45,11 +47,13 @@ Bir yol aynı nesneyi, diğeri her çalışmada yeni ArrayList'i iletir. Ebeveyn
 
 </details>
 
+<a id="lesson-10b"></a>
+
 ## 10b · Snapshot içinde yalıtılmış yazma
 
 Mutable snapshot aynı state nesnesinin taslak değerini kendi bağlamında görebilir. Başarılı apply bu yazmayı dışarıya yayımlar.
 
-[SnapshotLab.kt](../../app/src/main/java/dev/lessons/compose/SnapshotLab.kt)
+[SnapshotLab.kt](../../app/src/main/java/dev/lessons/compose/runtime/SnapshotLab.kt)
 
 ```kotlin
 @Composable
@@ -85,11 +89,13 @@ Taslak 10'u 12 yapar, dış okuma apply öncesi 10 görür, sonrasında 12 gör�
 
 </details>
 
+<a id="lesson-10c"></a>
+
 ## 10c · Bir effect ne zaman iptal olur?
 
 LaunchedEffect çağrısı composition'da kaldığı sürece anahtarına bağlı bir coroutine yönetir. Anahtar değişince eski iş iptal edilir. Çağrı daldan çıkınca iş de sona erer.
 
-[EffectKeysLab.kt](../../app/src/main/java/dev/lessons/compose/EffectKeysLab.kt)
+[EffectKeysLab.kt](../../app/src/main/java/dev/lessons/compose/runtime/EffectKeysLab.kt)
 
 ```kotlin
 @Composable
@@ -129,7 +135,7 @@ Güncel kanal B için yeni iş başlar, gecikmenin ardından Received from B gö
 **Derleyici kararını incele.** Proje kökünden çalıştır.
 
 ```sh
-./gradlew :app:compileDebugKotlin -PlessonReports
+./gradlew :app:compileDebugKotlin -PlessonReports --rerun-tasks
 ```
 
 app/build/lesson-reports içindeki composables raporunda LabelSummary ara. Fonksiyonun restartable/skippable niteliklerini ve labels parametresinin kararlılığını ayrı oku. Sonra 10a’daki aynı/yeni nesne deneyini tekrar et.

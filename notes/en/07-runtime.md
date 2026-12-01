@@ -6,11 +6,13 @@ A skippable entry in a compiler report does not promise a skip on every call. In
 
 Mark the three read sites in the snapshot lab. Even for the same state object, the snapshot in which a read occurs can affect the version it sees. For effects, draw a timeline: enter, change key, leave, re-enter. SideEffect can observe successfully applied composition, while LaunchedEffect manages suspending work across that call's lifetime.
 
+<a id="lesson-10a"></a>
+
 ## 10a · Stable inputs and strong skipping
 
 The compiler can generate a skip path for a restartable composable. With strong skipping, an unstable List parameter is compared by identity.
 
-[SkippingLab.kt](../../app/src/main/java/dev/lessons/compose/SkippingLab.kt)
+[SkippingLab.kt](../../app/src/main/java/dev/lessons/compose/runtime/SkippingLab.kt)
 
 ```kotlin
 @Composable
@@ -45,11 +47,13 @@ LabelSummary receives a List. Reuse on passes the same instance. Reuse off alloc
 
 </details>
 
+<a id="lesson-10b"></a>
+
 ## 10b · Snapshot isolation
 
 A mutable snapshot can read its own writes before other snapshots can see them. Applying it publishes the staged value.
 
-[SnapshotLab.kt](../../app/src/main/java/dev/lessons/compose/SnapshotLab.kt)
+[SnapshotLab.kt](../../app/src/main/java/dev/lessons/compose/runtime/SnapshotLab.kt)
 
 ```kotlin
 @Composable
@@ -85,11 +89,13 @@ Both reads access the same state object under different snapshots. The isolated 
 
 </details>
 
+<a id="lesson-10c"></a>
+
 ## 10c · Effect lifetime
 
 LaunchedEffect owns a coroutine while its call remains in the composition. A different key replaces the current job.
 
-[EffectKeysLab.kt](../../app/src/main/java/dev/lessons/compose/EffectKeysLab.kt)
+[EffectKeysLab.kt](../../app/src/main/java/dev/lessons/compose/runtime/EffectKeysLab.kt)
 
 ```kotlin
 @Composable
@@ -129,7 +135,7 @@ Changing the channel cancels the old delay and starts a job for the new key. Rem
 **Inspect the compiler decision.** Run from the project root.
 
 ```sh
-./gradlew :app:compileDebugKotlin -PlessonReports
+./gradlew :app:compileDebugKotlin -PlessonReports --rerun-tasks
 ```
 
 Find LabelSummary in the composables report under app/build/lesson-reports. Read the restartable/skippable properties separately from the stability of the labels parameter. Then repeat the same-instance/new-instance experiment in 10a.

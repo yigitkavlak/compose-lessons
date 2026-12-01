@@ -1,0 +1,8 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="07s · Ticket selector with a shared total" type="AndroidRunConfigurationType" factoryName="Android App">
+    <module name="ComposeLessons.app.main" />
+    <option name="MODE" value="deepLink" />
+    <option name="DEEP_LINK" value="composelessons://lesson/07s" />
+    <method v="2"><option name="Android.Gradle.BeforeRunTask" enabled="true" /></method>
+  </configuration>
+</component>

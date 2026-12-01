@@ -4,6 +4,8 @@
 
 Your first milestone is to change **Hello, Ada!**. Your final challenge is to build a searchable favorites screen and explain why specific parts of a UI run again. Every chapter uses the actual Android Studio lessons. Predict an outcome before opening the answer, then change one input to test your reasoning.
 
+[Learning paths and file map for all 32 examples](paths.md) · [Debugging guide](debugging.md) · [Assignments and answers](../../homework/README.md)
+
 ## First run
 
 1. In Android Studio, open the folder containing settings.gradle.kts. Install Android SDK Platform 36 in SDK Manager and use JDK 17 or 21 for Gradle. The first sync downloads dependencies.
@@ -12,16 +14,16 @@ Your first milestone is to change **Hello, Ada!**. Your final challenge is to bu
 
 ## Contents
 
-- [01 · From XML to your first composable](01-foundations.md) · 00, 01a, 01b, 02a, 02b
+- [01 · From XML to your first composable](01-foundations.md) · 00, 01a, 01b, 02a, 02b, 02p, 02s
 - [02 · From compiler to observed read](02-composition.md) · 03, 04a, 04b, 05a, 05
 - [03 · State ownership and lifetime](03-state.md) · 06a, 06b, 06c
-- [04 · Measuring, placing and drawing a screen](04-layout.md) · 07a, 07b, 07c, 07d
+- [04 · Measuring, placing and drawing a screen](04-layout.md) · 07a, 07b, 07c, 07d, 07p, 07s
 - [05 · List identity and request states](05-lists.md) · 08a, 08b, 08c
 - [06 · Workshop, accessibility and screen tests](06-workshop.md) · 09p, 09, 09b
 - [07 · Skipping, snapshots and effect lifetime](07-runtime.md) · 10a, 10b, 10c
 - [08 · Read scopes and performance experiments](08-performance.md) · 10d, 10e
 
-[First lesson source](../../app/src/main/java/dev/lessons/compose/FirstScreen.kt) · [Presentation and instructor materials](../../README.md)
+[First lesson source](../../app/src/main/java/dev/lessons/compose/foundations/FirstScreen.kt) · [Presentation and instructor materials](../../README.md)
 
 ## If you get stuck
 

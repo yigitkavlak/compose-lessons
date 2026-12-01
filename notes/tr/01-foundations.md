@@ -8,11 +8,13 @@ Kotlin okuma anahtarı: fun bir fonksiyon tanımlar, name: String metin türünd
 
 [MainActivity.kt](../../app/src/main/java/dev/lessons/compose/MainActivity.kt) · [favorite.xml](../../app/src/main/res/layout/favorite.xml)
 
+<a id="lesson-00"></a>
+
 ## 00 · İlk ekranı oku ve değiştir
 
 Bir composable, Compose bağlamında çağrılabilen bir Kotlin fonksiyonudur. FirstScreen bir Column içinde iki Text çağırır. Kotlin satırlarının sırası burada ekrandaki dikey sıraya dönüşür.
 
-[FirstScreen.kt](../../app/src/main/java/dev/lessons/compose/FirstScreen.kt)
+[FirstScreen.kt](../../app/src/main/java/dev/lessons/compose/foundations/FirstScreen.kt)
 
 ```kotlin
 @Composable
@@ -36,11 +38,13 @@ Bir name parametresi alıp Text içinde kullan. Column içinde fonksiyonu iki fa
 
 </details>
 
+<a id="lesson-01a"></a>
+
 ## 01a · XML ile favori düğmesi
 
 LayoutInflater, favorite.xml içindeki etiketlerden View nesneleri oluşturur. AndroidView, bu küçük View ağacını dersin Compose ekranına yerleştirir. Dinleyici, bulduğu nesnelerin özelliklerini sonradan değiştirir.
 
-[XmlFavorite.kt](../../app/src/main/java/dev/lessons/compose/XmlFavorite.kt)
+[XmlFavorite.kt](../../app/src/main/java/dev/lessons/compose/foundations/XmlFavorite.kt)
 
 ```kotlin
 @Composable
@@ -72,11 +76,13 @@ fun XmlFavorite() {
 
 </details>
 
+<a id="lesson-01b"></a>
+
 ## 01b · Aynı davranışı durumdan çiz
 
 favorite tek bir soruyu yanıtlar. Ürün favori mi? Yıldızın ekranda bulunması da düğme metni de bu cevaptan hesaplanır. Tıklama kodunda güncellenecek iki View araman gerekmez.
 
-[ComposeFavorite.kt](../../app/src/main/java/dev/lessons/compose/ComposeFavorite.kt)
+[ComposeFavorite.kt](../../app/src/main/java/dev/lessons/compose/foundations/ComposeFavorite.kt)
 
 ```kotlin
 @Composable
@@ -102,11 +108,13 @@ Koşullu Text composition'dan çıkar. true olunca aynı dal yeniden eklenir. D�
 
 </details>
 
+<a id="lesson-02a"></a>
+
 ## 02a · Bir tanım, iki çağrı
 
 setContent, Activity'nin Compose içeriği için giriş noktasıdır. Greeting adını parametreden alır. Her çağrı yerinde farklı bir argüman kullanılabilir.
 
-[Greetings.kt](../../app/src/main/java/dev/lessons/compose/Greetings.kt)
+[Greetings.kt](../../app/src/main/java/dev/lessons/compose/foundations/Greetings.kt)
 
 ```kotlin
 @Composable
@@ -134,11 +142,13 @@ Fonksiyonun gövdesi ortaktır, dolayısıyla metin şablonunu orada değiştiri
 
 </details>
 
+<a id="lesson-02b"></a>
+
 ## 02b · İçerik ve olay fonksiyonları
 
 TitledCard başlığı ve içeriği yerleştirir. content parametresinin türündeki @Composable, içine Text ya da Button çağrısı koyabilmeni sağlar. onClick bir girdiyi daha sonra işleyecek normal fonksiyondur.
 
-[ContentLambdas.kt](../../app/src/main/java/dev/lessons/compose/ContentLambdas.kt)
+[ContentLambdas.kt](../../app/src/main/java/dev/lessons/compose/foundations/ContentLambdas.kt)
 
 ```kotlin
 @Composable
@@ -171,6 +181,77 @@ private fun TitledCard(title: String, content: @Composable () -> Unit) {
 <summary>Cevabı ve gerekçeyi aç</summary>
 
 Olayda bir durum değerini değiştir. Kartın içerik bloğunda o değeri okuyup Text'i koşullu çağır. Böylece düğmeye dokunma zamanı ile içeriğin tarif edildiği zaman ayrılır.
+
+</details>
+
+<a id="lesson-02p"></a>
+
+## 02p · İki teslimat kartı · başlangıç
+
+02p'yi çalıştır ve dört metnin sırasını kaydet. NoticePractice.kt içinde başlık ve içerik alan bir Notice oluştur. İlk çağrıda Desk 4, ikinci çağrıda Friday ve Bring your ticket göster. Başlık düzenini yalnızca Notice içinde belirle.
+
+[NoticePractice.kt](../../app/src/main/java/dev/lessons/compose/foundations/NoticePractice.kt) · [Ödev ve kabul ölçütleri](../../homework/01-notices/README.tr.md)
+
+```kotlin
+@Composable
+fun NoticePractice() {
+
+    Column {
+        Text("Pickup")
+        Text("Desk 4")
+        Text("Delivery")
+        Text("Friday")
+    }
+}
+```
+
+**Ortak kartın hangi kısımları sabit kalmalı?**
+
+<details>
+<summary>Cevabı aç</summary>
+
+Başlık ile içerik arasındaki yerleşimi kart belirler. Gövdedeki çocukları çağıran verir.
+
+</details>
+
+<a id="lesson-02s"></a>
+
+## 02s · İki teslimat kartı · çözüm
+
+NoticeSolution iki ayrı Notice çağırır. Ortak Card ve Column başlığın konumunu belirler. content() ilk çağrıda bir Text, ikinci çağrıda iki Text ekler. Eğer iki kartta da aynı gövde görünüyorsa gövdeyi ortak fonksiyonda sabit yazıp yazmadığını kontrol et. Sadece başlıklar görünüyorsa içerik parametresini tanımlamış ama çağırmamış olabilirsin.
+
+[NoticeSolution.kt](../../app/src/main/java/dev/lessons/compose/foundations/NoticeSolution.kt) · [Çözümlü örnek ve ekran görüntüsü](../../homework/01-notices/solution.tr.md)
+
+```kotlin
+@Composable
+fun NoticeSolution() {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Notice("Pickup") { Text("Desk 4") }
+        Notice("Delivery") {
+            Text("Friday")
+            Text("Bring your ticket")
+        }
+    }
+}
+
+@Composable
+private fun Notice(title: String, content: @Composable () -> Unit) {
+    Card {
+        Column(Modifier.padding(12.dp)) {
+            Text(title, style = MaterialTheme.typography.titleMedium)
+
+            content()
+        }
+    }
+}
+```
+
+**Pickup gövdesine bir Text daha eklersen hangi kart değişir?**
+
+<details>
+<summary>Cevabı aç</summary>
+
+Yalnızca Pickup. İki çağrı aynı Notice fonksiyonuna farklı içerik lambdaları geçirir.
 
 </details>
 

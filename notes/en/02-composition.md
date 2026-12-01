@@ -6,11 +6,13 @@ A composition maintains relationships between calls and remembered values. Trace
 
 The calculation in remember { … } is reused at the same position. With remember(key), a changed key asks for a fresh calculation. Observation of fields on the resulting object is a separate decision. Locate the state read where text is composed and the write in the event. Starting a network request or incrementing an external counter in a composable body could repeat that work on recomposition.
 
+<a id="lesson-03"></a>
+
 ## 03 · Compiler and Composer
 
 The compiler adds an implicit Composer parameter and change-tracking code. The runtime uses this context to track positions in the composition.
 
-[CompilerExample.kt](../../app/src/main/java/dev/lessons/compose/CompilerExample.kt)
+[CompilerExample.kt](../../app/src/main/java/dev/lessons/compose/composition/CompilerExample.kt)
 
 ```kotlin
 @Composable
@@ -39,11 +41,13 @@ The compiler plugin rewrites the call and passes the composition context. Messag
 
 </details>
 
+<a id="lesson-04a"></a>
+
 ## 04a · Call identity
 
 Each call to remember associates a value with its position in the composition. Two calls to the same function can hold separate state.
 
-[IndependentCounters.kt](../../app/src/main/java/dev/lessons/compose/IndependentCounters.kt) · [SharedExamples.kt](../../app/src/main/java/dev/lessons/compose/SharedExamples.kt)
+[IndependentCounters.kt](../../app/src/main/java/dev/lessons/compose/composition/IndependentCounters.kt) · [SharedExamples.kt](../../app/src/main/java/dev/lessons/compose/SharedExamples.kt)
 
 ```kotlin
 @Composable
@@ -73,11 +77,13 @@ Upper 3, Lower 1. Each call remembers its own counter at its own position. Shari
 
 </details>
 
+<a id="lesson-04b"></a>
+
 ## 04b · Leaving the composition
 
 The runtime associates remembered values with call groups. The slot table stores these records.
 
-[ConditionalCounter.kt](../../app/src/main/java/dev/lessons/compose/ConditionalCounter.kt) · [SharedExamples.kt](../../app/src/main/java/dev/lessons/compose/SharedExamples.kt)
+[ConditionalCounter.kt](../../app/src/main/java/dev/lessons/compose/composition/ConditionalCounter.kt) · [SharedExamples.kt](../../app/src/main/java/dev/lessons/compose/SharedExamples.kt)
 
 ```kotlin
 @Composable
@@ -102,11 +108,13 @@ The lower value survives. Removing the upper call discards its remembered state.
 
 </details>
 
+<a id="lesson-05a"></a>
+
 ## 05a · Remembering and observing
 
 An ordinary field can retain a new value without notifying Compose. Snapshot state tracks reads and schedules updates.
 
-[PlainAndObservable.kt](../../app/src/main/java/dev/lessons/compose/PlainAndObservable.kt)
+[PlainAndObservable.kt](../../app/src/main/java/dev/lessons/compose/composition/PlainAndObservable.kt)
 
 ```kotlin
 private class PlainCounter(var value: Int = 0)
@@ -137,11 +145,13 @@ After the first two taps both labels still show zero. The plain field already ho
 
 </details>
 
+<a id="lesson-05"></a>
+
 ## 05 · State reads and recomposition
 
 A snapshot state read is tracked in its scope. The Recomposer coordinates work for invalidated scopes when the value changes.
 
-[StateReads.kt](../../app/src/main/java/dev/lessons/compose/StateReads.kt)
+[StateReads.kt](../../app/src/main/java/dev/lessons/compose/composition/StateReads.kt)
 
 ```kotlin
 @Composable

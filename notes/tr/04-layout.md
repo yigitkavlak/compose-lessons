@@ -6,11 +6,13 @@ Bir profil satırını tasarlarken önce ebeveyn-çocuk ilişkisini çiz. Ebevey
 
 Arrangement, ana eksende çocukların arasındaki alanı düzenler. Alignment diğer eksende çocuğun yerini belirleyebilir. Box çocukları üst üste yerleştirir. Görsel olarak aynı görünen iki düğmenin etkileşim alanları farklı olabilir: zincirde padding'i hangi modifier'ın sardığını ve kullanılan ebeveyn kapsamını incele.
 
+<a id="lesson-07a"></a>
+
 ## 07a · Bir karenin aşamaları
 
 Composition hangi içeriğin var olduğunu belirler. Layout boyutu ölçer ve konumu seçer. Draw pikselleri boyar. Durumun okunduğu aşama, değişikliğin yeniden gerektirdiği işi etkiler.
 
-[FramePhases.kt](../../app/src/main/java/dev/lessons/compose/FramePhases.kt)
+[FramePhases.kt](../../app/src/main/java/dev/lessons/compose/layout/FramePhases.kt)
 
 ```kotlin
 @Composable
@@ -42,11 +44,13 @@ Bu örnekte renk drawBehind çalışırken okunur. Renk yazımı çizimi geçers
 
 </details>
 
+<a id="lesson-07b"></a>
+
 ## 07b · Row, Column ve Box ile profil
 
 Row avatarı ve metin grubunu yan yana dizer. Column ad ve rolü alt alta koyar. Box içindeki rozet, avatarın üstünde bağımsız hizalanabilir.
 
-[ProfileLayout.kt](../../app/src/main/java/dev/lessons/compose/ProfileLayout.kt)
+[ProfileLayout.kt](../../app/src/main/java/dev/lessons/compose/layout/ProfileLayout.kt)
 
 ```kotlin
 @Composable
@@ -76,11 +80,13 @@ BoxScope.align çocuğu kutunun iki ekseninde konumlandırır. Row'un hizalama k
 
 </details>
 
+<a id="lesson-07c"></a>
+
 ## 07c · Modifier sırası ve dokunma alanı
 
 Bir modifier zincirini dıştan içe oku. clickable önce yazılırsa içteki padding'i sarar. Padding önce yazılırsa renkli kenarın bir bölümü tıklamanın dışında kalır.
 
-[TouchTargets.kt](../../app/src/main/java/dev/lessons/compose/TouchTargets.kt)
+[TouchTargets.kt](../../app/src/main/java/dev/lessons/compose/layout/TouchTargets.kt)
 
 ```kotlin
 @Composable
@@ -107,11 +113,13 @@ Dış kenarda yalnızca ilk sayaç artar. Örnekte iç hedefe en az 48 dp yükse
 
 </details>
 
+<a id="lesson-07d"></a>
+
 ## 07d · Kısıtlı genişlikte weight
 
 Row yatay alanda önce ağırlıksız çocukları ölçer. Ağırlıklı başlık, fiyattan sonra kalan payı alır. maxLines ve ellipsis metni bu paya sığdırır.
 
-[WeightedWidth.kt](../../app/src/main/java/dev/lessons/compose/WeightedWidth.kt)
+[WeightedWidth.kt](../../app/src/main/java/dev/lessons/compose/layout/WeightedWidth.kt)
 
 ```kotlin
 @Composable
@@ -137,6 +145,63 @@ fun WeightedWidth() {
 <summary>Cevabı ve gerekçeyi aç</summary>
 
 Satır sayısı metnin yüksekliğini sınırlar. Ebeveynin yatay alanı nasıl dağıtacağını weight belirler. İkinci satırda ağırlıksız fiyatın ölçüsü önce ayrılır.
+
+</details>
+
+<a id="lesson-07p"></a>
+
+## 07p · Dar ekranda bilet seçici · başlangıç
+
+07p içindeki statik satırla başla. Ebeveyne kaydedilebilir bir miktar ekle. Alt satıra miktarı ve değişiklik callback'ini geçir. Less ve More ekle, toplamı altta göster. Preview genişliğini 280 dp yapıp kontrol et.
+
+[TicketPractice.kt](../../app/src/main/java/dev/lessons/compose/layout/TicketPractice.kt) · [Ödev ve kabul ölçütleri](../../homework/02-tickets/README.tr.md)
+
+```kotlin
+@Composable
+fun TicketPractice() {
+
+    Row {
+        Text("Evening ticket for the city museum")
+        Text("1")
+    }
+}
+```
+
+**Toplam için ayrı bir kaydedilebilir sayı gerekli mi?**
+
+<details>
+<summary>Cevabı aç</summary>
+
+Miktarı kaydetmek yeterli. Toplam ve düğmelerin etkinliği miktardan yeniden hesaplanabilir.
+
+</details>
+
+<a id="lesson-07s"></a>
+
+## 07s · Dar ekranda bilet seçici · çözüm
+
+TicketSolution sayıyı rememberSaveable ile saklar, toplamı quantity × 12 olarak okur. TicketRow mevcut miktarı gösterir ve onQuantityChange ile yeni bir sayı önerir. Ebeveyn güncellenince sayı ve toplam aynı girdiyi kullanır. İki sınırda enabled koşulu kullanıcı eylemini kapatır. Başlıktaki weight kalan eni, maxLines ve ellipsis bu ene sığacak görünümü belirler. Toplamı ayrıca saklarsan bir yazmayı unutmak iki değerin ayrışmasına yeter.
+
+[TicketSolution.kt](../../app/src/main/java/dev/lessons/compose/layout/TicketSolution.kt) · [Çözümlü örnek ve ekran görüntüsü](../../homework/02-tickets/solution.tr.md)
+
+```kotlin
+@Composable
+fun TicketSolution() {
+    var quantity by rememberSaveable { mutableIntStateOf(1) }
+    Column {
+        TicketRow(quantity) { quantity = it }
+
+        Text("Total: ${quantity * 12} credits")
+    }
+}
+```
+
+**Dört biletle cihazı döndürüp Less düğmesine basarsan toplam ne olur?**
+
+<details>
+<summary>Cevabı aç</summary>
+
+Dönüşte miktar 4, toplam 48 kredidir. Bir azaltma miktarı 3 yapar ve toplam 36 kredi olur.
 
 </details>
 

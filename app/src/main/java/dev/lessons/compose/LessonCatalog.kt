@@ -1,6 +1,38 @@
 package dev.lessons.compose
 
 import androidx.compose.runtime.Composable
+import dev.lessons.compose.collections.KeyedList
+import dev.lessons.compose.collections.PositionalList
+import dev.lessons.compose.collections.RequestStates
+import dev.lessons.compose.composition.CompilerExample
+import dev.lessons.compose.composition.ConditionalCounter
+import dev.lessons.compose.composition.IndependentCounters
+import dev.lessons.compose.composition.PlainAndObservable
+import dev.lessons.compose.composition.StateReads
+import dev.lessons.compose.foundations.ComposeFavorite
+import dev.lessons.compose.foundations.ContentLambdas
+import dev.lessons.compose.foundations.FirstScreen
+import dev.lessons.compose.foundations.Greetings
+import dev.lessons.compose.foundations.NoticePractice
+import dev.lessons.compose.foundations.NoticeSolution
+import dev.lessons.compose.foundations.XmlFavorite
+import dev.lessons.compose.layout.FramePhases
+import dev.lessons.compose.layout.ProfileLayout
+import dev.lessons.compose.layout.TicketPractice
+import dev.lessons.compose.layout.TicketSolution
+import dev.lessons.compose.layout.TouchTargets
+import dev.lessons.compose.layout.WeightedWidth
+import dev.lessons.compose.runtime.EffectKeysLab
+import dev.lessons.compose.runtime.PlacementLab
+import dev.lessons.compose.runtime.SkippingLab
+import dev.lessons.compose.runtime.SnapshotLab
+import dev.lessons.compose.runtime.ThresholdLab
+import dev.lessons.compose.state.StateLifetime
+import dev.lessons.compose.state.StateOwnership
+import dev.lessons.compose.state.ThemeAndInput
+import dev.lessons.compose.workshop.CatalogPractice
+import dev.lessons.compose.workshop.CatalogWorkshop
+import dev.lessons.compose.workshop.ReadingList
 
 data class Lesson(val code: String, val title: String, val explanation: String, val exercise: String, val example: @Composable () -> Unit)
 
@@ -10,6 +42,8 @@ val lessons = listOf(
     Lesson("01b", "Declarative favorites", "The current state determines which content Compose displays. Tapping updates the favorite state.", "Add and remove the favorite. Find the condition that includes the star.") { ComposeFavorite() },
     Lesson("02a", "One function, two calls", "setContent defines the activity’s Compose content. A composable can call other composables with different arguments.", "Compare the names. Change the first argument and open its preview.") { Greetings() },
     Lesson("02b", "Content and event lambdas", "A composable content lambda describes UI. A click handler runs when the user taps.", "Compare the two cards and tap the button in the second one.") { ContentLambdas() },
+    Lesson("02p", "Build two notice cards", "The starter draws two notices in one column. Extract a shared card with a composable content parameter.", "Keep the two headings and add a second line only to Delivery. Compare your screen with 02s.") { NoticePractice() },
+    Lesson("02s", "Notice cards with content slots", "One Notice function hosts both bodies. The caller determines how many children appear after each title.", "Add a line inside Pickup and check that Delivery stays the same.") { NoticeSolution() },
     Lesson("03", "Compiler and Composer", "The compiler adds an implicit Composer parameter and change-tracking code. The runtime uses this context to track positions in the composition.", "Change the greeting. Trace the call from the state read to the message.") { CompilerExample() },
     Lesson("04a", "Call identity", "Each call to remember associates a value with its position in the composition. Two calls to the same function can hold separate state.", "Increment the upper counter three times. The lower counter stays at zero.") { IndependentCounters() },
     Lesson("04b", "Leaving the composition", "The runtime associates remembered values with call groups. The slot table stores these records.", "Increment both counters. Hide and show the upper counter. Only its value resets.") { ConditionalCounter() },
@@ -22,6 +56,8 @@ val lessons = listOf(
     Lesson("07b", "Row, Column and Box", "Parents pass constraints to their children and place them after measurement. Row places children horizontally, Column vertically, and Box can layer them.", "Move the badge. Its position changes inside the Box while the name and role stay in place.") { ProfileLayout() },
     Lesson("07c", "Modifier order", "A clickable modifier around padding includes the padded area. Padding outside clickable leaves the surrounding space outside its hit area.", "Tap the colored edge of each box. Only the first box counts the tap there.") { TouchTargets() },
     Lesson("07d", "Weight in a Row", "Row measures unweighted children first. The weighted title uses the remaining space after the price is measured.", "Compare the long titles. The price remains visible on the second row.") { WeightedWidth() },
+    Lesson("07p", "Build a ticket selector", "The starter shows a long title and one ticket. Add a bounded quantity and a total using a single owner.", "Reserve space for Less and More, support one to four tickets at 12 credits each, then rotate.") { TicketPractice() },
+    Lesson("07s", "Ticket selector with a shared total", "The parent owns the saveable quantity. The weighted title takes the space left after measuring the controls.", "Start at 12 credits, add three tickets, rotate and subtract one. Check the total at every step.") { TicketSolution() },
     Lesson("08a", "List identity by position", "Without an explicit key, a lazy list uses position as item identity. Local card state can appear on another product after reordering.", "Expand the first card and reverse the list. The first position stays expanded.") { PositionalList() },
     Lesson("08b", "List identity by product", "A unique, stable product key preserves item identity when the list order changes.", "Expand the first card and reverse the list. Its details follow the same product.") { KeyedList() },
     Lesson("08c", "Loading, error and retry", "One sealed value describes the request. The first local request simulates a failure. Retry starts another request and returns two topics.", "Watch the first request, tap Retry and read the two topics. Preview the Failed branch in RequestStates.kt without waiting for the delay.") { RequestStates() },

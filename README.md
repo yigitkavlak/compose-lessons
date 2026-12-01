@@ -1,12 +1,15 @@
 # Jetpack Compose Lessons
 
-**Course notes** · [Türkçe ders notları](notes/tr/README.md) · [English course notes](notes/en/README.md)
+Start with **00 · Start here: your first screen**. By the catalog workshop you will have built a searchable favorites screen, tested its empty state and traced how Compose updates it. The project includes 32 independently runnable lessons. The app and Kotlin identifiers use English. Short Turkish comments explain the implementation.
 
-**New to Compose? Begin with [the self-study path](LEARN.md) and run 00 · Start here: your first screen.**
+| Where to start | Türkçe | English |
+|---|---|---|
+| Read the course in order | [Ders notları](notes/tr/README.md) | [Course notes](notes/en/README.md) |
+| Find a topic, Kotlin file or Run configuration | [5 öğrenme yolu ve örnek haritası](notes/tr/paths.md) | [5 learning paths and example map](notes/en/paths.md) |
+| Build a feature from a starter | [Ödevler ve cevap anahtarları](homework/README.tr.md) | [Assignments and answer keys](homework/README.md) |
+| Diagnose an unexpected result | [Deney ve hata ayıklama rehberi](notes/tr/debugging.md) | [Experiment and debugging guide](notes/en/debugging.md) |
 
-Explore 28 runnable lessons and exercises. Each example has a Kotlin file, a Compose preview, an Android Studio run configuration and an entry in the app. Inline comments explain Compose internals in Turkish.
-
-The complete teaching bundle includes the [Turkish overview](teaching/Compose-Ozet.html) and [instructor workbook](teaching/Instructor-Workbook.html).
+For a live workshop, open the [Turkish overview slides](teaching/Compose-Ozet.html) and [instructor workbook](teaching/Instructor-Workbook.html). For setup and the catalog grading commands, use the [self-study guide](LEARN.md).
 
 ## Getting started
 
@@ -24,34 +27,38 @@ The local server listens on loopback port 8765. Set `ANDROID_SERIAL` before star
 
 | Lesson | Source | Experiment |
 |---|---|---|
-| 00 · Start here: your first screen | [FirstScreen.kt](app/src/main/java/dev/lessons/compose/FirstScreen.kt) | Open FirstScreen.kt in Android Studio. Change Ada to your name, run again, then add a third Text below the second. |
-| 01a · XML favorites | [XmlFavorite.kt](app/src/main/java/dev/lessons/compose/XmlFavorite.kt) | Tap twice and watch the star and button label change together. |
-| 01b · Declarative favorites | [ComposeFavorite.kt](app/src/main/java/dev/lessons/compose/ComposeFavorite.kt) | Add and remove the favorite. Find the condition that includes the star. |
-| 02a · One function, two calls | [Greetings.kt](app/src/main/java/dev/lessons/compose/Greetings.kt) | Compare the names. Change the first argument and open its preview. |
-| 02b · Content and event lambdas | [ContentLambdas.kt](app/src/main/java/dev/lessons/compose/ContentLambdas.kt) | Compare the two cards and tap the button in the second one. |
-| 03 · Compiler and Composer | [CompilerExample.kt](app/src/main/java/dev/lessons/compose/CompilerExample.kt) | Change the greeting. Trace the call from the state read to the message. |
-| 04a · Call identity | [IndependentCounters.kt](app/src/main/java/dev/lessons/compose/IndependentCounters.kt) | Increment the upper counter three times. The lower counter stays at zero. |
-| 04b · Leaving the composition | [ConditionalCounter.kt](app/src/main/java/dev/lessons/compose/ConditionalCounter.kt) | Increment both counters. Hide and show the upper counter. Only its value resets. |
-| 05a · Remembering and observing | [PlainAndObservable.kt](app/src/main/java/dev/lessons/compose/PlainAndObservable.kt) | Tap Write plain value twice, then Write observable value once. Predict both labels before each tap. |
-| 05 · State reads and recomposition | [StateReads.kt](app/src/main/java/dev/lessons/compose/StateReads.kt) | Tap Increment. Compare the counter and heading recomposition counts in Layout Inspector. |
-| 06a · State lifetime | [StateLifetime.kt](app/src/main/java/dev/lessons/compose/StateLifetime.kt) | Type in both fields and rotate the device with auto-rotate enabled. The second field keeps its text. |
-| 06b · State ownership | [StateOwnership.kt](app/src/main/java/dev/lessons/compose/StateOwnership.kt) | Increase the quantity, check the summary, then reset. Both views use the same value. |
-| 06c · Reusable components and themes | [ThemeAndInput.kt](app/src/main/java/dev/lessons/compose/ThemeAndInput.kt) | Type a name, switch the theme and clear the field. Then move the padding from the caller to the Text inside NameBadge. |
-| 07a · The phases of a frame | [FramePhases.kt](app/src/main/java/dev/lessons/compose/FramePhases.kt) | Try Content, Size and Color. Find the phase that reads the color state. |
-| 07b · Row, Column and Box | [ProfileLayout.kt](app/src/main/java/dev/lessons/compose/ProfileLayout.kt) | Move the badge. Its position changes inside the Box while the name and role stay in place. |
-| 07c · Modifier order | [TouchTargets.kt](app/src/main/java/dev/lessons/compose/TouchTargets.kt) | Tap the colored edge of each box. Only the first box counts the tap there. |
-| 07d · Weight in a Row | [WeightedWidth.kt](app/src/main/java/dev/lessons/compose/WeightedWidth.kt) | Compare the long titles. The price remains visible on the second row. |
-| 08a · List identity by position | [PositionalList.kt](app/src/main/java/dev/lessons/compose/PositionalList.kt) | Expand the first card and reverse the list. The first position stays expanded. |
-| 08b · List identity by product | [KeyedList.kt](app/src/main/java/dev/lessons/compose/KeyedList.kt) | Expand the first card and reverse the list. Its details follow the same product. |
-| 08c · Loading, error and retry | [RequestStates.kt](app/src/main/java/dev/lessons/compose/RequestStates.kt) | Watch the first request, tap Retry and read the two topics. Preview the Failed branch in RequestStates.kt without waiting for the delay. |
-| 09p · Build your own catalog | [CatalogPractice.kt](app/src/main/java/dev/lessons/compose/CatalogPractice.kt) | Edit CatalogPractice.kt. Search for PEN, favorite Pen, clear the search and filter favorites. Remove the last favorite and show an empty message. See LEARN.md for test instructions. |
-| 09 · Catalog workshop | [CatalogWorkshop.kt](app/src/main/java/dev/lessons/compose/CatalogWorkshop.kt) | Favorite Notebook, enable Favorites only, then unfavorite Notebook. Disable the filter and search for pen. |
-| 09b · List, detail and a state holder | [ReadingList.kt](app/src/main/java/dev/lessons/compose/ReadingList.kt) | Open Layouts, mark it complete, rotate and return with Android Back. Check the summary and open the topic again. |
-| 10a · Stable inputs and strong skipping | [SkippingLab.kt](app/src/main/java/dev/lessons/compose/SkippingLab.kt) | Filter Logcat by ComposeLessons. Refresh twice with reuse on, then switch reuse off and refresh twice. |
-| 10b · Snapshot isolation | [SnapshotLab.kt](app/src/main/java/dev/lessons/compose/SnapshotLab.kt) | Run Stage and publish twice. Read the three values captured around each apply. |
-| 10c · Effect lifetime | [EffectKeysLab.kt](app/src/main/java/dev/lessons/compose/EffectKeysLab.kt) | Switch channels and disconnect before the reply arrives. Wait two seconds, reconnect and read the channel name. |
-| 10d · Measurement and placement | [PlacementLab.kt](app/src/main/java/dev/lessons/compose/PlacementLab.kt) | Move the marker twice. Trace the constraints, measured size and relative x coordinate. |
-| 10e · Derived state and read scope | [ThresholdLab.kt](app/src/main/java/dev/lessons/compose/ThresholdLab.kt) | Add four units, then reset. Compare the counter, badge and ThresholdBadge applied messages in Logcat. |
+| 00 · Start here: your first screen | [FirstScreen.kt](app/src/main/java/dev/lessons/compose/foundations/FirstScreen.kt) | Open FirstScreen.kt in Android Studio. Change Ada to your name, run again, then add a third Text below the second. |
+| 01a · XML favorites | [XmlFavorite.kt](app/src/main/java/dev/lessons/compose/foundations/XmlFavorite.kt) | Tap twice and watch the star and button label change together. |
+| 01b · Declarative favorites | [ComposeFavorite.kt](app/src/main/java/dev/lessons/compose/foundations/ComposeFavorite.kt) | Add and remove the favorite. Find the condition that includes the star. |
+| 02a · One function, two calls | [Greetings.kt](app/src/main/java/dev/lessons/compose/foundations/Greetings.kt) | Compare the names. Change the first argument and open its preview. |
+| 02b · Content and event lambdas | [ContentLambdas.kt](app/src/main/java/dev/lessons/compose/foundations/ContentLambdas.kt) | Compare the two cards and tap the button in the second one. |
+| 02p · Build two notice cards | [NoticePractice.kt](app/src/main/java/dev/lessons/compose/foundations/NoticePractice.kt) | Keep the two headings and add a second line only to Delivery. Compare your screen with 02s. |
+| 02s · Notice cards with content slots | [NoticeSolution.kt](app/src/main/java/dev/lessons/compose/foundations/NoticeSolution.kt) | Add a line inside Pickup and check that Delivery stays the same. |
+| 03 · Compiler and Composer | [CompilerExample.kt](app/src/main/java/dev/lessons/compose/composition/CompilerExample.kt) | Change the greeting. Trace the call from the state read to the message. |
+| 04a · Call identity | [IndependentCounters.kt](app/src/main/java/dev/lessons/compose/composition/IndependentCounters.kt) | Increment the upper counter three times. The lower counter stays at zero. |
+| 04b · Leaving the composition | [ConditionalCounter.kt](app/src/main/java/dev/lessons/compose/composition/ConditionalCounter.kt) | Increment both counters. Hide and show the upper counter. Only its value resets. |
+| 05a · Remembering and observing | [PlainAndObservable.kt](app/src/main/java/dev/lessons/compose/composition/PlainAndObservable.kt) | Tap Write plain value twice, then Write observable value once. Predict both labels before each tap. |
+| 05 · State reads and recomposition | [StateReads.kt](app/src/main/java/dev/lessons/compose/composition/StateReads.kt) | Tap Increment. Compare the counter and heading recomposition counts in Layout Inspector. |
+| 06a · State lifetime | [StateLifetime.kt](app/src/main/java/dev/lessons/compose/state/StateLifetime.kt) | Type in both fields and rotate the device with auto-rotate enabled. The second field keeps its text. |
+| 06b · State ownership | [StateOwnership.kt](app/src/main/java/dev/lessons/compose/state/StateOwnership.kt) | Increase the quantity, check the summary, then reset. Both views use the same value. |
+| 06c · Reusable components and themes | [ThemeAndInput.kt](app/src/main/java/dev/lessons/compose/state/ThemeAndInput.kt) | Type a name, switch the theme and clear the field. Then move the padding from the caller to the Text inside NameBadge. |
+| 07a · The phases of a frame | [FramePhases.kt](app/src/main/java/dev/lessons/compose/layout/FramePhases.kt) | Try Content, Size and Color. Find the phase that reads the color state. |
+| 07b · Row, Column and Box | [ProfileLayout.kt](app/src/main/java/dev/lessons/compose/layout/ProfileLayout.kt) | Move the badge. Its position changes inside the Box while the name and role stay in place. |
+| 07c · Modifier order | [TouchTargets.kt](app/src/main/java/dev/lessons/compose/layout/TouchTargets.kt) | Tap the colored edge of each box. Only the first box counts the tap there. |
+| 07d · Weight in a Row | [WeightedWidth.kt](app/src/main/java/dev/lessons/compose/layout/WeightedWidth.kt) | Compare the long titles. The price remains visible on the second row. |
+| 07p · Build a ticket selector | [TicketPractice.kt](app/src/main/java/dev/lessons/compose/layout/TicketPractice.kt) | Reserve space for Less and More, support one to four tickets at 12 credits each, then rotate. |
+| 07s · Ticket selector with a shared total | [TicketSolution.kt](app/src/main/java/dev/lessons/compose/layout/TicketSolution.kt) | Start at 12 credits, add three tickets, rotate and subtract one. Check the total at every step. |
+| 08a · List identity by position | [PositionalList.kt](app/src/main/java/dev/lessons/compose/collections/PositionalList.kt) | Expand the first card and reverse the list. The first position stays expanded. |
+| 08b · List identity by product | [KeyedList.kt](app/src/main/java/dev/lessons/compose/collections/KeyedList.kt) | Expand the first card and reverse the list. Its details follow the same product. |
+| 08c · Loading, error and retry | [RequestStates.kt](app/src/main/java/dev/lessons/compose/collections/RequestStates.kt) | Watch the first request, tap Retry and read the two topics. Preview the Failed branch in RequestStates.kt without waiting for the delay. |
+| 09p · Build your own catalog | [CatalogPractice.kt](app/src/main/java/dev/lessons/compose/workshop/CatalogPractice.kt) | Edit CatalogPractice.kt. Search for PEN, favorite Pen, clear the search and filter favorites. Remove the last favorite and show an empty message. See LEARN.md for test instructions. |
+| 09 · Catalog workshop | [CatalogWorkshop.kt](app/src/main/java/dev/lessons/compose/workshop/CatalogWorkshop.kt) | Favorite Notebook, enable Favorites only, then unfavorite Notebook. Disable the filter and search for pen. |
+| 09b · List, detail and a state holder | [ReadingList.kt](app/src/main/java/dev/lessons/compose/workshop/ReadingList.kt) | Open Layouts, mark it complete, rotate and return with Android Back. Check the summary and open the topic again. |
+| 10a · Stable inputs and strong skipping | [SkippingLab.kt](app/src/main/java/dev/lessons/compose/runtime/SkippingLab.kt) | Filter Logcat by ComposeLessons. Refresh twice with reuse on, then switch reuse off and refresh twice. |
+| 10b · Snapshot isolation | [SnapshotLab.kt](app/src/main/java/dev/lessons/compose/runtime/SnapshotLab.kt) | Run Stage and publish twice. Read the three values captured around each apply. |
+| 10c · Effect lifetime | [EffectKeysLab.kt](app/src/main/java/dev/lessons/compose/runtime/EffectKeysLab.kt) | Switch channels and disconnect before the reply arrives. Wait two seconds, reconnect and read the channel name. |
+| 10d · Measurement and placement | [PlacementLab.kt](app/src/main/java/dev/lessons/compose/runtime/PlacementLab.kt) | Move the marker twice. Trace the constraints, measured size and relative x coordinate. |
+| 10e · Derived state and read scope | [ThresholdLab.kt](app/src/main/java/dev/lessons/compose/runtime/ThresholdLab.kt) | Add four units, then reset. Compare the counter, badge and ThresholdBadge applied messages in Logcat. |
 
 See [SharedExamples.kt](app/src/main/java/dev/lessons/compose/SharedExamples.kt) for shared counters and product cards, and [favorite.xml](app/src/main/res/layout/favorite.xml) for the original View layout.
 
@@ -82,7 +89,7 @@ For the final exercise, give students the acceptance criteria before opening Cat
 
 Chapter 10 extends the introductory course with five experiments based on Jaewoong’s *Jetpack Compose Mechanisms* (July 2026 EPUB). Use the instructor workbook for the chapter map and a walkthrough. Run the labs independently in the app or through their run configurations. The APK runs offline. Logcat instrumentation in 10a and 10e uses the tag `ComposeLessons`.
 
-To inspect the compiler’s actual decisions for this project, run `./gradlew :app:compileDebugKotlin -PlessonReports`. Open the composables report under `app/build/lesson-reports/` and search for `LabelSummary`. Compare its parameter stability and skip eligibility with the runtime log in lesson 10a. Log counts are observations for that run. To evaluate frame cost, record a trace on a representative device with a profileable release build.
+To inspect the compiler’s actual decisions for this project, run `./gradlew :app:compileDebugKotlin -PlessonReports --rerun-tasks`. Open the composables report under `app/build/lesson-reports/` and search for `LabelSummary`. Compare its parameter stability and skip eligibility with the runtime log in lesson 10a. Log counts are observations for that run. To evaluate frame cost, record a trace on a representative device with a profileable release build.
 
 ## References
 

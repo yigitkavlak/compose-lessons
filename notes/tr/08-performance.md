@@ -6,11 +6,13 @@ Bir işaretçi sağa kayarken boyutu sabit kalabilir. Kendi Layout'unda çocuğu
 
 Bir optimizasyon iddiasını sınanabilir kıl. “Sayaç dört kez arttı” davranış ölçüsüdür. “Rozet daha az kez uygulandı” belirli bir okuma kapsamı ve bu çalıştırmadaki log ile sınanır. “Kaydırma hızlandı” iddiası ise temsili cihazda aynı etkileşimin kare sürelerini ölçmeyi gerektirir. derivedStateOf sonuç girdiden daha seyrek değişiyorsa anlamlı olabilir, her basit ifadeye eklemek de maliyetlidir.
 
+<a id="lesson-10d"></a>
+
 ## 10d · Ölçüm ve yerleştirmeyi ayır
 
 Özel Layout, çocuğun minimum kısıtlarını gevşeterek Marker'ı kendi boyutunda ölçer. layout bloğunda parent ve child boyutlarından koordinatı hesaplar.
 
-[PlacementLab.kt](../../app/src/main/java/dev/lessons/compose/PlacementLab.kt)
+[PlacementLab.kt](../../app/src/main/java/dev/lessons/compose/runtime/PlacementLab.kt)
 
 ```kotlin
 @Composable
@@ -43,11 +45,13 @@ fun PlacementLab() {
 
 </details>
 
+<a id="lesson-10e"></a>
+
 ## 10e · Türetilmiş durum ve eşik
 
 Sayaç her eklemede değişir. Rozetin ihtiyacı yalnızca üç birime ulaşılıp ulaşılmadığıdır. derivedStateOf bu daha seyrek değişen Boolean sonucunu izlenebilir kılar.
 
-[ThresholdLab.kt](../../app/src/main/java/dev/lessons/compose/ThresholdLab.kt)
+[ThresholdLab.kt](../../app/src/main/java/dev/lessons/compose/runtime/ThresholdLab.kt)
 
 ```kotlin
 @Composable

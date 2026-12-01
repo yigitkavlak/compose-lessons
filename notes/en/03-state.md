@@ -6,11 +6,13 @@ For each field, decide who writes it, who reads it and which events it must surv
 
 Recomposition, Activity recreation and starting a new process are three different experiments. remember covers the first. For small saveable UI inputs, rememberSaveable uses Android saved state. A ViewModel survives configuration change. A record the user expects to find days later needs persistence. Being able to preview a component with a plain value and callback is a practical benefit of separating ownership.
 
+<a id="lesson-06a"></a>
+
 ## 06a · State lifetime
 
 Remembered state survives recomposition. rememberSaveable can restore supported values after activity recreation.
 
-[StateLifetime.kt](../../app/src/main/java/dev/lessons/compose/StateLifetime.kt)
+[StateLifetime.kt](../../app/src/main/java/dev/lessons/compose/state/StateLifetime.kt)
 
 ```kotlin
 @Composable
@@ -35,11 +37,13 @@ The saveable string can be restored through saved instance state. The ordinary r
 
 </details>
 
+<a id="lesson-06b"></a>
+
 ## 06b · State ownership
 
 The common parent owns the quantity. The child reads it and reports user input through a callback.
 
-[StateOwnership.kt](../../app/src/main/java/dev/lessons/compose/StateOwnership.kt)
+[StateOwnership.kt](../../app/src/main/java/dev/lessons/compose/state/StateOwnership.kt)
 
 ```kotlin
 @Composable
@@ -73,11 +77,13 @@ To the owner of quantity. Both the selector and summary receive that same value,
 
 </details>
 
+<a id="lesson-06c"></a>
+
 ## 06c · Reusable components and themes
 
 The parent owns the name. The badge receives text and a Modifier. MaterialTheme supplies typography and colors to its descendants.
 
-[ThemeAndInput.kt](../../app/src/main/java/dev/lessons/compose/ThemeAndInput.kt)
+[ThemeAndInput.kt](../../app/src/main/java/dev/lessons/compose/state/ThemeAndInput.kt)
 
 ```kotlin
 @Composable

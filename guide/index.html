@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Jetpack Compose Lessons</title><style>
 *{box-sizing:border-box}body{margin:0;background:#102d32;color:#eff6ee;font:clamp(16px,2vw,24px)/1.45 system-ui}main,nav{max-width:1080px;margin:auto;padding:16px 5vw}article{display:none}article.active{display:block}h1{font-size:clamp(32px,5vw,66px);line-height:1.05;margin:.45em 0}small,a{color:#9ee1c5}pre{white-space:pre-wrap;overflow-wrap:anywhere;border-left:4px solid #65c8a4;padding:12px 20px;background:#17393d;color:#b8eed7;font-size:.78em}aside{margin:1em 0}button,select,summary{cursor:pointer;font:inherit}button,select{border:0;padding:.45em .7em;border-radius:6px}article button{background:#a7e5c3;color:#102d32;margin:1em 0}nav{display:flex;gap:.4em;align-items:center}select{min-width:0;flex:1}output{display:block;color:#ffdda2}details pre{font-size:.72em}
-</style><nav><button onclick="move(-1)" aria-label="Previous">←</button><select aria-label="Choose a lesson" onchange="location.hash=this.value"></select><button onclick="move(1)" aria-label="Next">→</button></nav><main><article id="intro"><small>ANDROID DEVELOPMENT</small><h1>How does Jetpack Compose work?</h1><p>Start with lesson 00. Edit the greeting and run your first screen. Then compare favorite buttons. Explore how the compiler, state and layout turn a tap into a screen update.</p><aside>Open the <a href="../LEARN.md">self-study path</a>. Install the app, run <code>python3 lesson_guide.py</code> and open a lesson. Predict the result before launching the example.</aside></article>
+</style><nav><button onclick="move(-1)" aria-label="Previous">←</button><select aria-label="Choose a lesson" onchange="location.hash=this.value"></select><button onclick="move(1)" aria-label="Next">→</button></nav><main><article id="intro"><small>ANDROID DEVELOPMENT</small><h1>How does Jetpack Compose work?</h1><p>Start with lesson 00. Edit the greeting and run your first screen. Then compare favorite buttons. Explore how the compiler, state and layout turn a tap into a screen update.</p><aside>Open the <a href="../LEARN.md">self-study path</a> or browse the <a href="https://github.com/yigitkavlak/compose-lessons/blob/main/notes/en/paths.md">English</a> / <a href="https://github.com/yigitkavlak/compose-lessons/blob/main/notes/tr/paths.md">Türkçe</a> lesson map. Install the app, run <code>python3 lesson_guide.py</code> and open a lesson. Predict the result before launching the example.</aside></article>
 
-<article id="00"><small>JETPACK COMPOSE / 00</small><h1>Start here: your first screen</h1><p>Text displays a value. Column places its children in order from top to bottom. A preview renders the same function you run on a device.</p><h2>Predict</h2><p>How can you show two different greetings using the same function?</p><aside>Open FirstScreen.kt in Android Studio. Change Ada to your name, run again, then add a third Text below the second.</aside><button onclick="runDemo('00')">▶ Run on emulator</button> <a href="composelessons://lesson/00">Open on Android</a><details><summary>Explain the result</summary><p>Give the function a name parameter and use it in Text. Call it twice from a Column with different names. Lesson 02a shows a working version.</p></details><details><summary>FirstScreen.kt · Full code</summary><pre>package dev.lessons.compose
+<article id="00"><small>JETPACK COMPOSE / 00</small><h1>Start here: your first screen</h1><p>Text displays a value. Column places its children in order from top to bottom. A preview renders the same function you run on a device.</p><h2>Predict</h2><p>How can you show two different greetings using the same function?</p><aside>Open FirstScreen.kt in Android Studio. Change Ada to your name, run again, then add a third Text below the second.</aside><button onclick="runDemo('00')">▶ Run on emulator</button> <a href="composelessons://lesson/00">Open on Android</a><details><summary>Explain the result</summary><p>Give the function a name parameter and use it in Text. Call it twice from a Column with different names. Lesson 02a shows a working version.</p></details><details><summary>FirstScreen.kt · Full code</summary><pre>package dev.lessons.compose.foundations
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
@@ -27,7 +27,16 @@ private fun FirstScreenPreview() {
     MaterialTheme { FirstScreen() }
 }
 </pre></details></article>
-<article id="01a"><small>JETPACK COMPOSE / 01a</small><h1>XML favorites</h1><p>XML describes the initial view hierarchy. A click listener updates the existing button and star.</p><h2>Predict</h2><p>Which two view properties must the listener update?</p><aside>Tap twice and watch the star and button label change together.</aside><button onclick="runDemo('01a')">▶ Run on emulator</button> <a href="composelessons://lesson/01a">Open on Android</a><details><summary>Explain the result</summary><p>The star’s visibility and the button’s text. Remove the text assignment and the star still toggles while the label stays stale.</p></details><details><summary>XmlFavorite.kt · Example code</summary><pre>@Composable
+<article id="01a"><small>JETPACK COMPOSE / 01a</small><h1>XML favorites</h1><p>XML describes the initial view hierarchy. A click listener updates the existing button and star.</p><h2>Predict</h2><p>Which two view properties must the listener update?</p><aside>Tap twice and watch the star and button label change together.</aside><button onclick="runDemo('01a')">▶ Run on emulator</button> <a href="composelessons://lesson/01a">Open on Android</a><details><summary>Explain the result</summary><p>The star’s visibility and the button’s text. Remove the text assignment and the star still toggles while the label stays stale.</p></details><details><summary>XmlFavorite.kt · Full code</summary><pre>package dev.lessons.compose.foundations
+
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.viewinterop.AndroidView
+import dev.lessons.compose.R
+
+@Composable
 fun XmlFavorite() {
     AndroidView(factory = { context -&gt;
         // inflate, XML tanımlarından gerçek View nesnelerini oluşturur.
@@ -44,7 +53,15 @@ fun XmlFavorite() {
         }
         root
     })
-}</pre></details><details><summary>XML layout</summary><pre>&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+}
+
+@Preview(showBackground = true, widthDp = 360)
+@Composable
+private fun XmlFavoritePreview() {
+    MaterialTheme { XmlFavorite() }
+}
+
+</pre></details><details><summary>XML layout</summary><pre>&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
     android:orientation=&quot;vertical&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot;&gt;
     &lt;TextView android:id=&quot;@+id/star&quot; android:text=&quot;@string/favorite_star&quot; android:visibility=&quot;gone&quot;
         android:layout_width=&quot;wrap_content&quot; android:layout_height=&quot;wrap_content&quot;/&gt;
@@ -52,7 +69,20 @@ fun XmlFavorite() {
         android:layout_width=&quot;wrap_content&quot; android:layout_height=&quot;wrap_content&quot;/&gt;
 &lt;/LinearLayout&gt;
 </pre></details></article>
-<article id="01b"><small>JETPACK COMPOSE / 01b</small><h1>Declarative favorites</h1><p>The current state determines which content Compose displays. Tapping updates the favorite state.</p><h2>Predict</h2><p>Where is the star created after the tap?</p><aside>Add and remove the favorite. Find the condition that includes the star.</aside><button onclick="runDemo('01b')">▶ Run on emulator</button> <a href="composelessons://lesson/01b">Open on Android</a><details><summary>Explain the result</summary><p>The click handler changes favorite. When the composable reads true, its if branch includes Text. When false, that call leaves the composition.</p></details><details><summary>ComposeFavorite.kt · Example code</summary><pre>@Composable
+<article id="01b"><small>JETPACK COMPOSE / 01b</small><h1>Declarative favorites</h1><p>The current state determines which content Compose displays. Tapping updates the favorite state.</p><h2>Predict</h2><p>Where is the star created after the tap?</p><aside>Add and remove the favorite. Find the condition that includes the star.</aside><button onclick="runDemo('01b')">▶ Run on emulator</button> <a href="composelessons://lesson/01b">Open on Android</a><details><summary>Explain the result</summary><p>The click handler changes favorite. When the composable reads true, its if branch includes Text. When false, that call leaves the composition.</p></details><details><summary>ComposeFavorite.kt · Full code</summary><pre>package dev.lessons.compose.foundations
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.tooling.preview.Preview
+
+@Composable
 fun ComposeFavorite() {
     var favorite by remember { mutableStateOf(false) }
     Column {
@@ -62,8 +92,24 @@ fun ComposeFavorite() {
             Text(if (favorite) &quot;Remove favorite&quot; else &quot;Add favorite&quot;)
         }
     }
-}</pre></details></article>
-<article id="02a"><small>JETPACK COMPOSE / 02a</small><h1>One function, two calls</h1><p>setContent defines the activity’s Compose content. A composable can call other composables with different arguments.</p><h2>Predict</h2><p>If you change only the first name argument, what changes?</p><aside>Compare the names. Change the first argument and open its preview.</aside><button onclick="runDemo('02a')">▶ Run on emulator</button> <a href="composelessons://lesson/02a">Open on Android</a><details><summary>Explain the result</summary><p>Only the first greeting shows the new name. The two calls share a definition and receive different input.</p></details><details><summary>Greetings.kt · Example code</summary><pre>@Composable
+}
+
+@Preview(showBackground = true, widthDp = 360)
+@Composable
+private fun ComposeFavoritePreview() {
+    MaterialTheme { ComposeFavorite() }
+}
+
+</pre></details></article>
+<article id="02a"><small>JETPACK COMPOSE / 02a</small><h1>One function, two calls</h1><p>setContent defines the activity’s Compose content. A composable can call other composables with different arguments.</p><h2>Predict</h2><p>If you change only the first name argument, what changes?</p><aside>Compare the names. Change the first argument and open its preview.</aside><button onclick="runDemo('02a')">▶ Run on emulator</button> <a href="composelessons://lesson/02a">Open on Android</a><details><summary>Explain the result</summary><p>Only the first greeting shows the new name. The two calls share a definition and receive different input.</p></details><details><summary>Greetings.kt · Full code</summary><pre>package dev.lessons.compose.foundations
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
+
+@Composable
 fun Greetings() {
     Column {
         // Aynı tanım iki ayrı çağrı yerinde farklı veriyle çalışır.
@@ -75,8 +121,33 @@ fun Greetings() {
 @Composable
 private fun Greeting(name: String) {
     Text(&quot;Hello $name&quot;)
-}</pre></details></article>
-<article id="02b"><small>JETPACK COMPOSE / 02b</small><h1>Content and event lambdas</h1><p>A composable content lambda describes UI. A click handler runs when the user taps.</p><h2>Predict</h2><p>Can the click handler directly call a composable?</p><aside>Compare the two cards and tap the button in the second one.</aside><button onclick="runDemo('02b')">▶ Run on emulator</button> <a href="composelessons://lesson/02b">Open on Android</a><details><summary>Explain the result</summary><p>A normal onClick callback has no composable calling context. Update state in the handler and describe the resulting content inside the composable lambda.</p></details><details><summary>ContentLambdas.kt · Example code</summary><pre>@Composable
+}
+
+@Preview(showBackground = true, widthDp = 360)
+@Composable
+private fun GreetingsPreview() {
+    MaterialTheme { Greetings() }
+}
+
+</pre></details></article>
+<article id="02b"><small>JETPACK COMPOSE / 02b</small><h1>Content and event lambdas</h1><p>A composable content lambda describes UI. A click handler runs when the user taps.</p><h2>Predict</h2><p>Can the click handler directly call a composable?</p><aside>Compare the two cards and tap the button in the second one.</aside><button onclick="runDemo('02b')">▶ Run on emulator</button> <a href="composelessons://lesson/02b">Open on Android</a><details><summary>Explain the result</summary><p>A normal onClick callback has no composable calling context. Update state in the handler and describe the resulting content inside the composable lambda.</p></details><details><summary>ContentLambdas.kt · Full code</summary><pre>package dev.lessons.compose.foundations
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+
+@Composable
 fun ContentLambdas() {
     var quantity by remember { mutableIntStateOf(0) }
     Column {
@@ -96,8 +167,84 @@ private fun TitledCard(title: String, content: @Composable () -&gt; Unit) {
             content()
         }
     }
-}</pre></details></article>
-<article id="03"><small>JETPACK COMPOSE / 03</small><h1>Compiler and Composer</h1><p>The compiler adds an implicit Composer parameter and change-tracking code. The runtime uses this context to track positions in the composition.</p><h2>Predict</h2><p>Who supplies the Composer when Message is called?</p><aside>Change the greeting. Trace the call from the state read to the message.</aside><button onclick="runDemo('03')">▶ Run on emulator</button> <a href="composelessons://lesson/03">Open on Android</a><details><summary>Explain the result</summary><p>The compiler plugin rewrites the call and passes the composition context. Message(text, composer, …) is a teaching sketch; generated parameters and optimizations depend on the compiler.</p></details><details><summary>CompilerExample.kt · Example code</summary><pre>@Composable
+}
+
+@Preview(showBackground = true, widthDp = 360)
+@Composable
+private fun ContentLambdasPreview() {
+    MaterialTheme { ContentLambdas() }
+}
+
+</pre></details></article>
+<article id="02p"><small>JETPACK COMPOSE / 02p</small><h1>Build two notice cards</h1><p>The starter draws two notices in one column. Extract a shared card with a composable content parameter.</p><h2>Predict</h2><p>What belongs to the shared card?</p><aside>Keep the two headings and add a second line only to Delivery. Compare your screen with 02s.</aside><button onclick="runDemo('02p')">▶ Run on emulator</button> <a href="composelessons://lesson/02p">Open on Android</a><details><summary>Explain the result</summary><p>The card owns the heading and spacing. Each caller supplies its body at the content call.</p></details><details><summary>NoticePractice.kt · Full code</summary><pre>package dev.lessons.compose.foundations
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
+
+@Preview(showBackground = true)
+@Composable
+fun NoticePractice() {
+    // Başlangıç: iki içerik aynı Column içindedir. Her başlık için ortak bir kart çıkar.
+    Column {
+        Text(&quot;Pickup&quot;)
+        Text(&quot;Desk 4&quot;)
+        Text(&quot;Delivery&quot;)
+        Text(&quot;Friday&quot;)
+    }
+}
+</pre></details></article>
+<article id="02s"><small>JETPACK COMPOSE / 02s</small><h1>Notice cards with content slots</h1><p>One Notice function hosts both bodies. The caller determines how many children appear after each title.</p><h2>Predict</h2><p>Where does the extra line enter the composition?</p><aside>Add a line inside Pickup and check that Delivery stays the same.</aside><button onclick="runDemo('02s')">▶ Run on emulator</button> <a href="composelessons://lesson/02s">Open on Android</a><details><summary>Explain the result</summary><p>At the content call inside the Pickup card. The two invocations use different lambdas.</p></details><details><summary>NoticeSolution.kt · Full code</summary><pre>package dev.lessons.compose.foundations
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+
+@Preview(showBackground = true)
+@Composable
+fun NoticeSolution() {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Notice(&quot;Pickup&quot;) { Text(&quot;Desk 4&quot;) }
+        Notice(&quot;Delivery&quot;) {
+            Text(&quot;Friday&quot;)
+            Text(&quot;Bring your ticket&quot;)
+        }
+    }
+}
+
+@Composable
+private fun Notice(title: String, content: @Composable () -&gt; Unit) {
+    Card {
+        Column(Modifier.padding(12.dp)) {
+            Text(title, style = MaterialTheme.typography.titleMedium)
+            // İçerik lambdası bu çağrı yerinde çalışır. Çocukları çağıran taraf seçer.
+            content()
+        }
+    }
+}
+</pre></details></article>
+<article id="03"><small>JETPACK COMPOSE / 03</small><h1>Compiler and Composer</h1><p>The compiler adds an implicit Composer parameter and change-tracking code. The runtime uses this context to track positions in the composition.</p><h2>Predict</h2><p>Who supplies the Composer when Message is called?</p><aside>Change the greeting. Trace the call from the state read to the message.</aside><button onclick="runDemo('03')">▶ Run on emulator</button> <a href="composelessons://lesson/03">Open on Android</a><details><summary>Explain the result</summary><p>The compiler plugin rewrites the call and passes the composition context. Message(text, composer, …) is a teaching sketch; generated parameters and optimizations depend on the compiler.</p></details><details><summary>CompilerExample.kt · Full code</summary><pre>package dev.lessons.compose.composition
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.tooling.preview.Preview
+
+@Composable
 fun CompilerExample() {
     var isMorning by remember { mutableStateOf(true) }
     Column {
@@ -110,14 +257,38 @@ fun CompilerExample() {
 @Composable
 private fun Message(message: String) {
     Text(message)
-}</pre></details></article>
-<article id="04a"><small>JETPACK COMPOSE / 04a</small><h1>Call identity</h1><p>Each call to remember associates a value with its position in the composition. Two calls to the same function can hold separate state.</p><h2>Predict</h2><p>What values do you expect after three taps on Upper and one on Lower?</p><aside>Increment the upper counter three times. The lower counter stays at zero.</aside><button onclick="runDemo('04a')">▶ Run on emulator</button> <a href="composelessons://lesson/04a">Open on Android</a><details><summary>Explain the result</summary><p>Upper 3, Lower 1. Each call remembers its own counter at its own position. Sharing the function definition does not share its state.</p></details><details><summary>IndependentCounters.kt · Example code</summary><pre>@Composable
+}
+
+@Preview(showBackground = true, widthDp = 360)
+@Composable
+private fun CompilerExamplePreview() {
+    MaterialTheme { CompilerExample() }
+}
+
+</pre></details></article>
+<article id="04a"><small>JETPACK COMPOSE / 04a</small><h1>Call identity</h1><p>Each call to remember associates a value with its position in the composition. Two calls to the same function can hold separate state.</p><h2>Predict</h2><p>What values do you expect after three taps on Upper and one on Lower?</p><aside>Increment the upper counter three times. The lower counter stays at zero.</aside><button onclick="runDemo('04a')">▶ Run on emulator</button> <a href="composelessons://lesson/04a">Open on Android</a><details><summary>Explain the result</summary><p>Upper 3, Lower 1. Each call remembers its own counter at its own position. Sharing the function definition does not share its state.</p></details><details><summary>IndependentCounters.kt · Full code</summary><pre>package dev.lessons.compose.composition
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
+import dev.lessons.compose.LocalCounter
+
+@Composable
 fun IndependentCounters() {
     Column {
         LocalCounter(&quot;Upper&quot;)
         LocalCounter(&quot;Lower&quot;)
     }
-}</pre></details><details><summary>Shared counter and list implementations</summary><pre>@Composable
+}
+
+@Preview(showBackground = true, widthDp = 360)
+@Composable
+private fun IndependentCountersPreview() {
+    MaterialTheme { IndependentCounters() }
+}
+
+</pre></details><details><summary>Shared counter and list implementations</summary><pre>@Composable
 fun LocalCounter(name: String) {
     // Her çağrı kendi konumunda ayrı bir state nesnesi hatırlar.
     var count by remember { mutableIntStateOf(0) }
@@ -155,7 +326,21 @@ private fun ProductCard(product: Product) {
 }
 
 </pre></details></article>
-<article id="04b"><small>JETPACK COMPOSE / 04b</small><h1>Leaving the composition</h1><p>The runtime associates remembered values with call groups. The slot table stores these records.</p><h2>Predict</h2><p>What survives hiding and showing the upper counter?</p><aside>Increment both counters. Hide and show the upper counter. Only its value resets.</aside><button onclick="runDemo('04b')">▶ Run on emulator</button> <a href="composelessons://lesson/04b">Open on Android</a><details><summary>Explain the result</summary><p>The lower value survives. Removing the upper call discards its remembered state. Showing it again runs its initializer.</p></details><details><summary>ConditionalCounter.kt · Example code</summary><pre>@Composable
+<article id="04b"><small>JETPACK COMPOSE / 04b</small><h1>Leaving the composition</h1><p>The runtime associates remembered values with call groups. The slot table stores these records.</p><h2>Predict</h2><p>What survives hiding and showing the upper counter?</p><aside>Increment both counters. Hide and show the upper counter. Only its value resets.</aside><button onclick="runDemo('04b')">▶ Run on emulator</button> <a href="composelessons://lesson/04b">Open on Android</a><details><summary>Explain the result</summary><p>The lower value survives. Removing the upper call discards its remembered state. Showing it again runs its initializer.</p></details><details><summary>ConditionalCounter.kt · Full code</summary><pre>package dev.lessons.compose.composition
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.tooling.preview.Preview
+import dev.lessons.compose.LocalCounter
+
+@Composable
 fun ConditionalCounter() {
     var showCounter by remember { mutableStateOf(true) }
     Column {
@@ -164,7 +349,15 @@ fun ConditionalCounter() {
         if (showCounter) LocalCounter(&quot;Upper&quot;)
         LocalCounter(&quot;Lower&quot;)
     }
-}</pre></details><details><summary>Shared counter and list implementations</summary><pre>@Composable
+}
+
+@Preview(showBackground = true, widthDp = 360)
+@Composable
+private fun ConditionalCounterPreview() {
+    MaterialTheme { ConditionalCounter() }
+}
+
+</pre></details><details><summary>Shared counter and list implementations</summary><pre>@Composable
 fun LocalCounter(name: String) {
     // Her çağrı kendi konumunda ayrı bir state nesnesi hatırlar.
     var count by remember { mutableIntStateOf(0) }
@@ -202,7 +395,22 @@ private fun ProductCard(product: Product) {
 }
 
 </pre></details></article>
-<article id="05a"><small>JETPACK COMPOSE / 05a</small><h1>Remembering and observing</h1><p>An ordinary field can retain a new value without notifying Compose. Snapshot state tracks reads and schedules updates.</p><h2>Predict</h2><p>Starting at zero, write plain twice and observable once. Predict both labels.</p><aside>Tap Write plain value twice, then Write observable value once. Predict both labels before each tap.</aside><button onclick="runDemo('05a')">▶ Run on emulator</button> <a href="composelessons://lesson/05a">Open on Android</a><details><summary>Explain the result</summary><p>After the first two taps both labels still show zero. The plain field already holds 2. The observable write causes the scope to read both again, so the labels become 2 and 1.</p></details><details><summary>PlainAndObservable.kt · Example code</summary><pre>@Composable
+<article id="05a"><small>JETPACK COMPOSE / 05a</small><h1>Remembering and observing</h1><p>An ordinary field can retain a new value without notifying Compose. Snapshot state tracks reads and schedules updates.</p><h2>Predict</h2><p>Starting at zero, write plain twice and observable once. Predict both labels.</p><aside>Tap Write plain value twice, then Write observable value once. Predict both labels before each tap.</aside><button onclick="runDemo('05a')">▶ Run on emulator</button> <a href="composelessons://lesson/05a">Open on Android</a><details><summary>Explain the result</summary><p>After the first two taps both labels still show zero. The plain field already holds 2. The observable write causes the scope to read both again, so the labels become 2 and 1.</p></details><details><summary>PlainAndObservable.kt · Full code</summary><pre>package dev.lessons.compose.composition
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.tooling.preview.Preview
+
+private class PlainCounter(var value: Int = 0)
+
+@Composable
 fun PlainAndObservable() {
     // remember nesneyi korur; sıradan bir Kotlin alanına yazmayı izlemez.
     val plain = remember { PlainCounter() }
@@ -216,8 +424,27 @@ fun PlainAndObservable() {
         // Bu yazma, yukarıdaki okumayı içeren kapsamın yeniden çalışmasını sağlar.
         Button(onClick = { observed++ }) { Text(&quot;Write observable value&quot;) }
     }
-}</pre></details></article>
-<article id="05"><small>JETPACK COMPOSE / 05</small><h1>State reads and recomposition</h1><p>A snapshot state read is tracked in its scope. The Recomposer coordinates work for invalidated scopes when the value changes.</p><h2>Predict</h2><p>Which line establishes a dependency on the counter?</p><aside>Tap Increment. Compare the counter and heading recomposition counts in Layout Inspector.</aside><button onclick="runDemo('05')">▶ Run on emulator</button> <a href="composelessons://lesson/05">Open on Android</a><details><summary>Explain the result</summary><p>CounterValue reads count.value while describing its text. Passing the State object alone does not read its value. A new count invalidates the reading scope; the fixed heading has no such dependency.</p></details><details><summary>StateReads.kt · Example code</summary><pre>@Composable
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun PlainAndObservablePreview() {
+    MaterialTheme { PlainAndObservable() }
+}
+</pre></details></article>
+<article id="05"><small>JETPACK COMPOSE / 05</small><h1>State reads and recomposition</h1><p>A snapshot state read is tracked in its scope. The Recomposer coordinates work for invalidated scopes when the value changes.</p><h2>Predict</h2><p>Which line establishes a dependency on the counter?</p><aside>Tap Increment. Compare the counter and heading recomposition counts in Layout Inspector.</aside><button onclick="runDemo('05')">▶ Run on emulator</button> <a href="composelessons://lesson/05">Open on Android</a><details><summary>Explain the result</summary><p>CounterValue reads count.value while describing its text. Passing the State object alone does not read its value. A new count invalidates the reading scope; the fixed heading has no such dependency.</p></details><details><summary>StateReads.kt · Full code</summary><pre>package dev.lessons.compose.composition
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.tooling.preview.Preview
+
+@Composable
 fun StateReads() {
     val count = remember { mutableIntStateOf(0) }
     Column {
@@ -234,8 +461,30 @@ private fun FixedHeading() { Text(&quot;Lap count&quot;) }
 private fun CounterValue(count: State&lt;Int&gt;) {
     // State burada okunur. Değişiklik bu okumanın kapsamını geçersiz kılabilir.
     Text(&quot;Completed laps: ${count.value}&quot;)
-}</pre></details></article>
-<article id="06a"><small>JETPACK COMPOSE / 06a</small><h1>State lifetime</h1><p>Remembered state survives recomposition. rememberSaveable can restore supported values after activity recreation.</p><h2>Predict</h2><p>Which value survives recreation? Would you store an order history this way?</p><aside>Type in both fields and rotate the device with auto-rotate enabled. The second field keeps its text.</aside><button onclick="runDemo('06a')">▶ Run on emulator</button> <a href="composelessons://lesson/06a">Open on Android</a><details><summary>Explain the result</summary><p>The saveable string can be restored through saved instance state. The ordinary remembered string is initialized again. Keep long-lived order records in persistent storage.</p></details><details><summary>StateLifetime.kt · Example code</summary><pre>@Composable
+}
+
+@Preview(showBackground = true, widthDp = 360)
+@Composable
+private fun StateReadsPreview() {
+    MaterialTheme { StateReads() }
+}
+
+</pre></details></article>
+<article id="06a"><small>JETPACK COMPOSE / 06a</small><h1>State lifetime</h1><p>Remembered state survives recomposition. rememberSaveable can restore supported values after activity recreation.</p><h2>Predict</h2><p>Which value survives recreation? Would you store an order history this way?</p><aside>Type in both fields and rotate the device with auto-rotate enabled. The second field keeps its text.</aside><button onclick="runDemo('06a')">▶ Run on emulator</button> <a href="composelessons://lesson/06a">Open on Android</a><details><summary>Explain the result</summary><p>The saveable string can be restored through saved instance state. The ordinary remembered string is initialized again. Keep long-lived order records in persistent storage.</p></details><details><summary>StateLifetime.kt · Full code</summary><pre>package dev.lessons.compose.state
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.tooling.preview.Preview
+
+@Composable
 fun StateLifetime() {
     var temporaryText by remember { mutableStateOf(&quot;&quot;) }
     // String, kayıtlı durum mekanizmasıyla geri yüklenebilir.
@@ -244,8 +493,32 @@ fun StateLifetime() {
         OutlinedTextField(temporaryText, { temporaryText = it }, label = { Text(&quot;remember&quot;) })
         OutlinedTextField(savedText, { savedText = it }, label = { Text(&quot;rememberSaveable&quot;) })
     }
-}</pre></details></article>
-<article id="06b"><small>JETPACK COMPOSE / 06b</small><h1>State ownership</h1><p>The common parent owns the quantity. The child reads it and reports user input through a callback.</p><h2>Predict</h2><p>Where would a second Reset button send its event?</p><aside>Increase the quantity, check the summary, then reset. Both views use the same value.</aside><button onclick="runDemo('06b')">▶ Run on emulator</button> <a href="composelessons://lesson/06b">Open on Android</a><details><summary>Explain the result</summary><p>To the owner of quantity. Both the selector and summary receive that same value, so resetting it once updates both.</p></details><details><summary>StateOwnership.kt · Example code</summary><pre>@Composable
+}
+
+@Preview(showBackground = true, widthDp = 360)
+@Composable
+private fun StateLifetimePreview() {
+    MaterialTheme { StateLifetime() }
+}
+
+</pre></details></article>
+<article id="06b"><small>JETPACK COMPOSE / 06b</small><h1>State ownership</h1><p>The common parent owns the quantity. The child reads it and reports user input through a callback.</p><h2>Predict</h2><p>Where would a second Reset button send its event?</p><aside>Increase the quantity, check the summary, then reset. Both views use the same value.</aside><button onclick="runDemo('06b')">▶ Run on emulator</button> <a href="composelessons://lesson/06b">Open on Android</a><details><summary>Explain the result</summary><p>To the owner of quantity. Both the selector and summary receive that same value, so resetting it once updates both.</p></details><details><summary>StateOwnership.kt · Full code</summary><pre>package dev.lessons.compose.state
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.tooling.preview.Preview
+
+@Composable
 fun StateOwnership() {
     var quantity by rememberSaveable { mutableIntStateOf(1) }
     Column {
@@ -263,8 +536,16 @@ private fun QuantitySelector(quantity: Int, onQuantityChange: (Int) -&gt; Unit) 
         Text(&quot; $quantity &quot;)
         Button(onClick = { onQuantityChange(quantity + 1) }) { Text(&quot;+&quot;) }
     }
-}</pre></details></article>
-<article id="06c"><small>JETPACK COMPOSE / 06c</small><h1>Reusable components and themes</h1><p>The parent owns the name. The badge receives text and a Modifier. MaterialTheme supplies typography and colors to its descendants.</p><h2>Predict</h2><p>What changes when the caller puts padding around the Surface?</p><aside>Type a name, switch the theme and clear the field. Then move the padding from the caller to the Text inside NameBadge.</aside><button onclick="runDemo('06c')">▶ Run on emulator</button> <a href="composelessons://lesson/06c">Open on Android</a><details><summary>Explain the result</summary><p>The gap is outside the colored surface. Padding on the inner Text adds space inside the colored area. The theme switch changes the colors while the name stays in state.</p></details><details><summary>ThemeAndInput.kt · Full code</summary><pre>package dev.lessons.compose
+}
+
+@Preview(showBackground = true, widthDp = 360)
+@Composable
+private fun StateOwnershipPreview() {
+    MaterialTheme { StateOwnership() }
+}
+
+</pre></details></article>
+<article id="06c"><small>JETPACK COMPOSE / 06c</small><h1>Reusable components and themes</h1><p>The parent owns the name. The badge receives text and a Modifier. MaterialTheme supplies typography and colors to its descendants.</p><h2>Predict</h2><p>What changes when the caller puts padding around the Surface?</p><aside>Type a name, switch the theme and clear the field. Then move the padding from the caller to the Text inside NameBadge.</aside><button onclick="runDemo('06c')">▶ Run on emulator</button> <a href="composelessons://lesson/06c">Open on Android</a><details><summary>Explain the result</summary><p>The gap is outside the colored surface. Padding on the inner Text adds space inside the colored area. The theme switch changes the colors while the name stays in state.</p></details><details><summary>ThemeAndInput.kt · Full code</summary><pre>package dev.lessons.compose.state
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -303,7 +584,27 @@ private fun NameBadge(name: String, modifier: Modifier = Modifier) {
 @Composable
 private fun ThemeAndInputPreview() { ThemeAndInput() }
 </pre></details></article>
-<article id="07a"><small>JETPACK COMPOSE / 07a</small><h1>The phases of a frame</h1><p>Composition determines content, layout measures and places it, and drawing paints pixels. The phase that reads state affects which work runs again.</p><h2>Predict</h2><p>Which change can update pixels without measuring the box again?</p><aside>Try Content, Size and Color. Find the phase that reads the color state.</aside><button onclick="runDemo('07a')">▶ Run on emulator</button> <a href="composelessons://lesson/07a">Open on Android</a><details><summary>Explain the result</summary><p>Color is read inside drawBehind. Changing it invalidates drawing. Size is read during composition and changing it can require measurement and placement.</p></details><details><summary>FramePhases.kt · Example code</summary><pre>@Composable
+<article id="07a"><small>JETPACK COMPOSE / 07a</small><h1>The phases of a frame</h1><p>Composition determines content, layout measures and places it, and drawing paints pixels. The phase that reads state affects which work runs again.</p><h2>Predict</h2><p>Which change can update pixels without measuring the box again?</p><aside>Try Content, Size and Color. Find the phase that reads the color state.</aside><button onclick="runDemo('07a')">▶ Run on emulator</button> <a href="composelessons://lesson/07a">Open on Android</a><details><summary>Explain the result</summary><p>Color is read inside drawBehind. Changing it invalidates drawing. Size is read during composition and changing it can require measurement and placement.</p></details><details><summary>FramePhases.kt · Full code</summary><pre>package dev.lessons.compose.layout
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+
+@Composable
 fun FramePhases() {
     var showText by remember { mutableStateOf(true) }
     var isLarge by remember { mutableStateOf(false) }
@@ -319,8 +620,38 @@ fun FramePhases() {
         TextButton(onClick = { isLarge = !isLarge }) { Text(&quot;Size&quot;) }
         TextButton(onClick = { isDark.value = !isDark.value }) { Text(&quot;Color&quot;) }
     }
-}</pre></details></article>
-<article id="07b"><small>JETPACK COMPOSE / 07b</small><h1>Row, Column and Box</h1><p>Parents pass constraints to their children and place them after measurement. Row places children horizontally, Column vertically, and Box can layer them.</p><h2>Predict</h2><p>What happens if you move the badge alignment to the outer Row?</p><aside>Move the badge. Its position changes inside the Box while the name and role stay in place.</aside><button onclick="runDemo('07b')">▶ Run on emulator</button> <a href="composelessons://lesson/07b">Open on Android</a><details><summary>Explain the result</summary><p>BoxScope.align positions a child inside its Box. Row uses a different alignment contract; outer alignment positions the whole avatar relative to its neighbor.</p></details><details><summary>ProfileLayout.kt · Example code</summary><pre>@Composable
+}
+
+@Preview(showBackground = true, widthDp = 360)
+@Composable
+private fun FramePhasesPreview() {
+    MaterialTheme { FramePhases() }
+}
+
+</pre></details></article>
+<article id="07b"><small>JETPACK COMPOSE / 07b</small><h1>Row, Column and Box</h1><p>Parents pass constraints to their children and place them after measurement. Row places children horizontally, Column vertically, and Box can layer them.</p><h2>Predict</h2><p>What happens if you move the badge alignment to the outer Row?</p><aside>Move the badge. Its position changes inside the Box while the name and role stay in place.</aside><button onclick="runDemo('07b')">▶ Run on emulator</button> <a href="composelessons://lesson/07b">Open on Android</a><details><summary>Explain the result</summary><p>BoxScope.align positions a child inside its Box. Row uses a different alignment contract; outer alignment positions the whole avatar relative to its neighbor.</p></details><details><summary>ProfileLayout.kt · Full code</summary><pre>package dev.lessons.compose.layout
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+
+@Composable
 fun ProfileLayout() {
     var atEnd by remember { mutableStateOf(true) }
     Column {
@@ -334,8 +665,36 @@ fun ProfileLayout() {
         }
         TextButton(onClick = { atEnd = !atEnd }) { Text(&quot;Move badge&quot;) }
     }
-}</pre></details></article>
-<article id="07c"><small>JETPACK COMPOSE / 07c</small><h1>Modifier order</h1><p>A clickable modifier around padding includes the padded area. Padding outside clickable leaves the surrounding space outside its hit area.</p><h2>Predict</h2><p>Which counter responds when you tap the outer colored padding?</p><aside>Tap the colored edge of each box. Only the first box counts the tap there.</aside><button onclick="runDemo('07c')">▶ Run on emulator</button> <a href="composelessons://lesson/07c">Open on Android</a><details><summary>Explain the result</summary><p>Only the first. Its clickable wraps the padding. Both inner targets are at least 48 dp tall so minimum touch-target expansion does not obscure the comparison.</p></details><details><summary>TouchTargets.kt · Example code</summary><pre>@Composable
+}
+
+@Preview(showBackground = true, widthDp = 360)
+@Composable
+private fun ProfileLayoutPreview() {
+    MaterialTheme { ProfileLayout() }
+}
+
+</pre></details></article>
+<article id="07c"><small>JETPACK COMPOSE / 07c</small><h1>Modifier order</h1><p>A clickable modifier around padding includes the padded area. Padding outside clickable leaves the surrounding space outside its hit area.</p><h2>Predict</h2><p>Which counter responds when you tap the outer colored padding?</p><aside>Tap the colored edge of each box. Only the first box counts the tap there.</aside><button onclick="runDemo('07c')">▶ Run on emulator</button> <a href="composelessons://lesson/07c">Open on Android</a><details><summary>Explain the result</summary><p>Only the first. Its clickable wraps the padding. Both inner targets are at least 48 dp tall so minimum touch-target expansion does not obscure the comparison.</p></details><details><summary>TouchTargets.kt · Full code</summary><pre>package dev.lessons.compose.layout
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+
+@Composable
 fun TouchTargets() {
     var firstCount by remember { mutableIntStateOf(0) }
     var secondCount by remember { mutableIntStateOf(0) }
@@ -346,8 +705,31 @@ fun TouchTargets() {
         Text(&quot;Second · $secondCount&quot;, Modifier.background(Color(0xffd6eee5))
             .padding(24.dp).clickable { secondCount++ }.sizeIn(minWidth = 112.dp, minHeight = 48.dp))
     }
-}</pre></details></article>
-<article id="07d"><small>JETPACK COMPOSE / 07d</small><h1>Weight in a Row</h1><p>Row measures unweighted children first. The weighted title uses the remaining space after the price is measured.</p><h2>Predict</h2><p>Why does the price have room in the second row?</p><aside>Compare the long titles. The price remains visible on the second row.</aside><button onclick="runDemo('07d')">▶ Run on emulator</button> <a href="composelessons://lesson/07d">Open on Android</a><details><summary>Explain the result</summary><p>The Row measures the unweighted price first. The title receives the remaining width through weight. maxLines and ellipsis control how its text fits there.</p></details><details><summary>WeightedWidth.kt · Example code</summary><pre>@Composable
+}
+
+@Preview(showBackground = true, widthDp = 360)
+@Composable
+private fun TouchTargetsPreview() {
+    MaterialTheme { TouchTargets() }
+}
+
+</pre></details></article>
+<article id="07d"><small>JETPACK COMPOSE / 07d</small><h1>Weight in a Row</h1><p>Row measures unweighted children first. The weighted title uses the remaining space after the price is measured.</p><h2>Predict</h2><p>Why does the price have room in the second row?</p><aside>Compare the long titles. The price remains visible on the second row.</aside><button onclick="runDemo('07d')">▶ Run on emulator</button> <a href="composelessons://lesson/07d">Open on Android</a><details><summary>Explain the result</summary><p>The Row measures the unweighted price first. The title receives the remaining width through weight. maxLines and ellipsis control how its text fits there.</p></details><details><summary>WeightedWidth.kt · Full code</summary><pre>package dev.lessons.compose.layout
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+
+@Composable
 fun WeightedWidth() {
     val name = &quot;Large unlined notebook for design sketches and drawings&quot;
     Column(Modifier.widthIn(max = 260.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -360,11 +742,91 @@ fun WeightedWidth() {
             Text(&quot;₺180&quot;)
         }
     }
-}</pre></details></article>
-<article id="08a"><small>JETPACK COMPOSE / 08a</small><h1>List identity by position</h1><p>Without an explicit key, a lazy list uses position as item identity. Local card state can appear on another product after reordering.</p><h2>Predict</h2><p>Which product appears expanded after reversing the default list?</p><aside>Expand the first card and reverse the list. The first position stays expanded.</aside><button onclick="runDemo('08a')">▶ Run on emulator</button> <a href="composelessons://lesson/08a">Open on Android</a><details><summary>Explain the result</summary><p>Expand Notebook first. After reversing, Bag occupies its old position and shows its own details there. Position was the implicit identity.</p></details><details><summary>PositionalList.kt · Example code</summary><pre>@Composable
+}
+
+@Preview(showBackground = true, widthDp = 360)
+@Composable
+private fun WeightedWidthPreview() {
+    MaterialTheme { WeightedWidth() }
+}
+
+</pre></details></article>
+<article id="07p"><small>JETPACK COMPOSE / 07p</small><h1>Build a ticket selector</h1><p>The starter shows a long title and one ticket. Add a bounded quantity and a total using a single owner.</p><h2>Predict</h2><p>Which values require saved state?</p><aside>Reserve space for Less and More, support one to four tickets at 12 credits each, then rotate.</aside><button onclick="runDemo('07p')">▶ Run on emulator</button> <a href="composelessons://lesson/07p">Open on Android</a><details><summary>Explain the result</summary><p>Save the quantity. Calculate the total and whether each button is enabled from that same number.</p></details><details><summary>TicketPractice.kt · Full code</summary><pre>package dev.lessons.compose.layout
+
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
+
+@Preview(showBackground = true, widthDp = 280)
+@Composable
+fun TicketPractice() {
+    // Başlangıç: ağırlıksız başlık, satır ölçülürken kontrollerin alanını tüketebilir.
+    Row {
+        Text(&quot;Evening ticket for the city museum&quot;)
+        Text(&quot;1&quot;)
+    }
+}
+</pre></details></article>
+<article id="07s"><small>JETPACK COMPOSE / 07s</small><h1>Ticket selector with a shared total</h1><p>The parent owns the saveable quantity. The weighted title takes the space left after measuring the controls.</p><h2>Predict</h2><p>What survives rotation at four tickets?</p><aside>Start at 12 credits, add three tickets, rotate and subtract one. Check the total at every step.</aside><button onclick="runDemo('07s')">▶ Run on emulator</button> <a href="composelessons://lesson/07s">Open on Android</a><details><summary>Explain the result</summary><p>Quantity restores as 4. The total is recalculated as 48 and More is disabled. One Less gives 36.</p></details><details><summary>TicketSolution.kt · Full code</summary><pre>package dev.lessons.compose.layout
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
+
+@Preview(showBackground = true, widthDp = 280)
+@Composable
+fun TicketSolution() {
+    var quantity by rememberSaveable { mutableIntStateOf(1) }
+    Column {
+        TicketRow(quantity) { quantity = it }
+        // Toplam, aynı state okumasından türetilir. İkinci bir kayıt gerektirmez.
+        Text(&quot;Total: ${quantity * 12} credits&quot;)
+    }
+}
+
+@Composable
+private fun TicketRow(quantity: Int, onQuantityChange: (Int) -&gt; Unit) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        // Row, ağırlıksız düğme ve sayıyı ölçtükten sonra kalanı başlığa verir.
+        Text(&quot;Evening ticket for the city museum&quot;, Modifier.weight(1f),
+            maxLines = 1, overflow = TextOverflow.Ellipsis)
+        TextButton(enabled = quantity &gt; 1, onClick = { onQuantityChange(quantity - 1) }) { Text(&quot;Less&quot;) }
+        Text(quantity.toString())
+        TextButton(enabled = quantity &lt; 4, onClick = { onQuantityChange(quantity + 1) }) { Text(&quot;More&quot;) }
+    }
+}
+</pre></details></article>
+<article id="08a"><small>JETPACK COMPOSE / 08a</small><h1>List identity by position</h1><p>Without an explicit key, a lazy list uses position as item identity. Local card state can appear on another product after reordering.</p><h2>Predict</h2><p>Which product appears expanded after reversing the default list?</p><aside>Expand the first card and reverse the list. The first position stays expanded.</aside><button onclick="runDemo('08a')">▶ Run on emulator</button> <a href="composelessons://lesson/08a">Open on Android</a><details><summary>Explain the result</summary><p>Expand Notebook first. After reversing, Bag occupies its old position and shows its own details there. Position was the implicit identity.</p></details><details><summary>PositionalList.kt · Full code</summary><pre>package dev.lessons.compose.collections
+
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
+import dev.lessons.compose.ProductList
+
+@Composable
 fun PositionalList() {
     ProductList(useKeys = false)
-}</pre></details><details><summary>Shared counter and list implementations</summary><pre>@Composable
+}
+
+@Preview(showBackground = true, widthDp = 360)
+@Composable
+private fun PositionalListPreview() {
+    MaterialTheme { PositionalList() }
+}
+
+</pre></details><details><summary>Shared counter and list implementations</summary><pre>@Composable
 fun LocalCounter(name: String) {
     // Her çağrı kendi konumunda ayrı bir state nesnesi hatırlar.
     var count by remember { mutableIntStateOf(0) }
@@ -402,10 +864,25 @@ private fun ProductCard(product: Product) {
 }
 
 </pre></details></article>
-<article id="08b"><small>JETPACK COMPOSE / 08b</small><h1>List identity by product</h1><p>A unique, stable product key preserves item identity when the list order changes.</p><h2>Predict</h2><p>Which product appears expanded when product IDs are keys?</p><aside>Expand the first card and reverse the list. Its details follow the same product.</aside><button onclick="runDemo('08b')">▶ Run on emulator</button> <a href="composelessons://lesson/08b">Open on Android</a><details><summary>Explain the result</summary><p>Notebook moves to the last position and stays expanded. Its stable ID identifies the same item across reordering.</p></details><details><summary>KeyedList.kt · Example code</summary><pre>@Composable
+<article id="08b"><small>JETPACK COMPOSE / 08b</small><h1>List identity by product</h1><p>A unique, stable product key preserves item identity when the list order changes.</p><h2>Predict</h2><p>Which product appears expanded when product IDs are keys?</p><aside>Expand the first card and reverse the list. Its details follow the same product.</aside><button onclick="runDemo('08b')">▶ Run on emulator</button> <a href="composelessons://lesson/08b">Open on Android</a><details><summary>Explain the result</summary><p>Notebook moves to the last position and stays expanded. Its stable ID identifies the same item across reordering.</p></details><details><summary>KeyedList.kt · Full code</summary><pre>package dev.lessons.compose.collections
+
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
+import dev.lessons.compose.ProductList
+
+@Composable
 fun KeyedList() {
     ProductList(useKeys = true)
-}</pre></details><details><summary>Shared counter and list implementations</summary><pre>@Composable
+}
+
+@Preview(showBackground = true, widthDp = 360)
+@Composable
+private fun KeyedListPreview() {
+    MaterialTheme { KeyedList() }
+}
+
+</pre></details><details><summary>Shared counter and list implementations</summary><pre>@Composable
 fun LocalCounter(name: String) {
     // Her çağrı kendi konumunda ayrı bir state nesnesi hatırlar.
     var count by remember { mutableIntStateOf(0) }
@@ -443,7 +920,7 @@ private fun ProductCard(product: Product) {
 }
 
 </pre></details></article>
-<article id="08c"><small>JETPACK COMPOSE / 08c</small><h1>Loading, error and retry</h1><p>One sealed value describes the request. The first local request simulates a failure. Retry starts another request and returns two topics.</p><h2>Predict</h2><p>Could this model show Loading and Failed at the same time?</p><aside>Watch the first request, tap Retry and read the two topics. Preview the Failed branch in RequestStates.kt without waiting for the delay.</aside><button onclick="runDemo('08c')">▶ Run on emulator</button> <a href="composelessons://lesson/08c">Open on Android</a><details><summary>Explain the result</summary><p>The when expression renders one variant of RequestResult. Retry sets Loading, increments the request key and starts a new coroutine. Loaded carries the topics for rendering.</p></details><details><summary>RequestStates.kt · Full code</summary><pre>package dev.lessons.compose
+<article id="08c"><small>JETPACK COMPOSE / 08c</small><h1>Loading, error and retry</h1><p>One sealed value describes the request. The first local request simulates a failure. Retry starts another request and returns two topics.</p><h2>Predict</h2><p>Could this model show Loading and Failed at the same time?</p><aside>Watch the first request, tap Retry and read the two topics. Preview the Failed branch in RequestStates.kt without waiting for the delay.</aside><button onclick="runDemo('08c')">▶ Run on emulator</button> <a href="composelessons://lesson/08c">Open on Android</a><details><summary>Explain the result</summary><p>The when expression renders one variant of RequestResult. Retry sets Loading, increments the request key and starts a new coroutine. Loaded carries the topics for rendering.</p></details><details><summary>RequestStates.kt · Full code</summary><pre>package dev.lessons.compose.collections
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.*
@@ -493,7 +970,7 @@ private fun RequestStatesPreview() {
     MaterialTheme { RequestContent(RequestResult.Failed, retry = {}) }
 }
 </pre></details></article>
-<article id="09p"><small>JETPACK COMPOSE / 09p</small><h1>Build your own catalog</h1><p>This is your editable starting screen. Implement search and favorites before opening the reference implementation in lesson 09.</p><h2>Predict</h2><p>How will you prove that filtering did not delete the original products?</p><aside>Edit CatalogPractice.kt. Search for PEN, favorite Pen, clear the search and filter favorites. Remove the last favorite and show an empty message. See LEARN.md for test instructions.</aside><button onclick="runDemo('09p')">▶ Run on emulator</button> <a href="composelessons://lesson/09p">Open on Android</a><details><summary>Explain the result</summary><p>Turn Favorites only off after removing the last favorite. All three products should return with an empty query. Compare your implementation with CatalogWorkshop only after trying the cases.</p></details><details><summary>CatalogPractice.kt · Full code</summary><pre>package dev.lessons.compose
+<article id="09p"><small>JETPACK COMPOSE / 09p</small><h1>Build your own catalog</h1><p>This is your editable starting screen. Implement search and favorites before opening the reference implementation in lesson 09.</p><h2>Predict</h2><p>How will you prove that filtering did not delete the original products?</p><aside>Edit CatalogPractice.kt. Search for PEN, favorite Pen, clear the search and filter favorites. Remove the last favorite and show an empty message. See LEARN.md for test instructions.</aside><button onclick="runDemo('09p')">▶ Run on emulator</button> <a href="composelessons://lesson/09p">Open on Android</a><details><summary>Explain the result</summary><p>Turn Favorites only off after removing the last favorite. All three products should return with an empty query. Compare your implementation with CatalogWorkshop only after trying the cases.</p></details><details><summary>CatalogPractice.kt · Full code</summary><pre>package dev.lessons.compose.workshop
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
@@ -517,7 +994,37 @@ private fun CatalogPracticePreview() {
     MaterialTheme { CatalogPractice() }
 }
 </pre></details></article>
-<article id="09"><small>JETPACK COMPOSE / 09</small><h1>Catalog workshop</h1><p>The screen owns the query, filter and favorite IDs. Visible products are calculated from those inputs.</p><h2>Predict</h2><p>How many writable copies of the filtered list are needed?</p><aside>Favorite Notebook, enable Favorites only, then unfavorite Notebook. Disable the filter and search for pen.</aside><button onclick="runDemo('09')">▶ Run on emulator</button> <a href="composelessons://lesson/09">Open on Android</a><details><summary>Explain the result</summary><p>None. Store query, favorites and the filter choice. Derive the visible items. Removing the final favorite produces an empty result; disabling the filter restores all products matching the query.</p></details><details><summary>CatalogWorkshop.kt · Example code</summary><pre>@Composable
+<article id="09"><small>JETPACK COMPOSE / 09</small><h1>Catalog workshop</h1><p>The screen owns the query, filter and favorite IDs. Visible products are calculated from those inputs.</p><h2>Predict</h2><p>How many writable copies of the filtered list are needed?</p><aside>Favorite Notebook, enable Favorites only, then unfavorite Notebook. Disable the filter and search for pen.</aside><button onclick="runDemo('09')">▶ Run on emulator</button> <a href="composelessons://lesson/09">Open on Android</a><details><summary>Explain the result</summary><p>None. Store query, favorites and the filter choice. Derive the visible items. Removing the final favorite produces an empty result; disabling the filter restores all products matching the query.</p></details><details><summary>CatalogWorkshop.kt · Full code</summary><pre>package dev.lessons.compose.workshop
+
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+
+private data class CatalogItem(val id: Int, val name: String)
+private val catalog = listOf(CatalogItem(11, &quot;Notebook&quot;), CatalogItem(24, &quot;Pen&quot;), CatalogItem(38, &quot;Bag&quot;))
+
+@Composable
 fun CatalogWorkshop() {
     var query by rememberSaveable { mutableStateOf(&quot;&quot;) }
     var onlyFavorites by rememberSaveable { mutableStateOf(false) }
@@ -557,8 +1064,13 @@ fun CatalogWorkshop() {
     }
 }
 
+@Preview(showBackground = true, widthDp = 360)
+@Composable
+private fun CatalogWorkshopPreview() {
+    MaterialTheme { CatalogWorkshop() }
+}
 </pre></details></article>
-<article id="09b"><small>JETPACK COMPOSE / 09b</small><h1>List, detail and a state holder</h1><p>The ViewModel owns completed topics and exposes a StateFlow. The UI collects the flow while active. A saveable selection determines which screen is visible.</p><h2>Predict</h2><p>What owns the selected topic and the completion record?</p><aside>Open Layouts, mark it complete, rotate and return with Android Back. Check the summary and open the topic again.</aside><button onclick="runDemo('09b')">▶ Run on emulator</button> <a href="composelessons://lesson/09b">Open on Android</a><details><summary>Explain the result</summary><p>The selection is saveable UI state. The Activity-scoped ViewModel keeps completion across configuration changes and lesson visits in this Activity. A new process needs saved or persistent data to restore it.</p></details><details><summary>ReadingList.kt · Full code</summary><pre>package dev.lessons.compose
+<article id="09b"><small>JETPACK COMPOSE / 09b</small><h1>List, detail and a state holder</h1><p>The ViewModel owns completed topics and exposes a StateFlow. The UI collects the flow while active. A saveable selection determines which screen is visible.</p><h2>Predict</h2><p>What owns the selected topic and the completion record?</p><aside>Open Layouts, mark it complete, rotate and return with Android Back. Check the summary and open the topic again.</aside><button onclick="runDemo('09b')">▶ Run on emulator</button> <a href="composelessons://lesson/09b">Open on Android</a><details><summary>Explain the result</summary><p>The selection is saveable UI state. The Activity-scoped ViewModel keeps completion across configuration changes and lesson visits in this Activity. A new process needs saved or persistent data to restore it.</p></details><details><summary>ReadingList.kt · Full code</summary><pre>package dev.lessons.compose.workshop
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
@@ -624,7 +1136,7 @@ private fun ReadingDetailPreview() {
     MaterialTheme { ReadingDetail(&quot;Layouts&quot;, false, {}, {}) }
 }
 </pre></details></article>
-<article id="10a"><small>JETPACK COMPOSE / 10a</small><h1>Stable inputs and strong skipping</h1><p>The compiler can generate a skip path for a restartable composable. With strong skipping, an unstable List parameter is compared by identity.</p><h2>Predict</h2><p>Why can two lists with equal contents produce different work?</p><aside>Filter Logcat by ComposeLessons. Refresh twice with reuse on, then switch reuse off and refresh twice.</aside><button onclick="runDemo('10a')">▶ Run on emulator</button> <a href="composelessons://lesson/10a">Open on Android</a><details><summary>Explain the result</summary><p>LabelSummary receives a List. Reuse on passes the same instance. Reuse off allocates an equal list with a new identity on each parent refresh. Compare the applied messages with the compiler report.</p></details><details><summary>SkippingLab.kt · Full code</summary><pre>package dev.lessons.compose
+<article id="10a"><small>JETPACK COMPOSE / 10a</small><h1>Stable inputs and strong skipping</h1><p>The compiler can generate a skip path for a restartable composable. With strong skipping, an unstable List parameter is compared by identity.</p><h2>Predict</h2><p>Why can two lists with equal contents produce different work?</p><aside>Filter Logcat by ComposeLessons. Refresh twice with reuse on, then switch reuse off and refresh twice.</aside><button onclick="runDemo('10a')">▶ Run on emulator</button> <a href="composelessons://lesson/10a">Open on Android</a><details><summary>Explain the result</summary><p>LabelSummary receives a List. Reuse on passes the same instance. Reuse off allocates an equal list with a new identity on each parent refresh. Compare the applied messages with the compiler report.</p></details><details><summary>SkippingLab.kt · Full code</summary><pre>package dev.lessons.compose.runtime
 
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.material3.MaterialTheme
@@ -662,7 +1174,7 @@ private fun SkippingLabPreview() {
     MaterialTheme { SkippingLab() }
 }
 </pre></details></article>
-<article id="10b"><small>JETPACK COMPOSE / 10b</small><h1>Snapshot isolation</h1><p>A mutable snapshot can read its own writes before other snapshots can see them. Applying it publishes the staged value.</p><h2>Predict</h2><p>Why does the outside read see 10 while the first inside read sees 12?</p><aside>Run Stage and publish twice. Read the three values captured around each apply.</aside><button onclick="runDemo('10b')">▶ Run on emulator</button> <a href="composelessons://lesson/10b">Open on Android</a><details><summary>Explain the result</summary><p>Both reads access the same state object under different snapshots. The isolated write becomes visible outside after a successful apply. The next experiment starts at 12.</p></details><details><summary>SnapshotLab.kt · Full code</summary><pre>package dev.lessons.compose
+<article id="10b"><small>JETPACK COMPOSE / 10b</small><h1>Snapshot isolation</h1><p>A mutable snapshot can read its own writes before other snapshots can see them. Applying it publishes the staged value.</p><h2>Predict</h2><p>Why does the outside read see 10 while the first inside read sees 12?</p><aside>Run Stage and publish twice. Read the three values captured around each apply.</aside><button onclick="runDemo('10b')">▶ Run on emulator</button> <a href="composelessons://lesson/10b">Open on Android</a><details><summary>Explain the result</summary><p>Both reads access the same state object under different snapshots. The isolated write becomes visible outside after a successful apply. The next experiment starts at 12.</p></details><details><summary>SnapshotLab.kt · Full code</summary><pre>package dev.lessons.compose.runtime
 
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.material3.MaterialTheme
@@ -700,7 +1212,7 @@ private fun SnapshotLabPreview() {
     MaterialTheme { SnapshotLab() }
 }
 </pre></details></article>
-<article id="10c"><small>JETPACK COMPOSE / 10c</small><h1>Effect lifetime</h1><p>LaunchedEffect owns a coroutine while its call remains in the composition. A different key replaces the current job.</p><h2>Predict</h2><p>When does the delayed reply run again?</p><aside>Switch channels and disconnect before the reply arrives. Wait two seconds, reconnect and read the channel name.</aside><button onclick="runDemo('10c')">▶ Run on emulator</button> <a href="composelessons://lesson/10c">Open on Android</a><details><summary>Explain the result</summary><p>Changing the channel cancels the old delay and starts a job for the new key. Removing the call cancels its job. Re-entering starts a new job even for the same channel.</p></details><details><summary>EffectKeysLab.kt · Full code</summary><pre>package dev.lessons.compose
+<article id="10c"><small>JETPACK COMPOSE / 10c</small><h1>Effect lifetime</h1><p>LaunchedEffect owns a coroutine while its call remains in the composition. A different key replaces the current job.</p><h2>Predict</h2><p>When does the delayed reply run again?</p><aside>Switch channels and disconnect before the reply arrives. Wait two seconds, reconnect and read the channel name.</aside><button onclick="runDemo('10c')">▶ Run on emulator</button> <a href="composelessons://lesson/10c">Open on Android</a><details><summary>Explain the result</summary><p>Changing the channel cancels the old delay and starts a job for the new key. Removing the call cancels its job. Re-entering starts a new job even for the same channel.</p></details><details><summary>EffectKeysLab.kt · Full code</summary><pre>package dev.lessons.compose.runtime
 
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.material3.MaterialTheme
@@ -739,7 +1251,7 @@ private fun EffectKeysLabPreview() {
     MaterialTheme { EffectKeysLab() }
 }
 </pre></details></article>
-<article id="10d"><small>JETPACK COMPOSE / 10d</small><h1>Measurement and placement</h1><p>The measure policy measures a child and returns a placement block. The state read in that block tracks where the child must be placed.</p><h2>Predict</h2><p>Which read makes the marker move without changing its measured width?</p><aside>Move the marker twice. Trace the constraints, measured size and relative x coordinate.</aside><button onclick="runDemo('10d')">▶ Run on emulator</button> <a href="composelessons://lesson/10d">Open on Android</a><details><summary>Explain the result</summary><p>The placement block reads atEnd.value. The child keeps its measured width. The end position is the available width minus the marker width, relative to the layout direction.</p></details><details><summary>PlacementLab.kt · Full code</summary><pre>package dev.lessons.compose
+<article id="10d"><small>JETPACK COMPOSE / 10d</small><h1>Measurement and placement</h1><p>The measure policy measures a child and returns a placement block. The state read in that block tracks where the child must be placed.</p><h2>Predict</h2><p>Which read makes the marker move without changing its measured width?</p><aside>Move the marker twice. Trace the constraints, measured size and relative x coordinate.</aside><button onclick="runDemo('10d')">▶ Run on emulator</button> <a href="composelessons://lesson/10d">Open on Android</a><details><summary>Explain the result</summary><p>The placement block reads atEnd.value. The child keeps its measured width. The end position is the available width minus the marker width, relative to the layout direction.</p></details><details><summary>PlacementLab.kt · Full code</summary><pre>package dev.lessons.compose.runtime
 
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.material3.MaterialTheme
@@ -779,7 +1291,7 @@ private fun PlacementLabPreview() {
     MaterialTheme { PlacementLab() }
 }
 </pre></details></article>
-<article id="10e"><small>JETPACK COMPOSE / 10e</small><h1>Derived state and read scope</h1><p>The count changes on every addition. The badge reads a derived Boolean that changes only at the shipping threshold.</p><h2>Predict</h2><p>Why does the badge keep the same label from three to four units?</p><aside>Add four units, then reset. Compare the counter, badge and ThresholdBadge applied messages in Logcat.</aside><button onclick="runDemo('10e')">▶ Run on emulator</button> <a href="composelessons://lesson/10e">Open on Android</a><details><summary>Explain the result</summary><p>Both inputs map to true. The badge observes the derived value, while the count reader observes every unit. If the badge read units directly, each change would invalidate its reading scope.</p></details><details><summary>ThresholdLab.kt · Full code</summary><pre>package dev.lessons.compose
+<article id="10e"><small>JETPACK COMPOSE / 10e</small><h1>Derived state and read scope</h1><p>The count changes on every addition. The badge reads a derived Boolean that changes only at the shipping threshold.</p><h2>Predict</h2><p>Why does the badge keep the same label from three to four units?</p><aside>Add four units, then reset. Compare the counter, badge and ThresholdBadge applied messages in Logcat.</aside><button onclick="runDemo('10e')">▶ Run on emulator</button> <a href="composelessons://lesson/10e">Open on Android</a><details><summary>Explain the result</summary><p>Both inputs map to true. The badge observes the derived value, while the count reader observes every unit. If the badge read units directly, each change would invalidate its reading scope.</p></details><details><summary>ThresholdLab.kt · Full code</summary><pre>package dev.lessons.compose.runtime
 
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.material3.MaterialTheme
@@ -822,6 +1334,15 @@ const pages=[...document.querySelectorAll('article')], select=document.querySele
 for(const p of pages)select.add(new Option((p.id==='intro'?'':p.id+' · ')+p.querySelector('h1').textContent,p.id));
 function show(){const page=pages.find(p=>p.id===location.hash.slice(1))||pages[0];for(const p of pages)p.classList.toggle('active',p===page);select.value=page.id;statusBox.textContent='';scrollTo(0,0)}
 function move(n){location.hash=pages[Math.max(0,Math.min(pages.length-1,select.selectedIndex+n))].id}
-async function runDemo(id){try{const res=await fetch('/run/'+id,{method:'POST'});statusBox.textContent=await res.text()}catch{statusBox.textContent='Start the guide with python3 lesson_guide.py to launch this example.'}}
+async function runDemo(id){
+  if (location.protocol === 'file:') {
+    const link = document.createElement('a');
+    link.href = 'http://127.0.0.1:8765/#' + id;
+    link.textContent = 'Open this lesson in the local guide';
+    statusBox.replaceChildren('Start python3 lesson_guide.py in the project folder. ', link);
+    statusBox.scrollIntoView({block:'nearest'});
+    return;
+  }
+  try{const res=await fetch('/run/'+id,{method:'POST'});statusBox.textContent=await res.text()}catch{statusBox.textContent='Start the guide with python3 lesson_guide.py to launch this example.'}}
 onhashchange=show;onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)};show();
 </script></html>

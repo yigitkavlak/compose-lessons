@@ -6,11 +6,15 @@
 
 Semantics ağacı bir denetimin etiketini, rolünü, durumunu ve eylemini erişilebilirlik servislerine ve UI testlerine sunar. Örnekte Row.toggleable rolü ve tıklamayı üstlenir. İçteki Checkbox aynı değeri çizer ve onCheckedChange = null alır. Böylece etiket ve kutu tek denetim olarak kullanılabilir. Ekran testinde kullanıcının gördüğü sonuca ve filtreden çıkabilmesine bak.
 
+[Katalog ödevi ve kabul ölçütleri](../../homework/03-catalog/README.tr.md)
+
+<a id="lesson-09p"></a>
+
 ## 09p · Kataloğu kendin kur
 
 Bu dosya alıştırmanın başlangıcıdır. Arama metni, favori kimlikleri ve filtre seçimi bağımsız girdilerdir. Uygulamayı önce kendi çözümünle çalıştır.
 
-[CatalogPractice.kt](../../app/src/main/java/dev/lessons/compose/CatalogPractice.kt)
+[CatalogPractice.kt](../../app/src/main/java/dev/lessons/compose/workshop/CatalogPractice.kt)
 
 ```kotlin
 @Composable
@@ -33,11 +37,13 @@ Boş sorguyla filtre kapandığında üç ürün de dönmeli. Son favori kaldır
 
 </details>
 
+<a id="lesson-09"></a>
+
 ## 09 · Katalog çözümünü incele
 
 visible kaynak kataloğa iki koşul uygulayarak hesaplanır. Favoriler ürün kimlikleridir. Yeni dizi atamak gözlenebilen bir state yazımı üretir.
 
-[CatalogWorkshop.kt](../../app/src/main/java/dev/lessons/compose/CatalogWorkshop.kt)
+[CatalogWorkshop.kt](../../app/src/main/java/dev/lessons/compose/workshop/CatalogWorkshop.kt)
 
 ```kotlin
 var query by rememberSaveable { mutableStateOf("") }
@@ -58,11 +64,13 @@ Hayır. Bir ürünün adı sorguyu karşılamalı, filtre açıksa kimliği de f
 
 </details>
 
+<a id="lesson-09b"></a>
+
 ## 09b · Liste ve detay arasında ortak veri
 
 ViewModel tamamlanan konuları StateFlow ile yayımlar. UI akışı yaşam döngüsüne duyarlı toplar. Seçilen konu ise hangi ekranın açık olduğunu belirleyen küçük bir saveable değerdir.
 
-[ReadingList.kt](../../app/src/main/java/dev/lessons/compose/ReadingList.kt)
+[ReadingList.kt](../../app/src/main/java/dev/lessons/compose/workshop/ReadingList.kt)
 
 ```kotlin
 class ReadingListViewModel : ViewModel() {

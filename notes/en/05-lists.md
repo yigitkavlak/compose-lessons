@@ -6,11 +6,13 @@ Separate three questions about keys. An items(key) identifies an item across reo
 
 LazyColumn prepares rows as they are needed for its viewport. On reordering, local card information should follow the intended product. The request screen poses a different question: which states are legal? Draw Loading → Failed → Loading → Loaded. Two independent Booleans could accidentally enable both failure and success branches.
 
+<a id="lesson-08a"></a>
+
 ## 08a · List identity by position
 
 Without an explicit key, a lazy list uses position as item identity. Local card state can appear on another product after reordering.
 
-[PositionalList.kt](../../app/src/main/java/dev/lessons/compose/PositionalList.kt) · [SharedExamples.kt](../../app/src/main/java/dev/lessons/compose/SharedExamples.kt)
+[PositionalList.kt](../../app/src/main/java/dev/lessons/compose/collections/PositionalList.kt) · [SharedExamples.kt](../../app/src/main/java/dev/lessons/compose/SharedExamples.kt)
 
 ```kotlin
 items(orderedProducts) { ProductCard(it) }
@@ -27,11 +29,13 @@ Expand Notebook first. After reversing, Bag occupies its old position and shows 
 
 </details>
 
+<a id="lesson-08b"></a>
+
 ## 08b · List identity by product
 
 A unique, stable product key preserves item identity when the list order changes.
 
-[KeyedList.kt](../../app/src/main/java/dev/lessons/compose/KeyedList.kt) · [SharedExamples.kt](../../app/src/main/java/dev/lessons/compose/SharedExamples.kt)
+[KeyedList.kt](../../app/src/main/java/dev/lessons/compose/collections/KeyedList.kt) · [SharedExamples.kt](../../app/src/main/java/dev/lessons/compose/SharedExamples.kt)
 
 ```kotlin
 items(orderedProducts, key = { it.id }) { ProductCard(it) }
@@ -48,11 +52,13 @@ Notebook moves to the last position and stays expanded. Its stable ID identifies
 
 </details>
 
+<a id="lesson-08c"></a>
+
 ## 08c · Loading, error and retry
 
 One sealed value describes the request. The first local request simulates a failure. Retry starts another request and returns two topics.
 
-[RequestStates.kt](../../app/src/main/java/dev/lessons/compose/RequestStates.kt)
+[RequestStates.kt](../../app/src/main/java/dev/lessons/compose/collections/RequestStates.kt)
 
 ```kotlin
 private sealed interface RequestResult {

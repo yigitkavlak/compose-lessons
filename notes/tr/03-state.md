@@ -6,11 +6,13 @@ Bir alan için üç karar ver: Kim yazar? Kim okur? Hangi olaydan sonra değer h
 
 Yeniden çalışma, Activity'nin yeniden oluşturulması ve yeni süreç açılması üç ayrı deney. remember ilkinde yeterlidir. Küçük ve kaydedilebilir UI girdileri için rememberSaveable Android kayıtlı durumundan yararlanır. ViewModel yapılandırma değişimini aşar. Kullanıcının günler sonra tekrar bulması gereken kayıt için kalıcı veri gerekir. Önizlemede bir bileşene doğrudan value ve callback verebilmek sahipliğin doğru ayrıldığına işarettir.
 
+<a id="lesson-06a"></a>
+
 ## 06a · Durumun ömrü
 
 remember aynı composition konumunda yeniden çalışma boyunca değeri tutar. rememberSaveable desteklenen küçük değerleri Android'in kayıtlı durum mekanizmasından geri alabilir.
 
-[StateLifetime.kt](../../app/src/main/java/dev/lessons/compose/StateLifetime.kt)
+[StateLifetime.kt](../../app/src/main/java/dev/lessons/compose/state/StateLifetime.kt)
 
 ```kotlin
 @Composable
@@ -35,11 +37,13 @@ fun StateLifetime() {
 
 </details>
 
+<a id="lesson-06b"></a>
+
 ## 06b · Durumun sahibi
 
 Miktarı hem seçim bileşeni hem özet okur. İkisini kapsayan ebeveyn miktarı saklar. Çocuk yeni değer isteğini callback ile gönderir.
 
-[StateOwnership.kt](../../app/src/main/java/dev/lessons/compose/StateOwnership.kt)
+[StateOwnership.kt](../../app/src/main/java/dev/lessons/compose/state/StateOwnership.kt)
 
 ```kotlin
 @Composable
@@ -73,11 +77,13 @@ private fun QuantitySelector(quantity: Int, onQuantityChange: (Int) -> Unit) {
 
 </details>
 
+<a id="lesson-06c"></a>
+
 ## 06c · Metin girişi ve tema
 
 OutlinedTextField girilen metni callback'e yollar. Ebeveyn bu değeri saklar, NameBadge güncel adı alır. MaterialTheme alt bileşenlere renk ve tipografi sağlar.
 
-[ThemeAndInput.kt](../../app/src/main/java/dev/lessons/compose/ThemeAndInput.kt)
+[ThemeAndInput.kt](../../app/src/main/java/dev/lessons/compose/state/ThemeAndInput.kt)
 
 ```kotlin
 @Composable

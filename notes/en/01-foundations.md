@@ -8,11 +8,13 @@ Kotlin reading key: fun declares a function, and name: String declares a text pa
 
 [MainActivity.kt](../../app/src/main/java/dev/lessons/compose/MainActivity.kt) · [favorite.xml](../../app/src/main/res/layout/favorite.xml)
 
+<a id="lesson-00"></a>
+
 ## 00 · Start here: your first screen
 
 Text displays a value. Column places its children in order from top to bottom. A preview renders the same function you run on a device.
 
-[FirstScreen.kt](../../app/src/main/java/dev/lessons/compose/FirstScreen.kt)
+[FirstScreen.kt](../../app/src/main/java/dev/lessons/compose/foundations/FirstScreen.kt)
 
 ```kotlin
 @Composable
@@ -36,11 +38,13 @@ Give the function a name parameter and use it in Text. Call it twice from a Colu
 
 </details>
 
+<a id="lesson-01a"></a>
+
 ## 01a · XML favorites
 
 XML describes the initial view hierarchy. A click listener updates the existing button and star.
 
-[XmlFavorite.kt](../../app/src/main/java/dev/lessons/compose/XmlFavorite.kt)
+[XmlFavorite.kt](../../app/src/main/java/dev/lessons/compose/foundations/XmlFavorite.kt)
 
 ```kotlin
 @Composable
@@ -72,11 +76,13 @@ The star’s visibility and the button’s text. Remove the text assignment and 
 
 </details>
 
+<a id="lesson-01b"></a>
+
 ## 01b · Declarative favorites
 
 The current state determines which content Compose displays. Tapping updates the favorite state.
 
-[ComposeFavorite.kt](../../app/src/main/java/dev/lessons/compose/ComposeFavorite.kt)
+[ComposeFavorite.kt](../../app/src/main/java/dev/lessons/compose/foundations/ComposeFavorite.kt)
 
 ```kotlin
 @Composable
@@ -102,11 +108,13 @@ The click handler changes favorite. When the composable reads true, its if branc
 
 </details>
 
+<a id="lesson-02a"></a>
+
 ## 02a · One function, two calls
 
 setContent defines the activity’s Compose content. A composable can call other composables with different arguments.
 
-[Greetings.kt](../../app/src/main/java/dev/lessons/compose/Greetings.kt)
+[Greetings.kt](../../app/src/main/java/dev/lessons/compose/foundations/Greetings.kt)
 
 ```kotlin
 @Composable
@@ -134,11 +142,13 @@ Only the first greeting shows the new name. The two calls share a definition and
 
 </details>
 
+<a id="lesson-02b"></a>
+
 ## 02b · Content and event lambdas
 
 A composable content lambda describes UI. A click handler runs when the user taps.
 
-[ContentLambdas.kt](../../app/src/main/java/dev/lessons/compose/ContentLambdas.kt)
+[ContentLambdas.kt](../../app/src/main/java/dev/lessons/compose/foundations/ContentLambdas.kt)
 
 ```kotlin
 @Composable
@@ -171,6 +181,77 @@ private fun TitledCard(title: String, content: @Composable () -> Unit) {
 <summary>Reveal the answer and reasoning</summary>
 
 A normal onClick callback has no composable calling context. Update state in the handler and describe the resulting content inside the composable lambda.
+
+</details>
+
+<a id="lesson-02p"></a>
+
+## 02p · Two pickup notices · starter
+
+Run 02p and record the order of its four labels. In NoticePractice.kt, extract a Notice that accepts a title and content. Pass Desk 4 to the first call, then Friday and Bring your ticket to the second. Define the heading style only in Notice.
+
+[NoticePractice.kt](../../app/src/main/java/dev/lessons/compose/foundations/NoticePractice.kt) · [Assignment and acceptance criteria](../../homework/01-notices/README.md)
+
+```kotlin
+@Composable
+fun NoticePractice() {
+
+    Column {
+        Text("Pickup")
+        Text("Desk 4")
+        Text("Delivery")
+        Text("Friday")
+    }
+}
+```
+
+**Which parts of the card should stay fixed?**
+
+<details>
+<summary>Reveal the answer</summary>
+
+The card controls the placement of heading and body. Each caller supplies the children inside its body.
+
+</details>
+
+<a id="lesson-02s"></a>
+
+## 02s · Two pickup notices · solution
+
+NoticeSolution invokes Notice twice. The shared Card and Column place the heading. At content(), one call contributes a single Text and the other contributes two. Identical bodies suggest the shared function hardcodes the text. Headings without bodies usually mean the content parameter was declared but never invoked.
+
+[NoticeSolution.kt](../../app/src/main/java/dev/lessons/compose/foundations/NoticeSolution.kt) · [Worked example and screenshot](../../homework/01-notices/solution.md)
+
+```kotlin
+@Composable
+fun NoticeSolution() {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Notice("Pickup") { Text("Desk 4") }
+        Notice("Delivery") {
+            Text("Friday")
+            Text("Bring your ticket")
+        }
+    }
+}
+
+@Composable
+private fun Notice(title: String, content: @Composable () -> Unit) {
+    Card {
+        Column(Modifier.padding(12.dp)) {
+            Text(title, style = MaterialTheme.typography.titleMedium)
+
+            content()
+        }
+    }
+}
+```
+
+**Which card changes if you add another Text to the Pickup body?**
+
+<details>
+<summary>Reveal the answer</summary>
+
+Only Pickup. Each call passes a different content lambda to the same Notice function.
 
 </details>
 

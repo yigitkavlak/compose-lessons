@@ -6,11 +6,13 @@ A marker can move sideways without changing size. In the custom Layout, measure 
 
 Make an optimization claim testable. “The count increased four times” is a behavior observation. “The badge applied fewer times” refers to a specific read scope and the logs for this run. “Scrolling is faster” needs frame timing for the same interaction on a representative device. derivedStateOf can help when the result changes less often than its input. Adding it around every simple expression has a cost.
 
+<a id="lesson-10d"></a>
+
 ## 10d · Measurement and placement
 
 The measure policy measures a child and returns a placement block. The state read in that block tracks where the child must be placed.
 
-[PlacementLab.kt](../../app/src/main/java/dev/lessons/compose/PlacementLab.kt)
+[PlacementLab.kt](../../app/src/main/java/dev/lessons/compose/runtime/PlacementLab.kt)
 
 ```kotlin
 @Composable
@@ -43,11 +45,13 @@ The placement block reads atEnd.value. The child keeps its measured width. The e
 
 </details>
 
+<a id="lesson-10e"></a>
+
 ## 10e · Derived state and read scope
 
 The count changes on every addition. The badge reads a derived Boolean that changes only at the shipping threshold.
 
-[ThresholdLab.kt](../../app/src/main/java/dev/lessons/compose/ThresholdLab.kt)
+[ThresholdLab.kt](../../app/src/main/java/dev/lessons/compose/runtime/ThresholdLab.kt)
 
 ```kotlin
 @Composable

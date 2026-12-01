@@ -6,11 +6,13 @@
 
 LazyColumn görünür alan için gereken satırları ihtiyaç oldukça hazırlar. Kart her yeniden sıralamada yerel bilgiyi doğru ürüne taşımalıdır. İstek ekranında asıl sorun kimlikten çok hangi durumların geçerli olduğudur. Loading → Failed → Loading → Loaded yolunu çiz. İki bağımsız Boolean kullansaydın hem hata hem başarı dalını aynı anda açabilirdin.
 
+<a id="lesson-08a"></a>
+
 ## 08a · Listeyi sıraya göre tanımak
 
 LazyColumn ihtiyaç duyulan öğeleri oluşturur. Açık bir key verilmediğinde satırdaki yerel açık/kapalı durumu konuma bağlanabilir.
 
-[PositionalList.kt](../../app/src/main/java/dev/lessons/compose/PositionalList.kt) · [SharedExamples.kt](../../app/src/main/java/dev/lessons/compose/SharedExamples.kt)
+[PositionalList.kt](../../app/src/main/java/dev/lessons/compose/collections/PositionalList.kt) · [SharedExamples.kt](../../app/src/main/java/dev/lessons/compose/SharedExamples.kt)
 
 ```kotlin
 items(orderedProducts) { ProductCard(it) }
@@ -27,11 +29,13 @@ items(orderedProducts) { ProductCard(it) }
 
 </details>
 
+<a id="lesson-08b"></a>
+
 ## 08b · Listeyi ürün kimliğiyle tanımak
 
 items içindeki key benzersiz ve sıralama değişse de aynı kalacak bir kimlik üretir. Burada her ürünün Int kimliği vardır.
 
-[KeyedList.kt](../../app/src/main/java/dev/lessons/compose/KeyedList.kt) · [SharedExamples.kt](../../app/src/main/java/dev/lessons/compose/SharedExamples.kt)
+[KeyedList.kt](../../app/src/main/java/dev/lessons/compose/collections/KeyedList.kt) · [SharedExamples.kt](../../app/src/main/java/dev/lessons/compose/SharedExamples.kt)
 
 ```kotlin
 items(orderedProducts, key = { it.id }) { ProductCard(it) }
@@ -48,11 +52,13 @@ Sabit id kullan. Yeniden sıralamada Notebook son sıraya taşınır ve açık k
 
 </details>
 
+<a id="lesson-08c"></a>
+
 ## 08c · Yükleme, hata ve yeniden deneme
 
 RequestResult olası ekranları tek bir sealed türünde toplar. when her durum için bir görünüm seçer. Deneme sayısı değiştiğinde LaunchedEffect yeni yerel isteği temsil eder.
 
-[RequestStates.kt](../../app/src/main/java/dev/lessons/compose/RequestStates.kt)
+[RequestStates.kt](../../app/src/main/java/dev/lessons/compose/collections/RequestStates.kt)
 
 ```kotlin
 private sealed interface RequestResult {

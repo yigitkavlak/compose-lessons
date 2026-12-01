@@ -23,6 +23,14 @@ val checkpoints = mapOf(
         "Can the click handler directly call a composable?",
         "A normal onClick callback has no composable calling context. Update state in the handler and describe the resulting content inside the composable lambda."
     ),
+    "02p" to Checkpoint(
+        "What belongs to the shared card?",
+        "The card owns the heading and spacing. Each caller supplies its body at the content call."
+    ),
+    "02s" to Checkpoint(
+        "Where does the extra line enter the composition?",
+        "At the content call inside the Pickup card. The two invocations use different lambdas."
+    ),
     "03" to Checkpoint(
         "Who supplies the Composer when Message is called?",
         "The compiler plugin rewrites the call and passes the composition context. Message(text, composer, …) is a teaching sketch; generated parameters and optimizations depend on the compiler."
@@ -70,6 +78,14 @@ val checkpoints = mapOf(
     "07d" to Checkpoint(
         "Why does the price have room in the second row?",
         "The Row measures the unweighted price first. The title receives the remaining width through weight. maxLines and ellipsis control how its text fits there."
+    ),
+    "07p" to Checkpoint(
+        "Which values require saved state?",
+        "Save the quantity. Calculate the total and whether each button is enabled from that same number."
+    ),
+    "07s" to Checkpoint(
+        "What survives rotation at four tickets?",
+        "Quantity restores as 4. The total is recalculated as 48 and More is disabled. One Less gives 36."
     ),
     "08a" to Checkpoint(
         "Which product appears expanded after reversing the default list?",

@@ -17,7 +17,7 @@ fun RequestStates() {
     var attempt by remember { mutableIntStateOf(0) }
     var result by remember { mutableStateOf<RequestResult>(RequestResult.Loading) }
     LaunchedEffect(attempt) {
-        // Anahtar değişince yeni deneme başlar. Ekran kapanırsa bekleme iptal edilir.
+        // Deneme numarası değişince yeni istek başlar. Ekrandan ayrılınca bekleme iptal edilir.
         delay(800)
         result = if (attempt == 0) RequestResult.Failed
                  else RequestResult.Loaded(listOf("Layouts", "State"))

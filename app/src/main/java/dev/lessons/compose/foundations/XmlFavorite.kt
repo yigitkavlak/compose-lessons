@@ -10,7 +10,7 @@ import dev.lessons.compose.R
 @Composable
 fun XmlFavorite() {
     AndroidView(factory = { context ->
-        // inflate, XML tanımlarından gerçek View nesnelerini oluşturur.
+        // inflate, XML etiketlerine karşılık gelen View nesnelerini oluşturur.
         val root = android.widget.FrameLayout(context)
         android.view.LayoutInflater.from(context).inflate(R.layout.favorite, root, true)
         val star = root.findViewById<android.widget.TextView>(R.id.star)
@@ -18,7 +18,7 @@ fun XmlFavorite() {
         var favorite = false
         button.setOnClickListener {
             favorite = !favorite
-            // Her iki View özelliğini de tıklama dinleyicisi günceller.
+            // Düğmeye dokununca dinleyici hem yıldızın görünürlüğünü hem de düğme metnini değiştirir.
             star.visibility = if (favorite) android.view.View.VISIBLE else android.view.View.GONE
             button.text = if (favorite) "Remove favorite" else "Add favorite"
         }

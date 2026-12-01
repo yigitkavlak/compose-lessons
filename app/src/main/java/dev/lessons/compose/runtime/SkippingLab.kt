@@ -13,7 +13,7 @@ fun SkippingLab() {
     var refresh by remember { mutableIntStateOf(0) }
     var reuse by remember { mutableStateOf(true) }
     val saved = remember { listOf("Ink", "Paper") }
-    // Aynı içerikli yeni liste ile aynı nesneyi tekrar geçmeyi karşılaştır.
+    // Aynı listeyi yeniden vermekle aynı öğelerden yeni bir liste oluşturmayı karşılaştır.
     val labels = if (reuse) saved else ArrayList(saved)
     Column {
         Text("Parent refresh: $refresh")
@@ -25,7 +25,7 @@ fun SkippingLab() {
 
 @Composable
 private fun LabelSummary(labels: List<String>) {
-    // Başarıyla uygulanan çalışmayı Logcat'e yazar; yeni state yazımı üretmez.
+    // SideEffect, Compose bu çağrının sonucunu uyguladıktan sonra Logcat’e bir kayıt düşer.
     SideEffect { Log.i("ComposeLessons", "LabelSummary applied") }
     Text(labels.joinToString())
 }

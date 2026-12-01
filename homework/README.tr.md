@@ -2,7 +2,7 @@
 
 [English](README.md) · [Öğrenme yolları](../notes/tr/paths.md)
 
-Önce başlangıç dosyasını çalıştır. Kabul ölçütlerini kendi çözümünde denedikten sonra cevap anahtarını aç. Ekranda aynı ders numarasını görmen, doğru Run konfigürasyonunda olduğunu gösterir.
+Önce başlangıç örneğini çalıştır. Kendi çözümünü kabul ölçütlerine göre denedikten sonra örnek çözümü aç. Doğru örneğin açık olduğunu ekrandaki ders numarasından kontrol edebilirsin.
 
 | [Teslimat kartları](01-notices/README.tr.md) | [Bilet seçici](02-tickets/README.tr.md) | [Boş katalog](03-catalog/README.tr.md) |
 |---|---|---|
@@ -10,18 +10,18 @@
 
 ## [İki teslimat kartı](01-notices/README.tr.md)
 
-Ders arkadaşın aynı ekran için iki kart çizdi. İkisinde de başlık üstte; ilkinde teslim noktası, ikincisinde gün ve hatırlatma var. Kartın nasıl göründüğünü tek yerde değiştirebilmek istiyorsun.
+Aynı ekranda iki teslimat kartı göstereceksin. Her kartın üstünde bir başlık var. İlk kart teslim alma noktasını, ikincisi teslim gününü ve bir hatırlatmayı gösteriyor. Başlığın görünümünü tek yerde değiştirdiğinde iki kartta da aynı değişikliği görmek istiyorsun.
 
 [NoticePractice.kt](../app/src/main/java/dev/lessons/compose/foundations/NoticePractice.kt) → [NoticeSolution.kt](../app/src/main/java/dev/lessons/compose/foundations/NoticeSolution.kt) · [Cevap anahtarı](01-notices/solution.tr.md)
 
 ## [Dar ekranda bilet seçici](02-tickets/README.tr.md)
 
-Bir müze bileti 12 kredi. Kullanıcı 1–4 bilet seçebilsin. Uzun etkinlik adı, miktar düğmelerinin ekrandan taşmasına yol açmasın. Ekran döndüğünde seçim korunsun.
+Bir müze bileti 12 kredi. Kullanıcı bir ile dört arasında bilet seçebilmeli. Etkinliğin adı uzun olsa bile iki düğme de ekrana sığmalı. Kullanıcı cihazı döndürdüğünde seçtiği bilet sayısı korunmalı.
 
 [TicketPractice.kt](../app/src/main/java/dev/lessons/compose/layout/TicketPractice.kt) → [TicketSolution.kt](../app/src/main/java/dev/lessons/compose/layout/TicketSolution.kt) · [Cevap anahtarı](02-tickets/solution.tr.md)
 
 ## [Aranabilir favori kataloğu](03-catalog/README.tr.md)
 
-Katalog arama, favoriye ekleme ve yalnızca favorileri gösterme özelliklerine sahip olacak. En zor durum son favorinin silinmesi: boş liste gösterilse de kullanıcı filtreyi kapatabilmeli.
+Kullanıcının ürün arayabildiği, ürünleri favorilerine ekleyebildiği ve yalnızca favorilerini listeleyebildiği bir katalog oluştur. Özellikle son favoriyi çıkardığı anı düşün. Liste boşalsa bile kullanıcı filtreyi kapatıp tüm ürünlere geri dönebilmeli.
 
 [CatalogPractice.kt](../app/src/main/java/dev/lessons/compose/workshop/CatalogPractice.kt) → [CatalogWorkshop.kt](../app/src/main/java/dev/lessons/compose/workshop/CatalogWorkshop.kt) · [Cevap anahtarı](03-catalog/solution.tr.md)

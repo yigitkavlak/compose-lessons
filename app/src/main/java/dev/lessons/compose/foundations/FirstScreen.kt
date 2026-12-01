@@ -8,7 +8,7 @@ import androidx.compose.ui.tooling.preview.Preview
 
 @Composable
 fun FirstScreen() {
-    // val bir değer tanımlar. Metni değiştirip önizlemeyi yeniden oluştur.
+    // Adı değiştirip önizlemeyi yenile. İlk Text çağrısı yeni adı gösterir.
     val name = "Ada"
     Column {
         Text("Hello, $name!")
@@ -19,6 +19,6 @@ fun FirstScreen() {
 @Preview(showBackground = true, widthDp = 360)
 @Composable
 private fun FirstScreenPreview() {
-    // Preview aynı fonksiyonu örnek bir tema içinde çalıştırır.
+    // Önizleme, cihazda çalışan fonksiyonu örnek bir tema içinde çağırır.
     MaterialTheme { FirstScreen() }
 }

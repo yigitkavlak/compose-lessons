@@ -2,9 +2,9 @@
 
 [İçindekiler](README.md) · [English](../en/06-workshop.md)
 
-Önce değişebilen girdileri yaz: query, onlyFavorites, favoriteIds. Kaynak ürün listesi sabittir. Her ürün için ad eşleşmeli ve filtre açıksa kimliği favorilerde olmalı. Boş sonuç da geçerli bir sonuçtur. Kontrolleri yalnızca sonuç varken üretmek kullanıcının filtreden geri çıkmasını engeller.
+Ekranda üç şey değişebilir: aranan metin (`query`), yalnızca favorileri gösterme seçimi (`onlyFavorites`) ve favori ürünlerin kimlikleri (`favoriteIds`). Ürün kataloğu sabit kalır. Bir ürünün görünmesi için adı aramayla eşleşmeli, favori filtresi açıksa ürün ayrıca favorilerde olmalıdır. Hiç sonuç kalmasa bile filtre ekranda kalmalı ki kullanıcı onu kapatabilsin.
 
-Semantics ağacı bir denetimin etiketini, rolünü, durumunu ve eylemini erişilebilirlik servislerine ve UI testlerine sunar. Örnekte Row.toggleable rolü ve tıklamayı üstlenir. İçteki Checkbox aynı değeri çizer ve onCheckedChange = null alır. Böylece etiket ve kutu tek denetim olarak kullanılabilir. Ekran testinde kullanıcının gördüğü sonuca ve filtreden çıkabilmesine bak.
+Erişilebilirlik servisleri ve arayüz testleri, bir öğenin etiketini, rolünü, durumunu ve desteklediği eylemleri anlam ağacından (*semantics tree*) okur. Bu örnekte `Row.toggleable` satıra onay kutusu rolünü verir ve dokunmayı işler. İçteki `Checkbox` aynı seçimi gösterir. `onCheckedChange = null` olduğu için ayrı bir dokunma eylemi tanımlamaz. Böylece yazıya da kutuya da dokunsan aynı seçim değişir.
 
 [Katalog ödevi ve kabul ölçütleri](../../homework/03-catalog/README.tr.md)
 
@@ -28,12 +28,12 @@ fun CatalogPractice() {
 
 **Cihazda dene** — PEN ara, Pen'i favoriye ekle, aramayı temizle ve favorileri filtrele. Son favoriyi çıkar. Filtreyi kapat.
 
-**Tahmin et** — Öğelerin kaynaktan silinmediğini nasıl ispatlarsın?
+**Tahmin et** — Filtreleme sırasında ürünlerin katalogdan silinmediğini nasıl kontrol edersin?
 
 <details>
-<summary>Cevabı ve gerekçeyi aç</summary>
+<summary>Cevabı ve gerekçesini göster</summary>
 
-Boş sorguyla filtre kapandığında üç ürün de dönmeli. Son favori kaldırılınca boş durum görünmeli ve filtre hâlâ kullanılabilmeli. Kontrolleri listenin dolu olma koşulunun dışında tut.
+Arama alanı boşken filtreyi kapat. Üç ürün de yeniden görünmeli. Son favoriyi çıkardığında ise sonuç bulunamadığını belirten mesaj görünmeli ve filtre kullanılabilir durumda kalmalı. Bunun için filtre satırını ürün listesini gösteren koşulun dışında tut.
 
 </details>
 
@@ -41,7 +41,7 @@ Boş sorguyla filtre kapandığında üç ürün de dönmeli. Son favori kaldır
 
 ## 09 · Katalog çözümünü incele
 
-visible kaynak kataloğa iki koşul uygulayarak hesaplanır. Favoriler ürün kimlikleridir. Yeni dizi atamak gözlenebilen bir state yazımı üretir.
+`visible`, kaynak katalogdaki ürünlere arama ve favori koşulları uygulanarak hesaplanır. Favoriler ürün kimlikleriyle saklanır. Kullanıcı bir favoriyi değiştirdiğinde `favoriteIds` değişkenine yeni bir dizi atanır. Compose bu atamayı izleyebilir.
 
 [CatalogWorkshop.kt](../../app/src/main/java/dev/lessons/compose/workshop/CatalogWorkshop.kt)
 
@@ -58,17 +58,17 @@ val visible = catalog.filter { it.name.contains(query, ignoreCase = true) &&
 **Tahmin et** — Filtrelenmiş liste için ikinci bir mutableState alanına ihtiyaç var mı?
 
 <details>
-<summary>Cevabı ve gerekçeyi aç</summary>
+<summary>Cevabı ve gerekçesini göster</summary>
 
-Hayır. Bir ürünün adı sorguyu karşılamalı, filtre açıksa kimliği de favorilerde olmalı. Bu ifadeyi yeniden hesaplamak, üç girdiden biri değiştiğinde eski sonuç gösterme riskini ortadan kaldırır.
+Hayır. Görünen listeyi aranan metinden, filtre seçiminden ve favori kimliklerinden hesaplamak yeterli. Bu girdilerden biri değiştiğinde ayrıca güncel tutman gereken ikinci bir liste olmaz.
 
 </details>
 
 <a id="lesson-09b"></a>
 
-## 09b · Liste ve detay arasında ortak veri
+## 09b · Liste ve ayrıntı ekranlarında ortak veri
 
-ViewModel tamamlanan konuları StateFlow ile yayımlar. UI akışı yaşam döngüsüne duyarlı toplar. Seçilen konu ise hangi ekranın açık olduğunu belirleyen küçük bir saveable değerdir.
+`ViewModel`, tamamlanan konuları `StateFlow` ile yayımlar. Ekran, yaşam döngüsü uygun durumdayken bu akıştaki değişiklikleri izler. Hangi konunun açık olduğu ise `rememberSaveable` ile ayrı tutulur.
 
 [ReadingList.kt](../../app/src/main/java/dev/lessons/compose/workshop/ReadingList.kt)
 
@@ -88,15 +88,15 @@ class ReadingListViewModel : ViewModel() {
 **Tahmin et** — Geri gidince seçimi temizlemek tamamlanma kaydını neden silmez?
 
 <details>
-<summary>Cevabı ve gerekçeyi aç</summary>
+<summary>Cevabı ve gerekçesini göster</summary>
 
-Seçim ve tamamlama farklı sahiplerde yaşar. BackHandler seçimi null yapar. Activity kapsamlı ViewModel tamamlama kümesini korur. Yeni süreçte geri getirmek için ayrıca saklama gerekir.
+`BackHandler` seçili konuyu `null` yapınca listeye dönersin. Tamamlanan konuları ise Activity’ye bağlı `ViewModel` saklar. Bu yüzden geri dönmek tamamlanma bilgisini silmez. Uygulama süreci sonlanırsa bu bilgiyi geri getirebilmek için ayrıca kaydetmek gerekir.
 
 </details>
 
 ### Çözümünü çalıştır ve kontrol et
 
-Bir cihaz bağlıyken proje kökünden çalıştır. İlk komut 09 referans çözümünü sınar. İkinci komut aynı davranışları kendi 09p çözümünde arar. Başlangıç dosyasındaki denetimler henüz yazılmadığı için ikinci komuttaki testlerin önce başarısız olması beklenir.
+Bir cihaz veya emülatör bağlıyken aşağıdaki komutları projenin ana klasöründe çalıştır. İlk komut hazır çözümü (09), ikincisi senin çözümünü (09p) aynı testlerle sınar. Başlangıç dosyasında arama ve favoriler henüz uygulanmadığı için ikinci komuttaki testlerin ilk denemede başarısız olması beklenir.
 
 ```sh
 ./gradlew :app:connectedDebugAndroidTest
@@ -110,9 +110,9 @@ Bir cihaz bağlıyken proje kökünden çalıştır. İlk komut 09 referans çö
 09p'de başla. Ürün bulunamayan sorguyu temizle, son favoriyi çıkar ve filtreyi kapat. Sonra sorgu ve favori seçiliyken cihazı döndür.
 
 <details>
-<summary>Çözüm yolu ve kabul ölçütü</summary>
+<summary>Örnek çözüm ve beklenen sonuç</summary>
 
-Otomatik iki senaryo arama ve son favoriyi kapsar. Döndürmeyi ayrıca doğrula: sorgu ve favori korunmalı. Ekran gösterimini seçime bağlayan 09b ile iş verisinin sahibini karşılaştır.
+İki otomatik test, aramayı ve son favori kaldırıldıktan sonraki davranışı denetler. Döndürmeyi ayrıca cihazda dene. Hem arama metni hem de favori seçimi korunmalı. Ardından 09b dersinde hangi ekranın açık olduğunu ve hangi konuların tamamlandığını kimin sakladığını karşılaştır.
 
 </details>
 

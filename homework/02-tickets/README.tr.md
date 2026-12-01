@@ -2,7 +2,7 @@
 
 [Ödevler](../README.tr.md) · [English](README.md)
 
-Bir müze bileti 12 kredi. Kullanıcı 1–4 bilet seçebilsin. Uzun etkinlik adı, miktar düğmelerinin ekrandan taşmasına yol açmasın. Ekran döndüğünde seçim korunsun.
+Bir müze bileti 12 kredi. Kullanıcı bir ile dört arasında bilet seçebilmeli. Etkinliğin adı uzun olsa bile iki düğme de ekrana sığmalı. Kullanıcı cihazı döndürdüğünde seçtiği bilet sayısı korunmalı.
 
 ## Başlamadan önce
 
@@ -12,16 +12,16 @@ Bir müze bileti 12 kredi. Kullanıcı 1–4 bilet seçebilsin. Uzun etkinlik ad
 
 [TicketPractice.kt](../../app/src/main/java/dev/lessons/compose/layout/TicketPractice.kt) · [07p ▶](../../.run/07p-TicketPractice.run.xml)
 
-07p içindeki statik satırla başla. Ebeveyne kaydedilebilir bir miktar ekle. Alt satıra miktarı ve değişiklik callback'ini geçir. Less ve More ekle, toplamı altta göster. Preview genişliğini 280 dp yapıp kontrol et.
+07p dersindeki satırla başla. Bilet sayısını üst bileşende sakla. Satıra hem güncel sayıyı hem de sayı değiştiğinde çağrılacak fonksiyonu ver. **Less** ve **More** düğmelerini ekle, toplam tutarı satırın altında göster. Önizlemeyi 280 dp genişlikte kontrol et.
 
 ## Kabul ölçütleri
 
-Başlangıçta 1 ve 12 kredi, Less pasif. Üç artıştan sonra 4 ve 48 kredi, More pasif. Cihazı döndür, 4 korunmalı. Bir azaltınca 3 ve 36 kredi görünmeli. Dar önizlemede uzun başlık kısalırken iki düğme de okunabilmeli.
+Başlangıçta bir bilet ve 12 kredi görünmeli. **Less** düğmesi devre dışı olmalı. **More** düğmesine üç kez basınca dört bilet ve 48 kredi görünmeli, **More** devre dışı kalmalı. Cihazı döndürdüğünde dört bilet hâlâ seçili olmalı. **Less** düğmesine bir kez basınca toplam 36 krediye düşmeli. Dar önizlemede başlık kısalsa da iki düğmenin yazısı okunabilmeli.
 
 <details>
 <summary>İpucu</summary>
 
-Önce iki düğmeyi de aynı sahibin quantity alanına bağla. Sonra Row içinde sadece başlığa weight(1f) ver. Hangi çocukların genişliği ölçüldükten sonra başlığa alan kaldığını çiz.
+İki düğmenin de üst bileşendeki `quantity` değerini değiştirmesini sağla. `Row` içinde yalnızca başlığa `weight(1f)` ver. Başlığa kalan alanı bulmak için önce hangi öğelerin ölçülmesi gerektiğini çiz.
 
 </details>
 

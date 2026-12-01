@@ -15,7 +15,7 @@ import androidx.compose.ui.tooling.preview.Preview
 fun ComposeFavorite() {
     var favorite by remember { mutableStateOf(false) }
     Column {
-        // Koşul true olduğunda Text composition'a girer.
+        // Koşul sağlandığında Compose, yıldızı gösteren Text öğesini ekler.
         if (favorite) Text("★")
         Button(onClick = { favorite = !favorite }) {
             Text(if (favorite) "Remove favorite" else "Add favorite")

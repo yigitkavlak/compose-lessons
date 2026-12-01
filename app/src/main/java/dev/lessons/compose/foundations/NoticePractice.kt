@@ -8,7 +8,7 @@ import androidx.compose.ui.tooling.preview.Preview
 @Preview(showBackground = true)
 @Composable
 fun NoticePractice() {
-    // Başlangıç: iki içerik aynı Column içindedir. Her başlık için ortak bir kart çıkar.
+    // İki başlık aynı Column içinde. Her başlık ve içeriği için kullanabileceğin bir kart tanımla.
     Column {
         Text("Pickup")
         Text("Desk 4")

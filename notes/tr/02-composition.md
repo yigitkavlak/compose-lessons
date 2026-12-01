@@ -1,16 +1,16 @@
-# 02 · Derleyiciden gözlemlenen okumaya
+# 02 · Compose bir değişikliği nasıl izler?
 
 [İçindekiler](README.md) · [English](../en/02-composition.md)
 
-Composition, çağrıların ve hatırlanan değerlerin yaşayan kaydıdır. Bir düğmeye basışın izini şu sırayla sür: olay bir state'e yazar, runtime önceki okumalar sayesinde hangi kapsamın etkilenebileceğini bilir, Recomposer gerekli çalışmayı koordine eder. Yeniden çalıştırılabilen kapsam yeni girdilerle içeriği değerlendirir ve gerekli değişiklikler uygulanır. Her dokunuşta bütün ekranın yeniden kurulması gerekmez.
+Compose, ekrandaki içeriği oluştururken hangi fonksiyonları nerede çağırdığını ve bu çağrıların hangi değerleri sakladığını kaydeder. Bu kayda *composition* denir. Bir düğmeye dokunup durumu değiştirdiğinde Compose, önceki okumalar sayesinde hangi kapsamların güncellenmesi gerektiğini belirler. `Recomposer` bu işi planlar. İlgili kapsamın yeniden çalışmasına *recomposition* denir.
 
-remember { … } içindeki hesap aynı konumda tekrar kullanılır. remember(key) biçiminde anahtar değişirse hesap yenilenir. Dönen nesnenin alanlarını izlemek ayrı bir karardır. State okumasını metni kuran fonksiyonda bul, yazmayı olayda bul. Fonksiyon gövdesinde ağ isteği veya sayaç artırma gibi dış etkiler başlatırsan yeniden çalışma bu işleri tekrarlayabilir.
+`remember { … }` bir hesabın sonucunu aynı çağrı yerinde yeniden kullanır. `remember(key)` kullandığında anahtar değişirse sonuç yeniden hesaplanır. Bir nesneyi saklamak, alanlarındaki her değişikliği gözlemlenebilir kılmaz. Örnekte durumu okuyan satırı metnin oluşturulduğu yerde, yeni değeri atayan satırı düğmenin tıklama bloğunda bulabilirsin. Ağ isteğini doğrudan fonksiyonun gövdesinde başlatırsan fonksiyon yeniden çalıştığında istek de tekrarlanabilir.
 
 <a id="lesson-03"></a>
 
 ## 03 · Derleyici ve Composer
 
-Kotlin eklentisi composable çağrılarını dönüştürür. Taşınan Composer bağlamı, çalışma zamanının önceki çağrı kayıtlarıyla yeni çalışmayı eşleştirmesine yardım eder. Uygulama kodu bu parametreyi elle geçmez.
+Compose derleyici eklentisi, `@Composable` fonksiyon çağrılarına örtük bir `Composer` parametresi ekler. Compose bu bağlam sayesinde çağrıyı önceki çalıştırmadaki kaydıyla eşleştirebilir. Uygulama kodunda bu parametreyi sen vermezsin.
 
 [CompilerExample.kt](../../app/src/main/java/dev/lessons/compose/composition/CompilerExample.kt)
 
@@ -30,14 +30,14 @@ private fun Message(message: String) {
 }
 ```
 
-**Cihazda dene** — Change greeting'e dokun. isMorning yazımından Message argümanının hesaplanmasına, oradan Text'e kadar üç adımı göster.
+**Cihazda dene** — **Change greeting** düğmesine bas. Önce `isMorning` değerinin nerede değiştiğini, sonra `Message` fonksiyonuna hangi metnin verildiğini ve son olarak `Text` öğesinin ne gösterdiğini bul.
 
 **Tahmin et** — Message içindeki metnin yenilenmesi için neden bir TextView referansı gerekmiyor?
 
 <details>
-<summary>Cevabı ve gerekçeyi aç</summary>
+<summary>Cevabı ve gerekçesini göster</summary>
 
-Ebeveyn yeni String ile Message çağırır. Compose bu tarifin gerektirdiği değişiklikleri uygular. Message(text, composer, …) derleyici işini anlatan bir taslaktır. Gerçek çıktı sürüme ve optimizasyona bağlıdır.
+Üst bileşen `Message` fonksiyonunu yeni metinle çağırır. Compose da ekrandaki metni günceller. `Message(text, composer, …)` gösterimi, derleyicinin yaptığı dönüşümü basitleştirerek anlatır. Üretilen kod derleyici sürümüne ve uygulanan optimizasyonlara göre değişebilir.
 
 </details>
 
@@ -66,22 +66,22 @@ fun LocalCounter(name: String) {
 }
 ```
 
-**Cihazda dene** — Üst düğmeye üç, alta bir kez bas. Her ikisinin de başlangıçta sıfır olduğunu doğrula.
+**Cihazda dene** — Başlangıçta iki sayacın da sıfır olduğunu kontrol et. Üstteki düğmeye üç kez, alttakine bir kez bas.
 
-**Tahmin et** — Son değerler hangi sırada okunur?
+**Tahmin et** — Üst ve alt sayaç hangi değerleri gösterir?
 
 <details>
-<summary>Cevabı ve gerekçeyi aç</summary>
+<summary>Cevabı ve gerekçesini göster</summary>
 
-Üstte 3, altta 1. İki çağrı aynı kodu kullanır ama composition içindeki yerleri ayrıdır. Sayacı ortak ebeveyne taşıyıp iki çocuğa verirsen davranış değişir.
+Üst sayaç 3, alt sayaç 1 gösterir. `LocalCounter` aynı fonksiyondur ama iki ayrı yerden çağrıldığı için her çağrı kendi değerini saklar. İki sayacın aynı değeri göstermesini istiyorsan bu değeri ortak üst bileşende tutabilirsin.
 
 </details>
 
 <a id="lesson-04b"></a>
 
-## 04b · Composition'dan ayrılmak
+## 04b · Bir bileşen ekrandan kaldırıldığında
 
-Runtime, remember sonucunu çağrının konumuyla ilişkilendirir. Slot table bu ilişkiyi sürdüren kayıtları barındırır. Koşullu dal kaldırıldığında ona ait kayıt unutulur.
+Compose, `remember` ile saklanan değeri çağrının konumuyla ilişkilendirir. Bu ilişkiyi ve hatırlanan değerleri *slot table* adlı iç veri yapısında tutar. Koşul sağlanmayıp çağrı kaldırıldığında ona ait kayıt da silinir.
 
 [ConditionalCounter.kt](../../app/src/main/java/dev/lessons/compose/composition/ConditionalCounter.kt) · [SharedExamples.kt](../../app/src/main/java/dev/lessons/compose/SharedExamples.kt)
 
@@ -99,12 +99,12 @@ fun ConditionalCounter() {
 
 **Cihazda dene** — Üste üç, alta bir kez bas. Üst sayacı gizle ve geri getir.
 
-**Tahmin et** — Geri dönen ekran hangi değerleri gösterir?
+**Tahmin et** — Üst sayacı yeniden gösterdiğinde iki sayaçta hangi değerleri görürsün?
 
 <details>
-<summary>Cevabı ve gerekçeyi aç</summary>
+<summary>Cevabı ve gerekçesini göster</summary>
 
-Üst sayaç yeniden başlatılır ve 0 olur. Alt sayaç aynı çağrı yerinde kaldığı için 1 gösterir. Üst sayıyı korumak için sahipliğini koşulun üstüne taşı.
+Üst sayaç yeniden oluşturulduğu için 0 gösterir. Alt sayaç yerinde kaldığı için değeri hâlâ 1’dir. Üst sayacın değerini de korumak istiyorsan onu saklayan `remember` çağrısını koşulun dışına taşı.
 
 </details>
 
@@ -112,7 +112,7 @@ fun ConditionalCounter() {
 
 ## 05a · Saklamak ve gözlemlemek
 
-remember sıradan bir Kotlin nesnesini de koruyabilir. Nesnenin normal alanı kendine yazıldığını Compose'a bildirmez. Snapshot state ise okumanın yapıldığı kapsamı izlemeye yarar.
+`remember` sıradan bir Kotlin nesnesini saklayabilir. Ancak bu nesnenin bir alanını değiştirdiğinde Compose kendiliğinden haberdar olmaz. `mutableStateOf` ile oluşturduğun durum ise gözlemlenebilir. Değeri değiştiğinde Compose onu okuyan kapsamı yeniden çalıştırabilir.
 
 [PlainAndObservable.kt](../../app/src/main/java/dev/lessons/compose/composition/PlainAndObservable.kt)
 
@@ -136,12 +136,12 @@ fun PlainAndObservable() {
 
 **Cihazda dene** — Sıfırdan başla. Write plain value düğmesine iki kez, Write observable value düğmesine bir kez bas. Her dokunuştan önce iki etiketi de tahmin et.
 
-**Tahmin et** — Sıradan değer neden son dokunuşta birden 2 olur?
+**Tahmin et** — İlk iki dokunuştan sonra etiket hâlâ 0 gösterirken son dokunuşta neden 2 gösterir?
 
 <details>
-<summary>Cevabı ve gerekçeyi aç</summary>
+<summary>Cevabı ve gerekçesini göster</summary>
 
-İlk iki yazmada alan zaten 2'ye ulaşır ama etiket 0'da kalır. İzlenen yazma kapsamı yeniden çalıştırınca güncel alan da okunur. Etiketler 2 ve 1 olur.
+İlk iki dokunuşta alanın değeri 2’ye ulaşır ama ekrandaki etiket hâlâ 0 gösterir. Üçüncü dokunuşta gözlemlenen değer değişir. Compose aynı kodu yeniden çalıştırınca iki alanı da tekrar okur. Etiketlerde artık 2 ve 1 görünür.
 
 </details>
 
@@ -149,7 +149,7 @@ fun PlainAndObservable() {
 
 ## 05 · Okuma ve yeniden çalışma
 
-State nesnesini bir çocuğa iletmek ile .value değerini okumak farklı işlemlerdir. CounterValue değeri metni kurarken okuduğu için değişiklikten haberdar olacak kapsam burada oluşur.
+`State` nesnesini bir alt bileşene iletmek, içindeki değeri okumak anlamına gelmez. Bu örnekte `count.value` ifadesini metni oluştururken `CounterValue` okur. Compose, sayaç değiştiğinde hangi kapsamın güncellenmesi gerektiğini bu okumadan bilir.
 
 [StateReads.kt](../../app/src/main/java/dev/lessons/compose/composition/StateReads.kt)
 
@@ -173,25 +173,25 @@ private fun CounterValue(count: State<Int>) {
 }
 ```
 
-**Cihazda dene** — Increment'e bas. StateReads içindeki yazmayı ve CounterValue içindeki okumayı işaretle. Layout Inspector ile sabit başlığın ve sayacın sayaçlarını karşılaştır.
+**Cihazda dene** — **Increment** düğmesine bas. `StateReads` içinde sayının değiştiği satırı, `CounterValue` içinde de okunduğu satırı bul. Layout Inspector’da sabit başlıkla sayacın kaçar kez yeniden çalıştığını karşılaştır.
 
 **Tahmin et** — Sabit başlığın sayıyı izlemesini gerektiren bir bağımlılık var mı?
 
 <details>
-<summary>Cevabı ve gerekçeyi aç</summary>
+<summary>Cevabı ve gerekçesini göster</summary>
 
-FixedHeading sayı okumaz. count değişimi sayıyı okuyan kapsamı geçersiz kılar. Başka bir sebeple başlık tekrar çalışabilir. Gözlenen çalışma sayısı işlevsel bir garanti değildir.
+`FixedHeading` sayacı okumaz. Bu yüzden yalnızca `count` değerinin değişmesi başlığın yeniden çalışmasını gerektirmez. Başlık başka bir nedenle yeniden çalışabilir. Layout Inspector’daki sayılar o denemede ne olduğunu gösterir.
 
 </details>
 
 ### Bölüm ödevi
 
-Üst sayaç gizlendiğinde de değerini korusun. İki sayaç hâlâ bağımsız kalsın. Yeni sahibi ve iki olayın hedefini çiz.
+Üst sayaç gizlenip yeniden gösterildiğinde değerini korusun. İki sayaç birbirinden bağımsız kalsın. Değerleri hangi bileşende saklayacağını ve her düğmenin hangisini değiştireceğini çiz.
 
 <details>
-<summary>Çözüm yolu ve kabul ölçütü</summary>
+<summary>Örnek çözüm ve beklenen sonuç</summary>
 
-İki değeri koşulun üstünde ayrı ayrı sakla. Her sayaca kendi value ve onIncrement çiftini ver. Üste 3, alta 1 yazıp üstü gizle/göster. Beklenen 3 ve 1.
+İki sayaç değerini koşulun dışında, ayrı ayrı sakla. Her sayaca kendi `value` değerini ve `onIncrement` fonksiyonunu ver. Üstteki sayacı 3’e, alttakini 1’e getir. Üst sayacı gizleyip yeniden gösterdiğinde yine 3 ve 1 görmelisin.
 
 </details>
 

@@ -25,7 +25,7 @@ fun FramePhases() {
     val isDark = remember { mutableStateOf(false) }
     Column {
         Box(Modifier.size(if (isLarge) 145.dp else 96.dp).drawBehind {
-            // Bu okuma çizimde izlenir; renk değişimi yeniden çizimi tetikler.
+            // Renk çizim sırasında okunur. Renk değiştiğinde kutuyu yeniden çizmek yeterlidir.
             drawRect(if (isDark.value) Color.DarkGray else Color.LightGray)
         }, contentAlignment = Alignment.Center) {
             if (showText) Text("Box", color = Color.Blue)

@@ -2,15 +2,15 @@
 
 [İçindekiler](README.md) · [English](../en/03-state.md)
 
-Bir alan için üç karar ver: Kim yazar? Kim okur? Hangi olaydan sonra değer hâlâ gerekli? İki kardeş aynı miktarı gösteriyorsa ilk ortak ebeveyn iyi bir başlangıçtır. quantity aşağı iner, onQuantityChange yukarı gider. Kotlin'deki by, state'in value erişimini devreder. onValueChange içindeki it ise kullanıcının önerdiği yeni metindir.
+Bir değeri nerede tutacağına karar verirken şu soruları sor: Değeri kim okuyor, kim değiştiriyor ve ne kadar süre saklamak gerekiyor? İki bileşen aynı miktarı gösteriyorsa değeri en yakın ortak üst bileşende tutabilirsin. Üst bileşen `quantity` değerini alt bileşene verir. Alt bileşen de kullanıcı miktarı değiştirdiğinde `onQuantityChange` fonksiyonunu çağırır. Kotlin’de `by` kullanımı, durum nesnesinin `value` özelliğini her seferinde açıkça yazmadan okuyup değiştirmeyi sağlar. `onValueChange` içindeki `it` ise metin alanından gelen yeni değerdir.
 
-Yeniden çalışma, Activity'nin yeniden oluşturulması ve yeni süreç açılması üç ayrı deney. remember ilkinde yeterlidir. Küçük ve kaydedilebilir UI girdileri için rememberSaveable Android kayıtlı durumundan yararlanır. ViewModel yapılandırma değişimini aşar. Kullanıcının günler sonra tekrar bulması gereken kayıt için kalıcı veri gerekir. Önizlemede bir bileşene doğrudan value ve callback verebilmek sahipliğin doğru ayrıldığına işarettir.
+Bir fonksiyonun yeniden çalışması, Activity’nin yeniden oluşturulması ve uygulamanın yeni bir süreçte başlaması farklı durumlardır. `remember` ilkinde değeri korur. Activity yeniden oluşturulduğunda `rememberSaveable` küçük ekran verilerini Android’in kaydettiği durumdan geri yükleyebilir. `ViewModel` da ekranın döndürülmesi gibi yapılandırma değişikliklerinde veriyi korur. Günler sonra da erişilmesi gereken kayıtlar için kalıcı depolama gerekir. Değeri üst bileşende tuttuğunda alt bileşeni önizlemede örnek bir değer ve olay işleyicisiyle tek başına gösterebilirsin.
 
 <a id="lesson-06a"></a>
 
 ## 06a · Durumun ömrü
 
-remember aynı composition konumunda yeniden çalışma boyunca değeri tutar. rememberSaveable desteklenen küçük değerleri Android'in kayıtlı durum mekanizmasından geri alabilir.
+Bir çağrı aynı konumda kaldığı sürece `remember`, yeniden çalıştırmalar arasında değeri korur. `rememberSaveable` ise Android’in kaydedebildiği küçük değerleri Activity yeniden oluşturulduğunda geri yükleyebilir.
 
 [StateLifetime.kt](../../app/src/main/java/dev/lessons/compose/state/StateLifetime.kt)
 
@@ -26,14 +26,14 @@ fun StateLifetime() {
 }
 ```
 
-**Cihazda dene** — İki alana farklı metinler gir, ekranı döndür. Activity'nin gerçekten yeniden oluşturulduğu bir cihazda tekrar oku.
+**Cihazda dene** — İki alana farklı metinler yaz ve cihazı döndür. Activity yeniden oluşturulduğunda hangi metnin ekranda kaldığına bak.
 
 **Tahmin et** — Aynı yöntemle sipariş geçmişini saklar mıydın?
 
 <details>
-<summary>Cevabı ve gerekçeyi aç</summary>
+<summary>Cevabı ve gerekçesini göster</summary>
 
-İlk alan baştan başlar, kaydedilebilir String geri gelebilir. Büyük veya kalıcı kayıtlar için veri katmanı gerekir. Kayıtlı ekran durumu için siparişin küçük kimliğini taşımak yeterli olabilir.
+İlk alan başlangıç değerine döner. İkinci alandaki metni `rememberSaveable` geri yükleyebilir. Sipariş geçmişini kalıcı depolamada sakla. Aynı sipariş ekranına dönebilmek için ekran durumunda yalnızca sipariş kimliğini saklamak yeterli olabilir.
 
 </details>
 
@@ -41,7 +41,7 @@ fun StateLifetime() {
 
 ## 06b · Durumun sahibi
 
-Miktarı hem seçim bileşeni hem özet okur. İkisini kapsayan ebeveyn miktarı saklar. Çocuk yeni değer isteğini callback ile gönderir.
+Hem miktar seçici hem de sipariş özeti aynı değeri gösterir. Bu değeri ikisinin ortak üst bileşeni saklar. Kullanıcı miktarı değiştirdiğinde seçici, yeni değeri `onQuantityChange` ile üst bileşene bildirir.
 
 [StateOwnership.kt](../../app/src/main/java/dev/lessons/compose/state/StateOwnership.kt)
 
@@ -66,14 +66,14 @@ private fun QuantitySelector(quantity: Int, onQuantityChange: (Int) -> Unit) {
 }
 ```
 
-**Cihazda dene** — Miktarı artır, özeti karşılaştır ve sıfırla. İkinci bir Reset düğmesi yerleştireceğin yeri çiz.
+**Cihazda dene** — Miktarı artır ve özetteki sayıyla karşılaştır. **Reset** düğmesine bas. İkinci bir sıfırlama düğmesi ekleseydin hangi değeri değiştirmesi gerekirdi?
 
 **Tahmin et** — İkinci düğme kendi quantity alanını tutsaydı ne olurdu?
 
 <details>
-<summary>Cevabı ve gerekçeyi aç</summary>
+<summary>Cevabı ve gerekçesini göster</summary>
 
-Özet ile düğmenin değeri ayrışabilirdi. Sıfırlama olayını aynı sahibe ilet. Ebeveynin gönderdiği tek değeri iki bileşen de sonraki güncellemede alır.
+Seçicideki miktarla özetteki miktar farklı kalabilirdi. İki düğmenin de üst bileşendeki aynı değeri sıfırlamasını sağla. Böylece seçici ve özet birlikte güncellenir.
 
 </details>
 
@@ -81,7 +81,7 @@ private fun QuantitySelector(quantity: Int, onQuantityChange: (Int) -> Unit) {
 
 ## 06c · Metin girişi ve tema
 
-OutlinedTextField girilen metni callback'e yollar. Ebeveyn bu değeri saklar, NameBadge güncel adı alır. MaterialTheme alt bileşenlere renk ve tipografi sağlar.
+Kullanıcı yazdığında `OutlinedTextField` yeni metni `onValueChange` ile bildirir. Üst bileşen adı saklar ve `NameBadge` fonksiyonuna verir. Rozet, renk ve yazı stilini `MaterialTheme` üzerinden alır.
 
 [ThemeAndInput.kt](../../app/src/main/java/dev/lessons/compose/state/ThemeAndInput.kt)
 
@@ -114,9 +114,9 @@ private fun NameBadge(name: String, modifier: Modifier = Modifier) {
 **Tahmin et** — Boşluk hangi durumda rozetin rengine boyanır?
 
 <details>
-<summary>Cevabı ve gerekçeyi aç</summary>
+<summary>Cevabı ve gerekçesini göster</summary>
 
-Kökteki Surface'a dışarıdan verilen padding renkli alanın dışında kalır. Text'in padding'i yüzeyin içinde alan açar. Ad boşalınca çağırandaki ifBlank Guest üretir.
+`Surface` öğesine dışarıdan verdiğin boşluk renkli yüzeyin dışında kalır. Boşluğu içteki `Text` öğesine verirsen yüzeyin içinde, metnin çevresinde görünür. Adı sildiğinde `ifBlank` sayesinde rozette **Guest** yazar.
 
 </details>
 
@@ -125,9 +125,9 @@ Kökteki Surface'a dışarıdan verilen padding renkli alanın dışında kalır
 Aynı adı iki rozette göster. Temayı ve cihaz yönünü değiştir. İkinci rozete ayrı bir metin alanı açmadan sonuçları tahmin et.
 
 <details>
-<summary>Çözüm yolu ve kabul ölçütü</summary>
+<summary>Örnek çözüm ve beklenen sonuç</summary>
 
-Ebeveynin name değerini iki kez geçir. Yazarken rozetler birlikte değişmeli, tema değişince metin korunmalı. Desteklenen Activity yeniden oluşturmasında saveable ad geri gelmeli.
+Üst bileşendeki `name` değerini iki rozete de ver. Yazarken iki rozet birlikte güncellenmeli. Temayı değiştirdiğinde ad aynı kalmalı. Cihazı döndürüp Activity yeniden oluşturulduğunda `rememberSaveable` adı geri yüklemeli.
 
 </details>
 

@@ -4,11 +4,11 @@
 
 [NoticeSolution.kt](../../app/src/main/java/dev/lessons/compose/foundations/NoticeSolution.kt) · [02s ▶](../../.run/02s-NoticeSolution.run.xml)
 
-NoticeSolution iki ayrı Notice çağırır. Ortak Card ve Column başlığın konumunu belirler. content() ilk çağrıda bir Text, ikinci çağrıda iki Text ekler. Eğer iki kartta da aynı gövde görünüyorsa gövdeyi ortak fonksiyonda sabit yazıp yazmadığını kontrol et. Sadece başlıklar görünüyorsa içerik parametresini tanımlamış ama çağırmamış olabilirsin.
+`NoticeSolution` aynı `Notice` fonksiyonunu iki kez çağırır. Başlık her iki kartta da aynı yerde görünür. `content()` çağrısı ilk kartta bir, ikinci kartta iki metin satırı ekler. İki kartın içeriği aynıysa metni yanlışlıkla ortak fonksiyona yazmış olabilirsin. Yalnızca başlıklar görünüyorsa `content()` çağrısını kontrol et.
 
 ## Emülatörde karşılaştır
 
-İki kartın başlıkları Pickup ve Delivery olmalı. Her kartta başlık gövdeden önce görünmeli. İkinci gövde iki satırdan oluşmalı. Sadece Delivery çağrısındaki hatırlatmayı değiştirince Pickup aynı kalmalı.
+İlk kartın başlığı **Pickup**, ikincininki **Delivery** olmalı. İçerik her kartta başlığın altında görünmeli. İkinci kartın içeriği iki satır olmalı. Yalnızca teslimat hatırlatmasını değiştirdiğinde ilk kart aynı kalmalı.
 
 ![İkinci kartta gün ve hatırlatma ayrı satırlarda.](../../screenshots/notice-cards.png)
 

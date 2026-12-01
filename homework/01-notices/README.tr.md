@@ -2,7 +2,7 @@
 
 [Ödevler](../README.tr.md) · [English](README.md)
 
-Ders arkadaşın aynı ekran için iki kart çizdi. İkisinde de başlık üstte; ilkinde teslim noktası, ikincisinde gün ve hatırlatma var. Kartın nasıl göründüğünü tek yerde değiştirebilmek istiyorsun.
+Aynı ekranda iki teslimat kartı göstereceksin. Her kartın üstünde bir başlık var. İlk kart teslim alma noktasını, ikincisi teslim gününü ve bir hatırlatmayı gösteriyor. Başlığın görünümünü tek yerde değiştirdiğinde iki kartta da aynı değişikliği görmek istiyorsun.
 
 ## Başlamadan önce
 
@@ -12,16 +12,16 @@ Ders arkadaşın aynı ekran için iki kart çizdi. İkisinde de başlık üstte
 
 [NoticePractice.kt](../../app/src/main/java/dev/lessons/compose/foundations/NoticePractice.kt) · [02p ▶](../../.run/02p-NoticePractice.run.xml)
 
-02p'yi çalıştır ve dört metnin sırasını kaydet. NoticePractice.kt içinde başlık ve içerik alan bir Notice oluştur. İlk çağrıda Desk 4, ikinci çağrıda Friday ve Bring your ticket göster. Başlık düzenini yalnızca Notice içinde belirle.
+02p dersini çalıştır ve dört metnin hangi sırayla göründüğünü yaz. `NoticePractice.kt` dosyasında başlık ve içerik alan bir `Notice` fonksiyonu oluştur. İlk kartta **Desk 4**, ikinci kartta **Friday** ve **Bring your ticket** görünsün. Her iki kartın başlığını da `Notice` içinde biçimlendir.
 
 ## Kabul ölçütleri
 
-İki kartın başlıkları Pickup ve Delivery olmalı. Her kartta başlık gövdeden önce görünmeli. İkinci gövde iki satırdan oluşmalı. Sadece Delivery çağrısındaki hatırlatmayı değiştirince Pickup aynı kalmalı.
+İlk kartın başlığı **Pickup**, ikincininki **Delivery** olmalı. İçerik her kartta başlığın altında görünmeli. İkinci kartın içeriği iki satır olmalı. Yalnızca teslimat hatırlatmasını değiştirdiğinde ilk kart aynı kalmalı.
 
 <details>
 <summary>İpucu</summary>
 
-Önce title: String ile tek kart yaz. Sonra metin sayısını değiştirebilmek için gövdeyi content: @Composable () -> Unit parametresine taşı. Parametreyi çocukların yerleşmesini istediğin yerde çağır.
+Önce `title: String` parametresi alan bir kart yaz. Ardından `content: @Composable () -> Unit` parametresini ekle. Başlığın altına `content()` çağrısını koy. Böylece her kartın kaç satır göstereceğini kartı çağırırken seçebilirsin.
 
 </details>
 

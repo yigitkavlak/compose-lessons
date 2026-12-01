@@ -28,7 +28,7 @@ private fun Notice(title: String, content: @Composable () -> Unit) {
     Card {
         Column(Modifier.padding(12.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium)
-            // İçerik lambdası bu çağrı yerinde çalışır. Çocukları çağıran taraf seçer.
+            // content() burada çağrılır. Başlığın altında nelerin görüneceğini kartı çağıran belirler.
             content()
         }
     }

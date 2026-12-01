@@ -8,7 +8,7 @@ import androidx.compose.ui.tooling.preview.Preview
 @Preview(showBackground = true, widthDp = 280)
 @Composable
 fun TicketPractice() {
-    // Başlangıç: ağırlıksız başlık, satır ölçülürken kontrollerin alanını tüketebilir.
+    // Başlık satırın genişliğini doldurursa düğmelere yer kalmayabilir.
     Row {
         Text("Evening ticket for the city museum")
         Text("1")

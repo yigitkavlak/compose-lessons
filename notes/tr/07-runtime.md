@@ -1,16 +1,16 @@
-# 07 · Atlama, snapshot ve effect ömrü
+# 07 · Çağrıların atlanması, snapshot ve işlerin ömrü
 
 [İçindekiler](README.md) · [English](../en/07-runtime.md)
 
-Bir composable'ın derleyici raporunda skippable görünmesi, her çağrıda atlanacağı anlamına gelmez. Bir ebeveyn tekrar çalıştığında değişen girdiler ve gözlemlenen okumalar önemlidir. İlk uygulama kaydı ile deney düğmesine bastıktan sonraki kayıtları ayrı say. Kararlı parametreler için eşitlik, bu laboratuvardaki kararsız liste için referans kimliği karşılaştırması sonucu etkileyebilir.
+Derleyici raporundaki `skippable` işareti, Compose’un uygun koşullarda o fonksiyonu yeniden çalıştırmadan geçebileceğini belirtir. Üst bileşen yeniden çalıştığında Compose parametreleri karşılaştırır. Fonksiyonun okuduğu durumun değişmesi de sonucu etkileyebilir. Bu deneyde kararlı parametrelerde değer eşitliği, kararsız liste parametresinde ise aynı nesnenin verilip verilmediği önemlidir. Logcat kayıtlarını karşılaştırırken ekran ilk açıldığında oluşan kaydı ayrı say.
 
-Snapshot deneyinde üç okuma yerini yaz. Bir iş aynı state nesnesine sahipken bile hangi snapshot içinde okuduğu gördüğü sürümü değiştirir. Effect deneyinde ise bir zaman çizgisi çiz: giriş, anahtar değişimi, çıkış, tekrar giriş. SideEffect başarıyla uygulanan composition'dan sonra gözlem yapmak için, LaunchedEffect ise yaşam döngülü askıya alınabilir iş için kullanılır.
+Aynı durum nesnesini iki farklı *snapshot* içinde okuduğunda farklı değerler görebilirsin. İlk deneyde üç okumanın yerini kodda işaretle. Kanal deneyinde ise işin ne zaman başladığını ve iptal edildiğini bir zaman çizgisine yaz. `SideEffect`, Compose değişiklikleri başarıyla uyguladıktan sonra çalışır. `LaunchedEffect` ise ilgili çağrının ömrüne bağlı bir coroutine başlatır.
 
 <a id="lesson-10a"></a>
 
-## 10a · Kararlı girdiler ve strong skipping
+## 10a · Kararlı girdiler ve çağrıların atlanması (strong skipping)
 
-Derleyici yeniden başlatılabilir bir fonksiyon için atlama yolu üretebilir. Strong skipping altında buradaki kararsız List girdisinde nesne kimliği karşılaştırılır.
+Derleyici, yeniden başlatılabilen bir fonksiyonun uygun koşullarda atlanmasını sağlayan kod üretebilir. *Strong skipping* etkin olduğunda bu örnekteki kararsız `List` parametresi için Compose iki başvurunun aynı liste nesnesini gösterip göstermediğine bakar.
 
 [SkippingLab.kt](../../app/src/main/java/dev/lessons/compose/runtime/SkippingLab.kt)
 
@@ -36,22 +36,22 @@ private fun LabelSummary(labels: List<String>) {
 }
 ```
 
-**Cihazda dene** — Logcat'te ComposeLessons etiketini filtrele. Reuse açıkken iki kez Refresh parent'a bas. Kapatıp tekrarla. LabelSummary applied satırlarını karşılaştır.
+**Cihazda dene** — Logcat’te `ComposeLessons` etiketine göre filtrele. **Reuse** açıkken **Refresh parent** düğmesine iki kez bas. Ardından **Reuse** seçeneğini kapatıp aynı işlemi tekrarla. İki denemede kaç `LabelSummary applied` kaydı gördün?
 
-**Tahmin et** — İçerikleri eşit iki liste niçin farklı sonuç verebilir?
+**Tahmin et** — Aynı öğeleri içeren iki liste neden farklı sayıda kayıt oluşturabilir?
 
 <details>
-<summary>Cevabı ve gerekçeyi aç</summary>
+<summary>Cevabı ve gerekçesini göster</summary>
 
-Bir yol aynı nesneyi, diğeri her çalışmada yeni ArrayList'i iletir. Ebeveyn güncellenirken alt çağrının girdisi kimlikçe değişebilir. SideEffect kaydı başarıyla uygulanmış çalışmayı gösterir.
+**Reuse** açıkken alt bileşene her seferinde aynı liste verilir. Kapalıyken aynı öğeleri içeren yeni bir `ArrayList` oluşturulur. İçerik aynı kalsa da ikinci durumda nesne değişir. `SideEffect` içindeki kayıt, Compose’un bu çağrının sonucunu uyguladığını gösterir.
 
 </details>
 
 <a id="lesson-10b"></a>
 
-## 10b · Snapshot içinde yalıtılmış yazma
+## 10b · Bir snapshot içindeki değişiklik ne zaman görünür?
 
-Mutable snapshot aynı state nesnesinin taslak değerini kendi bağlamında görebilir. Başarılı apply bu yazmayı dışarıya yayımlar.
+Değiştirilebilir bir *snapshot* içinde yaptığın değişikliği aynı snapshot’tan hemen okuyabilirsin. Dışarıdaki kod bu yeni değeri ancak `apply()` başarıyla tamamlandığında görür.
 
 [SnapshotLab.kt](../../app/src/main/java/dev/lessons/compose/runtime/SnapshotLab.kt)
 
@@ -78,22 +78,22 @@ fun SnapshotLab() {
 }
 ```
 
-**Cihazda dene** — Stage and publish'e iki kez bas. Her turda içeride, apply öncesi dışarıda ve sonrasında okunan üç sayıyı sırayla kaydet.
+**Cihazda dene** — **Stage and publish** düğmesine iki kez bas. Her denemede üç değeri sırayla yaz: taslağın içinde okunan değer, `apply()` öncesinde dışarıda okunan değer ve işlemden sonra dışarıda okunan değer.
 
-**Tahmin et** — İlk turda 12 ve 10 nasıl ikisi de doğru olabilir?
+**Tahmin et** — İlk denemede aynı stok için hem 12 hem de 10 nasıl okunabiliyor?
 
 <details>
-<summary>Cevabı ve gerekçeyi aç</summary>
+<summary>Cevabı ve gerekçesini göster</summary>
 
-Taslak 10'u 12 yapar, dış okuma apply öncesi 10 görür, sonrasında 12 görür. İkinci tur 14 / 12 / 14 üretir. finally içindeki dispose taslağın kaynaklarını bırakır.
+Taslakta stok 10’dan 12’ye çıkar. Taslağın dışında `apply()` öncesinde 10, sonrasında 12 okunur. İkinci denemede bu üç değer sırasıyla 14, 12 ve 14 olur. `finally` bloğundaki `dispose()` taslağın kullandığı kaynakları serbest bırakır.
 
 </details>
 
 <a id="lesson-10c"></a>
 
-## 10c · Bir effect ne zaman iptal olur?
+## 10c · LaunchedEffect ne zaman iptal edilir?
 
-LaunchedEffect çağrısı composition'da kaldığı sürece anahtarına bağlı bir coroutine yönetir. Anahtar değişince eski iş iptal edilir. Çağrı daldan çıkınca iş de sona erer.
+`LaunchedEffect`, çağrı ekrana ilk kez dahil olduğunda bir coroutine başlatır. Anahtar değişirse önceki işi iptal edip yenisini başlatır. Çağrı kaldırılırsa son iş de iptal edilir.
 
 [EffectKeysLab.kt](../../app/src/main/java/dev/lessons/compose/runtime/EffectKeysLab.kt)
 
@@ -121,33 +121,33 @@ fun EffectKeysLab() {
 }
 ```
 
-**Cihazda dene** — A yanıtından önce B'ye geç ve 1,5 saniye dolmadan Disconnect'e bas. İki saniye bekleyip Connect'e bas.
+**Cihazda dene** — A kanalının yanıtı gelmeden B kanalına geç. Bir buçuk saniye dolmadan **Disconnect** düğmesine bas. İki saniye bekle ve **Connect** ile yeniden bağlan.
 
-**Tahmin et** — Geri gelince hangi kanaldan yanıt beklersin?
+**Tahmin et** — Yeniden bağlandığında hangi kanaldan yanıt beklersin?
 
 <details>
-<summary>Cevabı ve gerekçeyi aç</summary>
+<summary>Cevabı ve gerekçesini göster</summary>
 
-Güncel kanal B için yeni iş başlar, gecikmenin ardından Received from B görünür. B'ye geçiş A'nın gecikmesini, Disconnect ise ilk B işini iptal etmiştir.
+Yeniden bağlanınca seçili olan B kanalı için yeni bir iş başlar. Bekleme süresi dolduğunda **Received from B** görünür. B kanalına geçmek A’nın bekleyen işini, bağlantıyı kesmek de B’nin ilk işini iptal etmiştir.
 
 </details>
 
-**Derleyici kararını incele.** Proje kökünden çalıştır.
+**Derleyici raporunu incele.** Aşağıdaki komutu projenin ana klasöründe çalıştır.
 
 ```sh
 ./gradlew :app:compileDebugKotlin -PlessonReports --rerun-tasks
 ```
 
-app/build/lesson-reports içindeki composables raporunda LabelSummary ara. Fonksiyonun restartable/skippable niteliklerini ve labels parametresinin kararlılığını ayrı oku. Sonra 10a’daki aynı/yeni nesne deneyini tekrar et.
+`app/build/lesson-reports` klasöründeki raporda `LabelSummary` fonksiyonunu bul. `restartable` ve `skippable` fonksiyonun özelliklerini, `unstable labels` ise parametrenin kararlılığını belirtir. Raporu açık tutarak 10a’daki deneyi önce aynı listeyle, sonra yeni bir listeyle tekrarla.
 
 ### Bölüm ödevi
 
 Etiket listesi eşit içerikli yeni nesne olsun. Sonra yeni kanala geçip cevap gelmeden bağlantıyı kes. Hangi gözlem için hangi aracı kullanırsın?
 
 <details>
-<summary>Çözüm yolu ve kabul ölçütü</summary>
+<summary>Örnek çözüm ve beklenen sonuç</summary>
 
-Liste için derleyici raporunda LabelSummary ve Logcat'te applied kaydını karşılaştır. Kanal için bekleyip Disconnected durumunu ve geri bağlanınca güncel kanalın yanıtını gözle. Log adedi kare süresini ölçmez.
+Liste için derleyici raporundaki `LabelSummary` kaydını Logcat’teki `LabelSummary applied` satırlarıyla karşılaştır. Kanal deneyinde bağlantı kesilince **Disconnected** yazdığını, yeniden bağlanınca seçili kanaldan yanıt geldiğini doğrula. Kaç kayıt oluştuğu, bir karenin kaç milisaniyede çizildiğini göstermez.
 
 </details>
 

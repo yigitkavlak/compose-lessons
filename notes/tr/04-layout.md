@@ -1,16 +1,16 @@
-# 04 · Ekranın ölçülmesi, yerleşimi ve çizimi
+# 04 · Öğeler nasıl ölçülür, yerleştirilir ve çizilir?
 
 [İçindekiler](README.md) · [English](../en/04-layout.md)
 
-Bir profil satırını tasarlarken önce ebeveyn-çocuk ilişkisini çiz. Ebeveyn her çocuğa izin verilen minimum/maksimum genişlik ve yüksekliği iletir. Çocuk bu aralıkta bir boyut bildirir. Ebeveyn kendi boyutunu seçer ve çocuğu yerleştirir. dp yoğunluktan bağımsız tasarım ölçüsüdür. Özel ölçüm kodunun aldığı boyutlar pikseldir.
+Bir profil satırını tasarlarken önce hangi bileşenin hangisini içerdiğini çiz. Üst bileşen, her alt öğeye alabileceği en küçük ve en büyük genişlik ile yüksekliği bildirir. Alt öğe bu sınırlar içinde ölçülür. Üst bileşen de kendi boyutunu belirler ve alt öğeyi yerleştirir. Tasarımda yoğunluktan bağımsız birim (`dp`) kullanılır. Özel ölçüm kodunda boyutlar piksel cinsindendir.
 
-Arrangement, ana eksende çocukların arasındaki alanı düzenler. Alignment diğer eksende çocuğun yerini belirleyebilir. Box çocukları üst üste yerleştirir. Görsel olarak aynı görünen iki düğmenin etkileşim alanları farklı olabilir: zincirde padding'i hangi modifier'ın sardığını ve kullanılan ebeveyn kapsamını incele.
+`Arrangement` ana eksende öğeler arasındaki boşluğu düzenler. `Alignment` öğelerin nasıl hizalanacağını belirler. `Box` içinde öğeler üst üste durabilir. Görünüşleri aynı olan iki düğmenin dokunma alanları farklı olabilir. Nedenini anlamak için `clickable` ile `padding` sırasına bak.
 
 <a id="lesson-07a"></a>
 
 ## 07a · Bir karenin aşamaları
 
-Composition hangi içeriğin var olduğunu belirler. Layout boyutu ölçer ve konumu seçer. Draw pikselleri boyar. Durumun okunduğu aşama, değişikliğin yeniden gerektirdiği işi etkiler.
+Compose önce hangi öğelerin görüneceğini belirler (*composition*). Ardından onları ölçer ve yerleştirir (*layout*), son olarak da pikselleri çizer (*draw*). Bir durum değeri değiştiğinde hangi işin tekrarlanacağı, o değerin hangi aşamada okunduğuna bağlıdır.
 
 [FramePhases.kt](../../app/src/main/java/dev/lessons/compose/layout/FramePhases.kt)
 
@@ -38,9 +38,9 @@ fun FramePhases() {
 **Tahmin et** — Yalnızca renk değişirken kutunun ölçüsünü tekrar bulmak gerekir mi?
 
 <details>
-<summary>Cevabı ve gerekçeyi aç</summary>
+<summary>Cevabı ve gerekçesini göster</summary>
 
-Bu örnekte renk drawBehind çalışırken okunur. Renk yazımı çizimi geçersiz kılar. Boyut ise size için composition sırasında okunur ve farklı ölçü gerektirebilir.
+Bu örnekte `drawBehind` rengi çizim sırasında okur. Rengi değiştirmek için kutuyu yeniden ölçmek gerekmez. Boyut ise `size` çağrısına verilirken okunur. Boyutu değiştirirsen kutunun yeniden ölçülmesi gerekebilir.
 
 </details>
 
@@ -48,7 +48,7 @@ Bu örnekte renk drawBehind çalışırken okunur. Renk yazımı çizimi geçers
 
 ## 07b · Row, Column ve Box ile profil
 
-Row avatarı ve metin grubunu yan yana dizer. Column ad ve rolü alt alta koyar. Box içindeki rozet, avatarın üstünde bağımsız hizalanabilir.
+`Row` profil resmini ve metin grubunu yan yana dizer. `Column` adı ve görevi alt alta yerleştirir. `Box` ise rozeti profil resminin üzerine yerleştirmeyi sağlar.
 
 [ProfileLayout.kt](../../app/src/main/java/dev/lessons/compose/layout/ProfileLayout.kt)
 
@@ -69,14 +69,14 @@ fun ProfileLayout() {
 }
 ```
 
-**Cihazda dene** — Rozeti taşı. Hangi kardeşlerin yerinde kaldığını gözle. Hiyerarşiyi üç kutu olarak çiz.
+**Cihazda dene** — Rozeti taşı. Profil resmiyle metnin konumu da değişiyor mu? `Row`, `Column` ve `Box` öğelerinin hangilerinin iç içe olduğunu çiz.
 
-**Tahmin et** — Rozetin align çağrısını neden dış Row'a taşıyamıyoruz?
+**Tahmin et** — Rozetin hizasını neden dıştaki Row içinde belirleyemiyoruz?
 
 <details>
-<summary>Cevabı ve gerekçeyi aç</summary>
+<summary>Cevabı ve gerekçesini göster</summary>
 
-BoxScope.align çocuğu kutunun iki ekseninde konumlandırır. Row'un hizalama kuralı farklıdır. Tüm avatarı hizalamak ile içindeki rozeti taşımak farklı ebeveynlerin işidir.
+`BoxScope.align`, rozeti kutunun içindeki iki eksende hizalar. Dıştaki `Row` ise profil resmini yanındaki metne göre hizalar. Rozeti resmin içinde taşımak için hizalamayı `Box` içindeki rozete vermelisin.
 
 </details>
 
@@ -84,7 +84,7 @@ BoxScope.align çocuğu kutunun iki ekseninde konumlandırır. Row'un hizalama k
 
 ## 07c · Modifier sırası ve dokunma alanı
 
-Bir modifier zincirini dıştan içe oku. clickable önce yazılırsa içteki padding'i sarar. Padding önce yazılırsa renkli kenarın bir bölümü tıklamanın dışında kalır.
+`Modifier` zincirini dıştan içe doğru oku. Önce `clickable` gelirse `padding` ile eklenen boşluk da dokunma alanına girer. Önce `padding` gelirse bu boşluk dokunma alanının dışında kalır.
 
 [TouchTargets.kt](../../app/src/main/java/dev/lessons/compose/layout/TouchTargets.kt)
 
@@ -107,17 +107,17 @@ fun TouchTargets() {
 **Tahmin et** — Merkez her iki örnekte de çalışırken dış kenarda ne olur?
 
 <details>
-<summary>Cevabı ve gerekçeyi aç</summary>
+<summary>Cevabı ve gerekçesini göster</summary>
 
-Dış kenarda yalnızca ilk sayaç artar. Örnekte iç hedefe en az 48 dp yükseklik ayrıldığı için küçük hedeflerin otomatik genişletilmesi sonucu maskelemez.
+Renkli dış kenara dokunduğunda yalnızca ilk sayaç artar. Örnekte içteki dokunma alanı en az 48 dp yüksekliğindedir. Böylece küçük dokunma alanlarının otomatik olarak genişletilmesi iki örnek arasındaki farkı gizlemez.
 
 </details>
 
 <a id="lesson-07d"></a>
 
-## 07d · Kısıtlı genişlikte weight
+## 07d · Dar bir satırda genişliği paylaştırmak
 
-Row yatay alanda önce ağırlıksız çocukları ölçer. Ağırlıklı başlık, fiyattan sonra kalan payı alır. maxLines ve ellipsis metni bu paya sığdırır.
+`Row` önce ağırlık verilmemiş öğeleri ölçer. İkinci satırda önce fiyata yer ayrılır, başlık kalan genişliği alır. `maxLines` başlığı tek satırla sınırlar. `TextOverflow.Ellipsis` sığmayan metnin sonuna üç nokta koyar.
 
 [WeightedWidth.kt](../../app/src/main/java/dev/lessons/compose/layout/WeightedWidth.kt)
 
@@ -137,14 +137,14 @@ fun WeightedWidth() {
 }
 ```
 
-**Cihazda dene** — İki satırı dar genişlikte ve büyük yazı boyutuyla karşılaştır. Fiyat görünürken başlığın sonuna bak.
+**Cihazda dene** — Önizlemeyi daraltıp yazı boyutunu büyüt. Her iki satırda da fiyat okunabiliyor mu? Uzun başlığın nasıl kısaldığına bak.
 
 **Tahmin et** — Sadece maxLines = 1 vermek neden fiyat için yer ayırmaz?
 
 <details>
-<summary>Cevabı ve gerekçeyi aç</summary>
+<summary>Cevabı ve gerekçesini göster</summary>
 
-Satır sayısı metnin yüksekliğini sınırlar. Ebeveynin yatay alanı nasıl dağıtacağını weight belirler. İkinci satırda ağırlıksız fiyatın ölçüsü önce ayrılır.
+`maxLines` yalnızca satır sayısını sınırlar. Fiyata yer açmak için başlığa `weight(1f)` verilir. Böylece `Row` önce fiyatı ölçer, kalan genişliği başlığa ayırır.
 
 </details>
 
@@ -152,7 +152,7 @@ Satır sayısı metnin yüksekliğini sınırlar. Ebeveynin yatay alanı nasıl 
 
 ## 07p · Dar ekranda bilet seçici · başlangıç
 
-07p içindeki statik satırla başla. Ebeveyne kaydedilebilir bir miktar ekle. Alt satıra miktarı ve değişiklik callback'ini geçir. Less ve More ekle, toplamı altta göster. Preview genişliğini 280 dp yapıp kontrol et.
+07p dersindeki satırla başla. Bilet sayısını üst bileşende sakla. Satıra hem güncel sayıyı hem de sayı değiştiğinde çağrılacak fonksiyonu ver. **Less** ve **More** düğmelerini ekle, toplam tutarı satırın altında göster. Önizlemeyi 280 dp genişlikte kontrol et.
 
 [TicketPractice.kt](../../app/src/main/java/dev/lessons/compose/layout/TicketPractice.kt) · [Ödev ve kabul ölçütleri](../../homework/02-tickets/README.tr.md)
 
@@ -172,7 +172,7 @@ fun TicketPractice() {
 <details>
 <summary>Cevabı aç</summary>
 
-Miktarı kaydetmek yeterli. Toplam ve düğmelerin etkinliği miktardan yeniden hesaplanabilir.
+Yalnızca bilet sayısını saklamak yeterli. Toplam tutarı ve hangi düğmelerin kullanılabileceğini bu sayıdan hesaplayabilirsin.
 
 </details>
 
@@ -180,7 +180,7 @@ Miktarı kaydetmek yeterli. Toplam ve düğmelerin etkinliği miktardan yeniden 
 
 ## 07s · Dar ekranda bilet seçici · çözüm
 
-TicketSolution sayıyı rememberSaveable ile saklar, toplamı quantity × 12 olarak okur. TicketRow mevcut miktarı gösterir ve onQuantityChange ile yeni bir sayı önerir. Ebeveyn güncellenince sayı ve toplam aynı girdiyi kullanır. İki sınırda enabled koşulu kullanıcı eylemini kapatır. Başlıktaki weight kalan eni, maxLines ve ellipsis bu ene sığacak görünümü belirler. Toplamı ayrıca saklarsan bir yazmayı unutmak iki değerin ayrışmasına yeter.
+`TicketSolution` bilet sayısını `rememberSaveable` ile saklar ve toplam tutarı `quantity * 12` işlemiyle hesaplar. `TicketRow` sayıyı gösterir. Kullanıcı bir düğmeye bastığında `onQuantityChange` ile yeni sayıyı bildirir. Bir bilette **Less**, dört bilette **More** devre dışı kalır. `weight` başlığa kalan genişliği ayırır. `maxLines` ve `TextOverflow.Ellipsis` uzun başlığın tek satırda kısaltılmasını sağlar. Toplamı da ayrı bir değişkende saklasaydın her işlemde iki değeri birden güncellemen gerekirdi.
 
 [TicketSolution.kt](../../app/src/main/java/dev/lessons/compose/layout/TicketSolution.kt) · [Çözümlü örnek ve ekran görüntüsü](../../homework/02-tickets/solution.tr.md)
 
@@ -201,18 +201,18 @@ fun TicketSolution() {
 <details>
 <summary>Cevabı aç</summary>
 
-Dönüşte miktar 4, toplam 48 kredidir. Bir azaltma miktarı 3 yapar ve toplam 36 kredi olur.
+Döndürdüğünde yine dört bilet ve 48 kredi görürsün. **Less** düğmesine bir kez basınca üç bilet kalır ve toplam 36 krediye düşer.
 
 </details>
 
 ### Bölüm ödevi
 
-260 dp'lik alana uzun bir ürün adı, sabit bir fiyat ve avatar üstü rozet yerleştir. Yazı boyutunu büyüt, sonra kenara dokun.
+260 dp genişliğinde bir satıra uzun bir ürün adı, fiyat ve üzerinde rozet bulunan bir profil resmi yerleştir. Yazı boyutunu büyüt ve dokunma alanının kenarını dene.
 
 <details>
-<summary>Çözüm yolu ve kabul ölçütü</summary>
+<summary>Örnek çözüm ve beklenen sonuç</summary>
 
-Avatar ve rozet aynı Box içinde kalır. Row içinde başlığa weight ver, fiyatı ağırlıksız bırak. Tıklanacak boşluk clickable'ın içinde kalmalı. Dar alanda fiyat okunmalı ve rozet yalnızca avatarla hareket etmeli.
+Profil resmiyle rozeti aynı `Box` içine koy. `Row` içinde başlığa `weight` ver, fiyata ağırlık verme. Boşluğa da dokunulabilmesi için `clickable`, `padding` öğesinden önce gelmeli. Dar ekranda fiyat okunabilmeli ve profil resmi taşındığında rozet de onunla birlikte hareket etmeli.
 
 </details>
 

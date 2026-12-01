@@ -26,7 +26,7 @@ fun StateOwnership() {
 
 @Composable
 private fun QuantitySelector(quantity: Int, onQuantityChange: (Int) -> Unit) {
-    // Seçici kendi state kopyasını tutmaz; ebeveynin verdiği değeri gösterir.
+    // Seçici, üst bileşenin verdiği miktarı gösterir ve değişiklik isteğini ona bildirir.
     Row(verticalAlignment = Alignment.CenterVertically) {
         Button(enabled = quantity > 1, onClick = { onQuantityChange(quantity - 1) }) { Text("−") }
         Text(" $quantity ")

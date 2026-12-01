@@ -27,7 +27,7 @@ fun ProfileLayout() {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Box(Modifier.size(64.dp).background(Color(0xffd6eee5))) {
                 Text("AK", Modifier.align(Alignment.Center))
-                // align, Box'ın bu çocuğu kendi sınırlarında nereye koyacağını bildirir.
+                // Box, rozeti align ile belirtilen konuma yerleştirir.
                 Text("●", Modifier.align(if (atEnd) Alignment.BottomEnd else Alignment.TopStart))
             }
             Column { Text("Ada Kaya"); Text("Android developer") }

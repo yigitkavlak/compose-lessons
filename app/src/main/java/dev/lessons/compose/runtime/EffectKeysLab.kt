@@ -19,7 +19,7 @@ fun EffectKeysLab() {
         Text("Selected channel: $channel")
         if (visible) {
             LaunchedEffect(channel) {
-                // Anahtar değişince önceki bekleme iptal edilir. Dal kapanınca iş de biter.
+                // Kanal değişince önceki bekleme iptal edilir. Bağlantı kesilince çalışan iş de sona erer.
                 message = "Waiting for $channel"
                 delay(1500)
                 message = "Received from $channel"

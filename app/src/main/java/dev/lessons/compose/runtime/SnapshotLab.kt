@@ -17,7 +17,7 @@ fun SnapshotLab() {
         Button(onClick = {
             val draft = Snapshot.takeMutableSnapshot()
             try {
-                // enter içindeki yazma uygulama anına kadar taslakta kalır.
+                // enter bloğundaki değişiklik, apply çağrısına kadar yalnızca taslakta görünür.
                 val inside = draft.enter { stock += 2; stock }
                 val beforeApply = stock
                 draft.apply().check()

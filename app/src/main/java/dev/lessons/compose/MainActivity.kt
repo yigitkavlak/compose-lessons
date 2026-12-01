@@ -38,7 +38,7 @@ class MainActivity : ComponentActivity() {
             MaterialTheme {
                 var code by rememberSaveable { mutableStateOf(initialCode) }
                 DisposableEffect(Unit) {
-                    // Açık Activity yeni bağlantı aldığında ekrandaki ders de değişir.
+                    // Activity zaten açıksa yeni ders bağlantısı, ekranda gösterilen dersi değiştirir.
                     val listener = Consumer<Intent> { incoming ->
                         if (incoming.action == Intent.ACTION_VIEW) {
                             setIntent(incoming)

@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun LocalCounter(name: String) {
-    // Her çağrı kendi konumunda ayrı bir state nesnesi hatırlar.
+    // Her çağrı kendi konumundaki sayacı saklar. İki sayaç birbirinden bağımsızdır.
     var count by remember { mutableIntStateOf(0) }
     Button(onClick = { count++ }) { Text("$name · $count") }
 }
@@ -36,10 +36,10 @@ fun ProductList(useKeys: Boolean) {
         Button(onClick = { reversed = !reversed }) { Text("Reverse order") }
         LazyColumn(Modifier.fillMaxWidth().height(240.dp)) {
             if (useKeys) {
-                // Kimlik ürünle taşınır; açık detay sıralamada ürünü takip eder.
+                // Sıra değiştiğinde açık kart, sabit kimliği sayesinde aynı ürünün ayrıntılarını gösterir.
                 items(orderedProducts, key = { it.id }) { ProductCard(it) }
             } else {
-                // Varsayılan anahtar konumdur; aynı sıraya başka ürün gelebilir.
+                // Anahtar verilmediğinde satırın konumu kullanılır. Sıra değişince bu konuma başka ürün gelebilir.
                 items(orderedProducts) { ProductCard(it) }
             }
         }

@@ -15,7 +15,7 @@ private class PlainCounter(var value: Int = 0)
 
 @Composable
 fun PlainAndObservable() {
-    // remember nesneyi korur; sıradan bir Kotlin alanına yazmayı izlemez.
+    // remember nesneyi saklar. Sıradan bir Kotlin alanının değiştiğini Compose kendiliğinden algılamaz.
     val plain = remember { PlainCounter() }
     var observed by remember { mutableIntStateOf(0) }
     val plainLabel = "Plain value: ${plain.value}"
@@ -24,7 +24,7 @@ fun PlainAndObservable() {
         Text(plainLabel)
         Text(observedLabel)
         Button(onClick = { plain.value++ }) { Text("Write plain value") }
-        // Bu yazma, yukarıdaki okumayı içeren kapsamın yeniden çalışmasını sağlar.
+        // Gözlemlenen sayı değişince Compose, yukarıdaki etiketleri yeniden hesaplayabilir.
         Button(onClick = { observed++ }) { Text("Write observable value") }
     }
 }

@@ -1,16 +1,16 @@
-# 05 · Liste kimliği ve istek durumları
+# 05 · Listede öğe kimliği ve istek durumları
 
 [İçindekiler](README.md) · [English](../en/05-lists.md)
 
-Üç farklı anahtar sorusunu ayır. items(key) sıralamada hangi öğenin aynı kaldığını söyler. remember(key) bu konumdaki hesabın ne zaman yenileneceğini belirler. LaunchedEffect(key) devam eden işin ne zaman yenisiyle değiştirileceğini tanımlar. Bir ürün kimliği ilkine, arama girdisi ikinciye, istek denemesi üçüncüye örnek olabilir.
+Aynı “anahtar” sözcüğü üç farklı soruya karşılık gelir. `items` için “Liste sıralanınca hangi ürün aynı ürün olarak kalır?” diye sor. `remember(key)` için soru “Saklanan sonucu ne zaman yeniden hesaplamalıyım?” olur. `LaunchedEffect(key)` içinse “Çalışan işi ne zaman iptal edip yenisini başlatmalıyım?” diye düşün. Ürün kimliği, aranan metin ve deneme numarası bu üç kullanıma birer örnektir.
 
-LazyColumn görünür alan için gereken satırları ihtiyaç oldukça hazırlar. Kart her yeniden sıralamada yerel bilgiyi doğru ürüne taşımalıdır. İstek ekranında asıl sorun kimlikten çok hangi durumların geçerli olduğudur. Loading → Failed → Loading → Loaded yolunu çiz. İki bağımsız Boolean kullansaydın hem hata hem başarı dalını aynı anda açabilirdin.
+`LazyColumn` satırları ihtiyaç oldukça oluşturur. Sıralama değiştiğinde açık kartın aynı ürüne ait kalmasını isteriz. İstek ekranında ise hangi görünümlerin aynı anda mümkün olduğunu düşün. İlk denemede yükleme ekranını hata ekranı izler. Yeniden denediğinde yükleme ekranı tekrar görünür, ardından konular listelenir. Hata ile başarıyı iki ayrı `Boolean` değerde tutarsan ikisinin birden doğru olduğu bir duruma izin vermiş olursun.
 
 <a id="lesson-08a"></a>
 
 ## 08a · Listeyi sıraya göre tanımak
 
-LazyColumn ihtiyaç duyulan öğeleri oluşturur. Açık bir key verilmediğinde satırdaki yerel açık/kapalı durumu konuma bağlanabilir.
+`LazyColumn` içinde bir öğeye açıkça anahtar vermezsen Compose, öğeyi listedeki konumuyla tanır. Kartın açık olup olmadığı gibi yerel bilgiler de bu konumla eşleşebilir.
 
 [PositionalList.kt](../../app/src/main/java/dev/lessons/compose/collections/PositionalList.kt) · [SharedExamples.kt](../../app/src/main/java/dev/lessons/compose/SharedExamples.kt)
 
@@ -18,14 +18,14 @@ LazyColumn ihtiyaç duyulan öğeleri oluşturur. Açık bir key verilmediğinde
 items(orderedProducts) { ProductCard(it) }
 ```
 
-**Cihazda dene** — Notebook'u aç, Reverse order'a bas. Açık kalan konuma ve içindeki ürün adına ayrı ayrı bak.
+**Cihazda dene** — **Notebook** kartını aç ve **Reverse order** düğmesine bas. Hangi satır açık kaldı? O satırda şimdi hangi ürün var?
 
 **Tahmin et** — Neden şimdi Bag ayrıntısı görünüyor?
 
 <details>
-<summary>Cevabı ve gerekçeyi aç</summary>
+<summary>Cevabı ve gerekçesini göster</summary>
 
-İlk konum açıktı. Sıralama değişince Bag bu konuma geldi. Gösterilen kimlik yeni ürünündür, açık bayrağı ise aynı sırada kalmıştır.
+Açık olan ilk satırdı. Liste ters çevrilince o sıraya **Bag** geldi. Satır yeni ürünün ayrıntılarını gösteriyor ama açık olma bilgisi ilk sırada kaldı.
 
 </details>
 
@@ -33,7 +33,7 @@ items(orderedProducts) { ProductCard(it) }
 
 ## 08b · Listeyi ürün kimliğiyle tanımak
 
-items içindeki key benzersiz ve sıralama değişse de aynı kalacak bir kimlik üretir. Burada her ürünün Int kimliği vardır.
+`items` çağrısındaki `key` her ürün için benzersiz bir kimlik verir. Ürün başka bir sıraya geçse de kimliği aynı kalır. Bu örnekte anahtar olarak ürünün `Int` türündeki kimliği kullanılır.
 
 [KeyedList.kt](../../app/src/main/java/dev/lessons/compose/collections/KeyedList.kt) · [SharedExamples.kt](../../app/src/main/java/dev/lessons/compose/SharedExamples.kt)
 
@@ -41,14 +41,14 @@ items içindeki key benzersiz ve sıralama değişse de aynı kalacak bir kimlik
 items(orderedProducts, key = { it.id }) { ProductCard(it) }
 ```
 
-**Cihazda dene** — Notebook'u açıp sırayı ters çevir. Son satırdaki kimliği 08a ile karşılaştır.
+**Cihazda dene** — Notebook kartını açıp sırayı ters çevir. Son satırdaki kimliği 08a ile karşılaştır.
 
 **Tahmin et** — Notebook'un adı düzenlenebilseydi adını key olarak kullanır mıydın?
 
 <details>
-<summary>Cevabı ve gerekçeyi aç</summary>
+<summary>Cevabı ve gerekçesini göster</summary>
 
-Sabit id kullan. Yeniden sıralamada Notebook son sıraya taşınır ve açık kalır. Değişen ad ya da yeni indeks aynı öğeyi güvenilir biçimde tanımlamaz.
+Ürünün sabit `id` değerini kullan. **Notebook** son sıraya taşındığında da aynı kimliği taşıdığı için açık kalır. Ürünün adı düzenlenebilir, listedeki sırası da değişebilir.
 
 </details>
 
@@ -56,7 +56,7 @@ Sabit id kullan. Yeniden sıralamada Notebook son sıraya taşınır ve açık k
 
 ## 08c · Yükleme, hata ve yeniden deneme
 
-RequestResult olası ekranları tek bir sealed türünde toplar. when her durum için bir görünüm seçer. Deneme sayısı değiştiğinde LaunchedEffect yeni yerel isteği temsil eder.
+`RequestResult`, isteğin alabileceği durumları tek bir `sealed` türü altında toplar. `when` o anki duruma karşılık gelen içeriği gösterir. Deneme numarası değişince `LaunchedEffect` yeni bir istek başlatır. Bu derste istek cihazda taklit edilir.
 
 [RequestStates.kt](../../app/src/main/java/dev/lessons/compose/collections/RequestStates.kt)
 
@@ -97,25 +97,25 @@ private fun RequestContent(result: RequestResult, retry: () -> Unit) {
 }
 ```
 
-**Cihazda dene** — İlk beklemenin sonunda hatayı gör. Retry'a dokun, Loading üzerinden Layouts ve State konularına geçişi izle. Failed önizlemesini de aç.
+**Cihazda dene** — İlk deneme bittiğinde hata mesajını oku. **Retry** düğmesine bas. Önce yükleme mesajı, ardından **Layouts** ve **State** başlıkları görünmeli. Hata ekranını beklemeden görmek için `Failed` durumunu kullanan önizlemeyi aç.
 
 **Tahmin et** — Neden aynı anda hem hata hem başarı metni gösterilmiyor?
 
 <details>
-<summary>Cevabı ve gerekçeyi aç</summary>
+<summary>Cevabı ve gerekçesini göster</summary>
 
-result tek bir varyant taşır. Retry önce Loading atar, sonra attempt değerini artırır. Yeni iş tamamlanınca Loaded iki konu taşır. İlk hata bu ders için bilinçli olarak üretilir.
+`result` her an tek bir durumu temsil eder. **Retry** düğmesine basınca önce `Loading` atanır, ardından `attempt` artırılır. Yeni deneme tamamlandığında `Loaded` iki konuyu içerir. İlk denemenin hata vermesi bu örneğin bir parçasıdır.
 
 </details>
 
 ### Bölüm ödevi
 
-İki ürünün adı aynı ama id'si farklı olsun. Birini açıp sırayı ters çevir. Ardından veri kaynağı boş liste döndüğünde Loaded ekranını tasarla.
+İki ürüne aynı adı, ancak farklı kimlikler ver. Birini açıp sırayı ters çevir. Ardından veri kaynağı boş liste döndüğünde Loaded ekranını tasarla.
 
 <details>
-<summary>Çözüm yolu ve kabul ölçütü</summary>
+<summary>Örnek çözüm ve beklenen sonuç</summary>
 
-Açık durumu benzersiz id ile eşleştir. Boş Loaded durumunda başarıyla bitmiş isteği açıklayan bir boş mesaj göster. Hata ve yeniden deneme görünümünü gerçekten başarısız olan isteğe ayır.
+Kartın açık olup olmadığını benzersiz ürün kimliğiyle ilişkilendir. İstek başarıyla tamamlanmış ama hiç ürün dönmemişse ekranda bunu belirten bir mesaj göster. Yeniden deneme düğmesini hata durumunda göster.
 
 </details>
 

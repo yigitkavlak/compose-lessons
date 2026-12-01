@@ -21,7 +21,7 @@ fun WeightedWidth() {
         Row { Text(name, maxLines = 1); Text("₺180") }
         Text("Remaining width")
         Row(Modifier.fillMaxWidth()) {
-            // Fiyat ölçüldükten sonra kalan alan ağırlıklı başlığa ayrılır.
+            // Row önce fiyata yer ayırır, kalan genişliği başlığa verir.
             Text(name, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text("₺180")
         }

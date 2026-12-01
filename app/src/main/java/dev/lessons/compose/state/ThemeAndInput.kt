@@ -27,7 +27,7 @@ fun ThemeAndInput() {
 
 @Composable
 private fun NameBadge(name: String, modifier: Modifier = Modifier) {
-    // Çağıranın verdiği modifier kök öğeye uygulanır. Renkler en yakın temadan okunur.
+    // Dışarıdan verilen Modifier, bileşenin köküne uygulanır. Renk en yakın temadan alınır.
     Surface(modifier = modifier, color = MaterialTheme.colorScheme.primaryContainer) {
         Text(name, Modifier.padding(12.dp), style = MaterialTheme.typography.titleLarge)
     }

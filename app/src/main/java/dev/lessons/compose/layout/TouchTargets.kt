@@ -25,7 +25,7 @@ fun TouchTargets() {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("First · $firstCount", Modifier.background(Color(0xffd6eee5))
             .clickable { firstCount++ }.padding(24.dp).sizeIn(minWidth = 112.dp, minHeight = 48.dp))
-        // padding dışarıda kaldığı için yalnızca içteki metin tıklanabilir.
+        // Boşluk dokunma alanının dışında kaldığı için yalnızca iç kısım tıklanabilir.
         Text("Second · $secondCount", Modifier.background(Color(0xffd6eee5))
             .padding(24.dp).clickable { secondCount++ }.sizeIn(minWidth = 112.dp, minHeight = 48.dp))
     }

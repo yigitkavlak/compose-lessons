@@ -15,7 +15,7 @@ import androidx.compose.ui.tooling.preview.Preview
 @Composable
 fun StateLifetime() {
     var temporaryText by remember { mutableStateOf("") }
-    // String, kayıtlı durum mekanizmasıyla geri yüklenebilir.
+    // Android, kaydettiği metni Activity yeniden oluşturulduğunda geri yükleyebilir.
     var savedText by rememberSaveable { mutableStateOf("") }
     Column {
         OutlinedTextField(temporaryText, { temporaryText = it }, label = { Text("remember") })

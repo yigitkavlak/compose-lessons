@@ -15,7 +15,7 @@ import androidx.compose.ui.tooling.preview.Preview
 fun CompilerExample() {
     var isMorning by remember { mutableStateOf(true) }
     Column {
-        // Compiler bu çağrıya Composer bağlamını iletir.
+        // Derleyici, Composer bağlamını bu çağrıya kendiliğinden ekler.
         Message(if (isMorning) "Good morning" else "Good evening")
         Button(onClick = { isMorning = !isMorning }) { Text("Change greeting") }
     }

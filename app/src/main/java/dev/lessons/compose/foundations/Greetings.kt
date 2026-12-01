@@ -9,7 +9,7 @@ import androidx.compose.ui.tooling.preview.Preview
 @Composable
 fun Greetings() {
     Column {
-        // Aynı tanım iki ayrı çağrı yerinde farklı veriyle çalışır.
+        // İki çağrı aynı selamlama fonksiyonuna farklı adlar verir.
         Greeting("Ada")
         Greeting("Can")
     }

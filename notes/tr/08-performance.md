@@ -2,15 +2,15 @@
 
 [İçindekiler](README.md) · [English](../en/08-performance.md)
 
-Bir işaretçi sağa kayarken boyutu sabit kalabilir. Kendi Layout'unda çocuğu bir kez ölç, çıkan Placeable ile yerleştirme bloğunda çalış. x hesabı için ebeveynin genişliğinden çocuğun genişliğini çıkar. placeRelative düzen yönünü hesaba katar. Örnekte fillMaxWidth ve height ile sonlu kısıtlar gelir. Sınırsız genişlikte maxWidth doğrudan ekran boyutu olarak kullanılamaz.
+Bir işaretçi, boyutu değişmeden yer değiştirebilir. Kendi `Layout` bileşeninde işaretçiyi bir kez ölç. Ölçümden dönen `Placeable` nesnesini yerleştirme bloğunda kullan. İşaretçiyi sona hizalamak için alanın genişliğinden işaretçinin genişliğini çıkar. `placeRelative` başlangıç ve son yönlerini yazı yönüne göre yorumlar. Bu örnekte kullanılabilir genişlik ve yükseklik sınırlıdır. Genişlik sınırsız olsaydı `maxWidth` ekran genişliği olarak kullanılamazdı.
 
-Bir optimizasyon iddiasını sınanabilir kıl. “Sayaç dört kez arttı” davranış ölçüsüdür. “Rozet daha az kez uygulandı” belirli bir okuma kapsamı ve bu çalıştırmadaki log ile sınanır. “Kaydırma hızlandı” iddiası ise temsili cihazda aynı etkileşimin kare sürelerini ölçmeyi gerektirir. derivedStateOf sonuç girdiden daha seyrek değişiyorsa anlamlı olabilir, her basit ifadeye eklemek de maliyetlidir.
+“Sayaç dört kez arttı” demek için ekrandaki sayıya bakmak yeterli. “Rozet daha az kez güncellendi” demek için rozetin hangi değeri okuduğuna ve o denemedeki Logcat kayıtlarına bak. “Liste daha akıcı kayıyor” demek içinse aynı kaydırma hareketinin kare sürelerini hedef cihazda ölçmek gerekir. `derivedStateOf`, sonuç girdiden daha seyrek değiştiğinde işe yarayabilir. Her basit hesapta kullanmak ek maliyet getirir.
 
 <a id="lesson-10d"></a>
 
 ## 10d · Ölçüm ve yerleştirmeyi ayır
 
-Özel Layout, çocuğun minimum kısıtlarını gevşeterek Marker'ı kendi boyutunda ölçer. layout bloğunda parent ve child boyutlarından koordinatı hesaplar.
+Bu `Layout`, alt öğenin alabileceği en küçük genişlik ve yüksekliği sıfıra indirir. Böylece **Marker** yazısını, satırın tamamına yayılmaya zorlamadan ölçer. Yerleştirme bloğu işaretçinin konumunu hem satırın hem de yazının boyutuna göre hesaplar.
 
 [PlacementLab.kt](../../app/src/main/java/dev/lessons/compose/runtime/PlacementLab.kt)
 
@@ -34,14 +34,14 @@ fun PlacementLab() {
 }
 ```
 
-**Cihazda dene** — Move marker'a iki kez bas. 300 px genişliğe 60 px bir işaretçi yerleştirildiğini varsay. İki başlangıç koordinatını hesapla.
+**Cihazda dene** — **Move marker** düğmesine iki kez bas. 300 piksel genişliğindeki bir alana 60 piksel genişliğinde bir işaretçi yerleştirdiğini düşün. İki konum için de x koordinatını hesapla.
 
 **Tahmin et** — Yön soldan sağa iken işaretçi hangi x değerlerine gider?
 
 <details>
-<summary>Cevabı ve gerekçeyi aç</summary>
+<summary>Cevabı ve gerekçesini göster</summary>
 
-0 ve 240 px. atEnd.value yerleştirme içinde okunur, bu nedenle bu değişim tek başına çocuğun enini yeniden ölçmeyi gerektirmez. placeRelative başlangıcı düzen yönüne göre yorumlar.
+Soldan sağa yerleşimde x koordinatı 0 veya 240 pikseldir. `atEnd.value` yalnızca yerleştirme bloğunda okunur. Değer değiştiğinde işaretçinin konumu değişir, genişliğini yeniden ölçmek gerekmez. `placeRelative` başlangıç noktasını yazı yönüne göre seçer.
 
 </details>
 
@@ -49,7 +49,7 @@ fun PlacementLab() {
 
 ## 10e · Türetilmiş durum ve eşik
 
-Sayaç her eklemede değişir. Rozetin ihtiyacı yalnızca üç birime ulaşılıp ulaşılmadığıdır. derivedStateOf bu daha seyrek değişen Boolean sonucunu izlenebilir kılar.
+Sayaç her eklemede değişir. Rozetin gösterdiği bilgi ise yalnızca üç birimlik eşiğe ulaşılıp ulaşılmadığıdır. `derivedStateOf` sayesinde rozet bu sorunun doğru/yanlış sonucunu izleyebilir.
 
 [ThresholdLab.kt](../../app/src/main/java/dev/lessons/compose/runtime/ThresholdLab.kt)
 
@@ -81,7 +81,7 @@ private fun ThresholdBadge(ready: State<Boolean>) {
 **Tahmin et** — Üçten dörde geçiş rozeti neden değiştirmez?
 
 <details>
-<summary>Cevabı ve gerekçeyi aç</summary>
+<summary>Cevabı ve gerekçesini göster</summary>
 
 İki sayı da true üretir. Rozet türetilen Boolean'ı, UnitCount ise ham sayıyı okur. Rozet sayıyı da doğrudan okusaydı her sayı değişimine bağımlı olurdu.
 
@@ -89,12 +89,12 @@ private fun ThresholdBadge(ready: State<Boolean>) {
 
 ### Bölüm ödevi
 
-Üç birim yerine beş birim eşiği kullan. 0'dan 6'ya kadar her adımda sayıyı ve rozeti ayrı sütunlara yaz. Sonra Reset'e bas.
+Eşiği üç birimden beş birime çıkar. 0'dan 6'ya kadar her adımda sayıyı ve rozeti ayrı sütunlara yaz. Sonra Reset'e bas.
 
 <details>
-<summary>Çözüm yolu ve kabul ölçütü</summary>
+<summary>Örnek çözüm ve beklenen sonuç</summary>
 
-0–4 için Packing, 5–6 için Ready to ship, sıfırlamada Packing görünmeli. Sayacın altı artışı ile Boolean'ın tek yukarı geçişini ayır. Gözlenen yeniden çalışmaları Logcat ile karşılaştır.
+0–4 birimde **Packing**, 5–6 birimde **Ready to ship** görünmeli. Sayacı sıfırlayınca rozet yeniden **Packing** göstermeli. Altı artış boyunca eşik yalnızca bir kez aşılır. Bunu Logcat’te rozet için oluşan kayıtlarla karşılaştır.
 
 </details>
 

@@ -33,12 +33,12 @@ fun CatalogWorkshop() {
     var query by rememberSaveable { mutableStateOf("") }
     var onlyFavorites by rememberSaveable { mutableStateOf(false) }
     var favoriteIds by rememberSaveable { mutableStateOf(intArrayOf()) }
-    // Görünür liste girdilerden hesaplanır. Filtre değişince kaynak ürünler korunur.
+    // Filtre yalnızca hangi ürünlerin gösterileceğini belirler. Kaynak katalog korunur.
     val visible = catalog.filter { it.name.contains(query, ignoreCase = true) &&
             (!onlyFavorites || it.id in favoriteIds) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedTextField(query, { query = it }, label = { Text("Search products") }, singleLine = true)
-        // Etiket ve kutu, erişilebilirlik ağacında tek seçim denetimi oluşturur.
+        // Erişilebilirlik servisleri yazıyı ve kutuyu tek bir onay kutusu olarak algılar.
         Row(
             modifier = Modifier.toggleable(value = onlyFavorites, role = Role.Checkbox) { onlyFavorites = it },
             verticalAlignment = Alignment.CenterVertically
@@ -57,7 +57,7 @@ fun CatalogWorkshop() {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(product.name, Modifier.weight(1f))
                         TextButton(onClick = {
-                            // Yeni dizi ataması izlenir; mevcut diziyi yerinde değiştirmek bildirim üretmez.
+                            // Compose yeni dizi atamasını izler. Aynı dizinin bir elemanını değiştirmek bildirim göndermez.
                             favoriteIds = if (selected) favoriteIds.filter { it != product.id }.toIntArray()
                                 else favoriteIds + product.id
                         }) { Text(if (selected) "Unfavorite" else "Favorite") }

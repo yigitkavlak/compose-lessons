@@ -25,7 +25,7 @@ private fun FixedHeading() { Text("Lap count") }
 
 @Composable
 private fun CounterValue(count: State<Int>) {
-    // State burada okunur. Değişiklik bu okumanın kapsamını geçersiz kılabilir.
+    // Sayı burada okunur. Değer değiştiğinde Compose bu kapsamı yeniden çalıştırabilir.
     Text("Completed laps: ${count.value}")
 }
 

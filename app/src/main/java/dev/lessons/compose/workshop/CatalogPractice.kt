@@ -9,8 +9,8 @@ import androidx.compose.ui.tooling.preview.Preview
 @Composable
 fun CatalogPractice() {
     val products = listOf("Notebook", "Pen", "Bag")
-    // Alıştırma: arama alanını ekle, sonra görünür ürünleri sorgudan hesapla.
-    // Favori seçimini ürünle ilişkilendir. Son favori kaldırılınca filtreyi ekranda tut.
+    // Arama alanını ekle. Gösterilecek ürünleri arama metnine göre belirle.
+    // Favorileri ürün kimliğine göre sakla. Son favori kaldırılsa bile filtreye erişilebilmeli.
     Column {
         products.forEach { name -> Text(name) }
     }

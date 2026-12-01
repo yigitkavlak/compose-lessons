@@ -42,7 +42,7 @@ class CatalogWorkshopTest {
 
     @Test
     fun removingLastFavoriteKeepsFilterAccessible() {
-        // Tek ürünü aratarak hangi Favorite düğmesine basıldığını belirginleştir.
+        // Aramayı tek ürünle sınırla ki test o ürüne ait Favorite düğmesine bassın.
         val search = compose.onNode(hasSetTextAction())
         search.performTextReplacement("Notebook")
         compose.onNodeWithText("Favorite").performClick()

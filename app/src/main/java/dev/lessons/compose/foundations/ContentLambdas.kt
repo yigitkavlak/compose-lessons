@@ -31,7 +31,7 @@ private fun TitledCard(title: String, content: @Composable () -> Unit) {
     Card {
         Column(Modifier.padding(12.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium)
-            // Çağıranın verdiği içerik bu konumda composition'a katılır.
+            // Kart, kendisine verilen içeriği burada, başlığın altında gösterir.
             content()
         }
     }

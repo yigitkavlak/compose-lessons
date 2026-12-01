@@ -17,7 +17,7 @@ fun ConditionalCounter() {
     var showCounter by remember { mutableStateOf(true) }
     Column {
         Button(onClick = { showCounter = !showCounter }) { Text("Show or hide upper counter") }
-        // Koşul false olduğunda bu çağrının remember kaydı unutulur.
+        // Üst sayaç kaldırılınca Compose, bu çağrı için remember ile sakladığı değeri unutur.
         if (showCounter) LocalCounter("Upper")
         LocalCounter("Lower")
     }

@@ -24,7 +24,7 @@ class ReadingListViewModel : ViewModel() {
     val completedTopics = completed.asStateFlow()
 
     fun toggle(topic: String) {
-        // Yeni küme iki ekrana da aynı güncel durumu yayınlar.
+        // Yeni küme yayımlandığında liste ve ayrıntı ekranı aynı güncel bilgiyi görür.
         completed.update { if (topic in it) it - topic else it + topic }
     }
 }
@@ -32,7 +32,7 @@ class ReadingListViewModel : ViewModel() {
 @Composable
 fun ReadingList() {
     val model: ReadingListViewModel = viewModel()
-    // Ekran aktifken akış toplanır; iki görünüm de aynı sahibin verisini okur.
+    // Ekran etkinken değişiklikler izlenir. Liste ve ayrıntı ekranı aynı veriyi kullanır.
     val completed by model.completedTopics.collectAsStateWithLifecycle()
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     val topic = selected

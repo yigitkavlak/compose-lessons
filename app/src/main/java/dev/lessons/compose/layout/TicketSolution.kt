@@ -21,7 +21,7 @@ fun TicketSolution() {
     var quantity by rememberSaveable { mutableIntStateOf(1) }
     Column {
         TicketRow(quantity) { quantity = it }
-        // Toplam, aynı state okumasından türetilir. İkinci bir kayıt gerektirmez.
+        // Toplam tutar bilet sayısından hesaplanır. Ayrıca saklanması gerekmez.
         Text("Total: ${quantity * 12} credits")
     }
 }
@@ -29,7 +29,7 @@ fun TicketSolution() {
 @Composable
 private fun TicketRow(quantity: Int, onQuantityChange: (Int) -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        // Row, ağırlıksız düğme ve sayıyı ölçtükten sonra kalanı başlığa verir.
+        // Row önce düğmeleri ve bilet sayısını ölçer. Başlığa kalan genişliği verir.
         Text("Evening ticket for the city museum", Modifier.weight(1f),
             maxLines = 1, overflow = TextOverflow.Ellipsis)
         TextButton(enabled = quantity > 1, onClick = { onQuantityChange(quantity - 1) }) { Text("Less") }

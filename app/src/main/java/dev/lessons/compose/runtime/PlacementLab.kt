@@ -21,10 +21,10 @@ fun PlacementLab() {
             content = { Text("Marker", Modifier.background(Color(0xffbee8dc))) },
             modifier = Modifier.fillMaxWidth().height(64.dp).background(Color.LightGray)
         ) { children, constraints ->
-            // Çocuk, ebeveynin sabit genişliğini devralmadan kendi boyutunda ölçülür.
+            // En küçük genişlik ve yükseklik sıfır olunca işaretçi kendi boyutunda ölçülebilir.
             val marker = children.single().measure(constraints.copy(minWidth = 0, minHeight = 0))
             layout(constraints.maxWidth, constraints.maxHeight) {
-                // State yalnızca yerleştirmede okunur. Ölçülen çocuk yeniden konumlanır.
+                // Konumu belirleyen değer yalnızca yerleştirme sırasında okunur. İşaretçinin boyutu değişmez.
                 val x = if (atEnd.value) constraints.maxWidth - marker.width else 0
                 marker.placeRelative(x, (constraints.maxHeight - marker.height) / 2)
             }

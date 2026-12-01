@@ -4,19 +4,19 @@
 
 [CatalogWorkshop.kt](../../app/src/main/java/dev/lessons/compose/workshop/CatalogWorkshop.kt) · [09 ▶](../../.run/09-CatalogWorkshop.run.xml)
 
-CatalogWorkshop önce adı sorguya uyanları ve gerekiyorsa favori olanları seçer. Boş sonuç kaynak kataloğu değiştirmez. Row.toggleable hem etiketin hem kutunun tek seçim denetimi olarak davranmasını sağlar. UI testleri büyük/küçük harf, boş arama sonucu, son favoriden kurtulma davranışlarını sınar. Döndürmeyi ayrıca cihazda dene. Filtre kapandığında liste hâlâ boşsa kaynak veriyi mi yoksa görünür sonucu mu değiştirdiğini incele.
+`CatalogWorkshop`, adı aranan metinle eşleşen ürünleri gösterir. Favori filtresi açıksa bu ürünler arasından yalnızca favorilerde olanları seçer. Sonuç listesinin boşalması kaynak kataloğu değiştirmez. `Row.toggleable` sayesinde satırdaki yazı ve kutu tek bir onay kutusu gibi davranır. Arayüz testleri aramanın büyük/küçük harfe duyarsız olduğunu ve kullanıcının boş sonuçtan çıkabildiğini denetler. Cihazı döndürmeyi ayrıca dene. Filtreyi kapattığında ürünler geri gelmiyorsa kaynak listeyi yanlışlıkla değiştirip değiştirmediğine bak.
 
 ## Emülatörde karşılaştır
 
-PEN araması yalnızca Pen gösterir. Bulunmayan bir sorguyu temizlemek üç ürünü geri getirir. Notebook'u favoriye al, filtrele ve son favoriyi kaldır: boş mesaj görünür, filtre çalışır. Filtreyi kapatınca üç ürün geri gelir. Dolu sorgu ve favori seçiliyken ekranı döndür, ikisinin de korunduğunu doğrula.
+Arama alanına **PEN** yazınca yalnızca **Pen** görünmeli. Hiçbir ürünle eşleşmeyen bir metin yazıp alanı temizlediğinde üç ürün de geri gelmeli. **Notebook** ürününü favorilere ekle, favori filtresini aç ve ürünü favorilerden çıkar. Boş liste mesajı görünmeli, filtre kullanılabilir durumda kalmalı. Filtreyi kapatınca üç ürün de geri gelmeli. Son olarak arama alanı doluyken ve bir ürün favorilerdeyken cihazı döndür. Hem metin hem de favori seçimi korunmalı.
 
-![Son favori kaldırıldı. Boş mesajın üzerinde filtreye hâlâ erişilebiliyor.](../../screenshots/empty-catalog.png)
+![Son ürün favorilerden çıkarıldıktan sonra da filtre, boş liste mesajının üzerinde görünür.](../../screenshots/empty-catalog.png)
 
-Son favori kaldırıldı. Boş mesajın üzerinde filtreye hâlâ erişilebiliyor.
+Son ürün favorilerden çıkarıldıktan sonra da filtre, boş liste mesajının üzerinde görünür.
 
 ## Kendi uygulamanı test et
 
-Bağlı cihazla proje kökünden aşağıdaki komutu çalıştır. Başlangıç sürümü üzerinde testler önce başarısız olur. Hem arama hem son favori senaryosunu tamamladığında ikisi de geçmelidir.
+Bir cihaz veya emülatör bağlıyken aşağıdaki komutu projenin ana klasöründe çalıştır. Başlangıç dosyasında arama ve favoriler henüz uygulanmadığı için testler başarısız olur. İki özelliği de eklediğinde her iki test de geçmeli.
 
 ```sh
 ./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.catalogTarget=practice

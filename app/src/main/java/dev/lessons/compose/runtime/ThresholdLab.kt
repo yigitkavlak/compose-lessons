@@ -11,7 +11,7 @@ import android.util.Log
 @Composable
 fun ThresholdLab() {
     val units = remember { mutableIntStateOf(0) }
-    // Bağımlılık units'tir. Eşik sonucu aynı kaldıkça rozet aynı değeri okur.
+    // Rozet yalnızca eşiğe ulaşılıp ulaşılmadığını izler. Sayı değişse de sonuç aynı kalabilir.
     val ready = remember { derivedStateOf { units.intValue >= 3 } }
     Column {
         Button(onClick = { units.intValue++ }) { Text("Add unit") }

@@ -1,5 +1,7 @@
 # Learn Compose in Android Studio
 
+**Course notes** · [Türkçe ders notları](notes/tr/README.md) · [English course notes](notes/en/README.md)
+
 Start here if you have never written a composable. Your first milestone is to change one line and see it on a device. By the last exercise you will build and test a searchable catalog using an editable starter. The compiler and runtime labs come after that exercise.
 
 ## Get your first change on screen

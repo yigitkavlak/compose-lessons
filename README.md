@@ -1,5 +1,7 @@
 # Jetpack Compose Lessons
 
+**Course notes** · [Türkçe ders notları](notes/tr/README.md) · [English course notes](notes/en/README.md)
+
 **New to Compose? Begin with [the self-study path](LEARN.md) and run 00 · Start here: your first screen.**
 
 Explore 28 runnable lessons and exercises. Each example has a Kotlin file, a Compose preview, an Android Studio run configuration and an entry in the app. Inline comments explain Compose internals in Turkish.

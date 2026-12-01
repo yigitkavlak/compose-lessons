@@ -1,0 +1,4 @@
+<resources>
+    <string name="favorite_star" translatable="false">★</string>
+    <string name="add_favorite">Add favorite</string>
+</resources>

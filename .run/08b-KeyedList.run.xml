@@ -1,0 +1,8 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="08b · List identity by product" type="AndroidRunConfigurationType" factoryName="Android App">
+    <module name="ComposeLessons.app.main" />
+    <option name="MODE" value="deepLink" />
+    <option name="DEEP_LINK" value="composelessons://lesson/08b" />
+    <method v="2"><option name="Android.Gradle.BeforeRunTask" enabled="true" /></method>
+  </configuration>
+</component>

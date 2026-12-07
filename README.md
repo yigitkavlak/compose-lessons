@@ -9,7 +9,7 @@ Start with **00 · Start here: your first screen**. By the catalog workshop you 
 | Build a feature from a starter | [Ödevler ve cevap anahtarları](homework/README.tr.md) | [Assignments and answer keys](homework/README.md) |
 | Diagnose an unexpected result | [Deney ve hata ayıklama rehberi](notes/tr/debugging.md) | [Experiment and debugging guide](notes/en/debugging.md) |
 
-For a live workshop, open the [Turkish overview slides](teaching/Compose-Ozet.html) and [instructor workbook](teaching/Instructor-Workbook.html). For setup and the catalog grading commands, use the [self-study guide](LEARN.md).
+For a live workshop, open the [Turkish overview slides](teaching/Compose-Ozet.html), [instructor workbook](teaching/Instructor-Workbook.html), and [UI rendering participant handout](teaching/UI-Rendering-Workshop.html). For setup and the catalog grading commands, use the [self-study guide](LEARN.md).
 
 ## Getting started
 
@@ -82,7 +82,9 @@ See [SharedExamples.kt](app/src/main/java/dev/lessons/compose/SharedExamples.kt)
 
 Use the standalone Turkish overview to introduce the model, then return to the English examples. Open **Notes** (N in the Turkish deck) for the speaking prompt, question, answer and matching lesson. Each app lesson and offline guide page includes its own prediction and answer. The guide can be read directly from `guide/index.html`; launching an emulator from the desktop page requires the local server.
 
-For the final exercise, give students the acceptance criteria before opening CatalogWorkshop.kt:
+After the layout examples, run the [10-minute music card challenge](teaching/UI-Rendering-Workshop.html#music-card). Select [**Kartı Puanla**](teaching/UI-Rendering-Workshop.html#compare) in Android Studio to render the card and open the score and red diff. The [instructor flow](teaching/Instructor-Workbook.html#ui-rendering) covers setup and the debrief.
+
+For the follow-up catalog exercise, give students the acceptance criteria before opening CatalogWorkshop.kt:
 
 1. With an empty search, all three products appear. Favorite Notebook and enable the filter. Only Notebook remains.
 2. Remove that last favorite. The empty message appears and the filter remains accessible.

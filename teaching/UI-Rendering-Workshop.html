@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compose · Görselden arayüze</title>
+  <style>
+    body { max-width: 860px; margin: auto; padding: 32px 6%; background: #faf7ef; color: #173432; font: 18px/1.6 system-ui; }
+    h1, h2 { font-family: Georgia, serif; line-height: 1.15; }
+    a { color: #15654c; overflow-wrap: anywhere; }
+    article { border-top: 1px solid #92ad9e; padding: 22px 0; }
+    .exercise { display: flex; flex-wrap: wrap; gap: 24px; align-items: start; }
+    .exercise > div { flex: 1 1 300px; }
+    figure { flex: 1 1 300px; margin: 0; }
+    img { display: block; max-width: 100%; height: auto; }
+    figcaption { font-size: .9em; }
+    pre { overflow-x: auto; padding: 12px; background: #e9eee8; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Görselden arayüze: Compose atölyesi</h1>
+  <p>Projeyi Android Studio’da açıp Gradle senkronizasyonunu tamamlayın. Başlangıç dosyasını açın ve <strong>Split</strong> görünümünde <strong>Compose Preview</strong>’u çalıştırın.</p>
+
+  <article id="music-card">
+    <h2>Mini müzik kartı · 10 dk</h2>
+    <div class="exercise">
+      <div>
+        <p>Başlangıç: <a href="../app/src/main/java/dev/lessons/compose/workshop/cards/MusicCardPractice.kt">MusicCardPractice.kt</a>. Sadece <code>MusicCardPractice()</code> fonksiyonunu düzenleyin.</p>
+        <ol>
+          <li>Solda renkli albüm kapağı, ortada <strong>Night Drive</strong> ve <strong>Northbound</strong>, sağda oynat simgesi olsun.</li>
+          <li>Altta %40 dolu bir ilerleme çubuğu ve <strong>1:12 / 3:00</strong> yazısı gösterin. Kart statik; oynat simgesinin çalışması gerekmiyor.</li>
+          <li>İpucu: <code>Row</code> ile üst sırayı, <code>Column</code> ile dikey akışı kurun. Başlık grubuna <code>weight</code> vererek oynat simgesine yer bırakabilirsiniz.</li>
+        </ol>
+      </div>
+      <figure>
+        <a href="../app/src/main/java/dev/lessons/compose/workshop/cards/music-card.png"><img src="../app/src/main/java/dev/lessons/compose/workshop/cards/music-card.png" width="840" height="336" alt="Lacivert müzik kartı: mint renkli kapak, Night Drive başlığı, oynat simgesi ve ilerleme çubuğu"></a>
+        <figcaption><a href="../app/src/main/java/dev/lessons/compose/workshop/cards/music-card.png">Referans PNG’yi aç</a></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article id="weather-card">
+    <h2>Hava durumu kartı · 5–8 dk</h2>
+    <div class="exercise">
+      <div>
+        <p>Başlangıç: <a href="../app/src/main/java/dev/lessons/compose/workshop/cards/WeatherCardPractice.kt">WeatherCardPractice.kt</a>. Sol tarafa şehir, sıcaklık ve açıklamayı; sağ üst köşeye <strong>RAIN</strong> rozetini yerleştirin.</p>
+        <p>Ölçüler ve renkler Kotlin dosyasındaki yorumlarda. Run: <strong>Hava Durumu Kartını Puanla</strong>.</p>
+      </div>
+      <figure>
+        <a href="../app/src/main/java/dev/lessons/compose/workshop/cards/weather-card.png"><img src="../app/src/main/java/dev/lessons/compose/workshop/cards/weather-card.png" width="840" height="336" alt="Istanbul, 18 derece, Light rain ve RAIN rozeti"></a>
+      </figure>
+    </div>
+  </article>
+
+  <article id="delivery-card">
+    <h2>Kargo durum kartı · 5–8 dk</h2>
+    <div class="exercise">
+      <div>
+        <p>Başlangıç: <a href="../app/src/main/java/dev/lessons/compose/workshop/cards/DeliveryCardPractice.kt">DeliveryCardPractice.kt</a>. Solda ok, ortada kargo bilgileri ve sağda <strong>ON THE WAY</strong> etiketi olsun.</p>
+        <p>Ölçüler ve renkler Kotlin dosyasındaki yorumlarda. Run: <strong>Kargo Kartını Puanla</strong>.</p>
+      </div>
+      <figure>
+        <a href="../app/src/main/java/dev/lessons/compose/workshop/cards/delivery-card.png"><img src="../app/src/main/java/dev/lessons/compose/workshop/cards/delivery-card.png" width="840" height="252" alt="Parcel #204, Arrives Tuesday ve ON THE WAY etiketi"></a>
+      </figure>
+    </div>
+  </article>
+
+  <article id="compare">
+    <h2>Kartı Puanla</h2>
+    <p>Kodunuzu kaydedin. Android Studio’nun Run listesinden kartınıza uygun seçeneği çalıştırın: müzik için <strong>Kartı Puanla</strong>, diğerleri için yukarıda belirtilen seçenek. Tarayıcıda referans, sizin kartınız ve kırmızı fark görseli açılır. Skor Run konsolunda da görünür.</p>
+    <p>RGB kanallarının her birinde en fazla 8 birim fark olan pikseller eşleşmiş sayılır. Kırmızı alanlar bu toleransı aşan piksellerdir. Boyutlar farklıysa puan hesaplanmaz; Preview ayarlarını değiştirmeyin.</p>
+    <p>Arka plan çok yer kapladığı için yüksek bir yüzde eksik bir öğeyi gizleyebilir. Skorun yanında fark görselinde kartın içeriğini ve hizasını da kontrol edin.</p>
+  </article>
+
+  <article id="review">
+    <h2>İkili inceleme · 2 dk</h2>
+    <p>Önizlemelerinizi karşılaştırın. Her kişi bir yerleşim kararını açıklasın; birlikte referanstan fark edilen bir ayrıntıyı ve onu değiştirecek Kotlin satırını bulun.</p>
+  </article>
+
+  <article id="catalog">
+    <h2>Atölye sonrası · Favori kataloğu</h2>
+    <p><a href="../homework/03-catalog/README.tr.md">09p katalog alıştırması</a> ile devam edin. Favori filtresi açıkken son favoriyi çıkarın: boş durum görünmeli, filtre erişilebilir kalmalı ve filtreyi kapatınca ürünler geri gelmeli.</p>
+  </article>
+</main>
+</body>
+</html>

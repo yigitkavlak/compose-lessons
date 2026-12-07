@@ -1,0 +1,452 @@
+[
+  {
+    "slide": "sxml",
+    "id": "xml",
+    "title": "How Android turns XML into a screen",
+    "section": "Why Jetpack Compose?",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/slides/XmlTree.kt",
+    "run": "S03 · How Android turns XML into a screen"
+  },
+  {
+    "slide": "s01a",
+    "id": "01a",
+    "title": "Imperative updates change existing Views",
+    "section": "Why Jetpack Compose?",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/foundations/XmlFavorite.kt",
+    "run": "S04 · Imperative updates change existing Views"
+  },
+  {
+    "slide": "s01b",
+    "id": "01b",
+    "title": "Declarative UI describes each state",
+    "section": "Why Jetpack Compose?",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/foundations/ComposeFavorite.kt",
+    "run": "S05 · Declarative UI describes each state"
+  },
+  {
+    "slide": "sentry",
+    "id": "00",
+    "title": "Where does Compose start?",
+    "section": "Core Building Blocks",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/foundations/FirstScreen.kt",
+    "run": "S06 · Where does Compose start?"
+  },
+  {
+    "slide": "s02a",
+    "id": "02a",
+    "title": "What makes a function composable?",
+    "section": "Core Building Blocks",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/foundations/Greetings.kt",
+    "run": "S07 · What makes a function composable?"
+  },
+  {
+    "slide": "stree",
+    "id": "tree",
+    "title": "How calls become a tree",
+    "section": "Core Building Blocks",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/slides/FavoriteTree.kt",
+    "run": "S08 · How calls become a tree"
+  },
+  {
+    "slide": "s02b",
+    "id": "02b",
+    "title": "What runs now and what runs on a tap?",
+    "section": "Core Building Blocks",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/foundations/ContentLambdas.kt",
+    "run": "S09 · What runs now and what runs on a tap?"
+  },
+  {
+    "slide": "s03",
+    "id": "03",
+    "title": "How Compose finds the same call again",
+    "section": "Core Building Blocks",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/composition/CompilerExample.kt",
+    "run": "S10 · How Compose finds the same call again"
+  },
+  {
+    "slide": "s07b",
+    "id": "07b",
+    "title": "Standard layouts · Column, Row and Box",
+    "section": "Core Building Blocks",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/layout/ProfileLayout.kt",
+    "run": "S11 · Standard layouts · Column, Row and Box"
+  },
+  {
+    "slide": "saxes",
+    "id": "axes",
+    "title": "How do children share a row?",
+    "section": "Core Building Blocks",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/slides/RowAxes.kt",
+    "run": "S12 · How do children share a row?"
+  },
+  {
+    "slide": "s07d",
+    "id": "07d",
+    "title": "Distribute the remaining space",
+    "section": "Core Building Blocks",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/layout/WeightedWidth.kt",
+    "run": "S13 · Distribute the remaining space"
+  },
+  {
+    "slide": "s07e",
+    "id": "07e",
+    "title": "Adapt to the space a parent offers",
+    "section": "Core Building Blocks",
+    "extra": true,
+    "source": "app/src/main/java/dev/lessons/compose/layout/AvailableWidth.kt",
+    "run": "S14 · Adapt to the space a parent offers"
+  },
+  {
+    "slide": "sconstraints",
+    "id": "constraints",
+    "title": "ConstraintLayout links sibling positions",
+    "section": "Core Building Blocks",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/slides/AnchoredPrice.kt",
+    "run": "S15 · ConstraintLayout links sibling positions"
+  },
+  {
+    "slide": "scontrols",
+    "id": "controls",
+    "title": "Text, buttons and editable fields",
+    "section": "Core Building Blocks",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/slides/ProductInput.kt",
+    "run": "S16 · Text, buttons and editable fields"
+  },
+  {
+    "slide": "s07c",
+    "id": "07c",
+    "title": "Modifier order changes the bounds",
+    "section": "Core Building Blocks",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/layout/TouchTargets.kt",
+    "run": "S17 · Modifier order changes the bounds"
+  },
+  {
+    "slide": "s07f",
+    "id": "07f",
+    "title": "Trace constraints from parent to child",
+    "section": "Core Building Blocks",
+    "extra": true,
+    "source": "app/src/main/java/dev/lessons/compose/layout/SizeConstraints.kt",
+    "run": "S18 · Trace constraints from parent to child"
+  },
+  {
+    "slide": "spaint",
+    "id": "paint",
+    "title": "Background and padding have an order",
+    "section": "Core Building Blocks",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/slides/PaintOrder.kt",
+    "run": "S19 · Background and padding have an order"
+  },
+  {
+    "slide": "scard",
+    "id": "card",
+    "title": "A reusable product card",
+    "section": "Core Building Blocks",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/slides/ReusableCard.kt",
+    "run": "S20 · A reusable product card"
+  },
+  {
+    "slide": "svisible",
+    "id": "visible",
+    "title": "Trendyol extensions · onFirstVisible",
+    "section": "Core Building Blocks",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/slides/FirstVisibility.kt",
+    "run": "S21 · Trendyol extensions · onFirstVisible"
+  },
+  {
+    "slide": "smemory",
+    "id": "memory",
+    "title": "What changes when you tap?",
+    "section": "State & Recomposition Basics",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/slides/RememberCount.kt",
+    "run": "S22 · What changes when you tap?"
+  },
+  {
+    "slide": "s05a",
+    "id": "05a",
+    "title": "Remembering and observing are separate jobs",
+    "section": "State & Recomposition Basics",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/composition/PlainAndObservable.kt",
+    "run": "S23 · Remembering and observing are separate jobs"
+  },
+  {
+    "slide": "s06a",
+    "id": "06a",
+    "title": "Choose a lifetime for each value",
+    "section": "State & Recomposition Basics",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/state/StateLifetime.kt",
+    "run": "S24 · Choose a lifetime for each value"
+  },
+  {
+    "slide": "s06g",
+    "id": "06g",
+    "title": "A changed key resets a remembered value",
+    "section": "State & Recomposition Basics",
+    "extra": true,
+    "source": "app/src/main/java/dev/lessons/compose/state/KeyedDraft.kt",
+    "run": "S25 · A changed key resets a remembered value"
+  },
+  {
+    "slide": "s06b",
+    "id": "06b",
+    "title": "State hoisting · stateful parent, stateless child",
+    "section": "State & Recomposition Basics",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/state/StateOwnership.kt",
+    "run": "S26 · State hoisting · stateful parent, stateless child"
+  },
+  {
+    "slide": "s09",
+    "id": "09",
+    "title": "Build a recoverable empty state",
+    "section": "State & Recomposition Basics",
+    "extra": true,
+    "source": "app/src/main/java/dev/lessons/compose/workshop/CatalogWorkshop.kt",
+    "run": "S27 · Build a recoverable empty state"
+  },
+  {
+    "slide": "s07a",
+    "id": "07a",
+    "title": "Composition → Layout → Drawing",
+    "section": "State & Recomposition Basics",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/layout/FramePhases.kt",
+    "run": "S28 · Composition → Layout → Drawing"
+  },
+  {
+    "slide": "s05",
+    "id": "05",
+    "title": "What triggers recomposition?",
+    "section": "State & Recomposition Basics",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/composition/StateReads.kt",
+    "run": "S29 · What triggers recomposition?"
+  },
+  {
+    "slide": "s10b",
+    "id": "10b",
+    "title": "A snapshot can stage a change",
+    "section": "State & Recomposition Basics",
+    "extra": true,
+    "source": "app/src/main/java/dev/lessons/compose/runtime/SnapshotLab.kt",
+    "run": "S30 · A snapshot can stage a change"
+  },
+  {
+    "slide": "s10a",
+    "id": "skip",
+    "title": "Can Compose reuse a child?",
+    "section": "State & Recomposition Basics",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/slides/SkipHeading.kt",
+    "run": "S31 · Can Compose reuse a child?"
+  },
+  {
+    "slide": "s10e",
+    "id": "10e",
+    "title": "Observe the threshold a badge needs",
+    "section": "State & Recomposition Basics",
+    "extra": true,
+    "source": "app/src/main/java/dev/lessons/compose/runtime/ThresholdLab.kt",
+    "run": "S32 · Observe the threshold a badge needs"
+  },
+  {
+    "slide": "slife",
+    "id": "life",
+    "title": "Enter → recompose → leave",
+    "section": "Composable Lifecycle & Side Effects",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/slides/CallLifetime.kt",
+    "run": "S33 · Enter → recompose → leave"
+  },
+  {
+    "slide": "s04b",
+    "id": "04b",
+    "title": "What survives when a call leaves?",
+    "section": "Composable Lifecycle & Side Effects",
+    "extra": true,
+    "source": "app/src/main/java/dev/lessons/compose/composition/ConditionalCounter.kt",
+    "run": "S34 · What survives when a call leaves?"
+  },
+  {
+    "slide": "s08b",
+    "id": "08b",
+    "title": "Which row owns the expanded details?",
+    "section": "Composable Lifecycle & Side Effects",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/SharedExamples.kt",
+    "run": "S35 · Which row owns the expanded details?"
+  },
+  {
+    "slide": "s10c",
+    "id": "10c",
+    "title": "When should work restart?",
+    "section": "Composable Lifecycle & Side Effects",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/runtime/EffectKeysLab.kt",
+    "run": "S36 · When should work restart?"
+  },
+  {
+    "slide": "s10c1",
+    "id": "10c1",
+    "title": "DisposableEffect registers and cleans up a listener",
+    "section": "Composable Lifecycle & Side Effects",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/runtime/ListenerLifetime.kt",
+    "run": "S37 · DisposableEffect registers and cleans up a listener"
+  },
+  {
+    "slide": "spublish",
+    "id": "publish",
+    "title": "SideEffect publishes applied state",
+    "section": "Composable Lifecycle & Side Effects",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/slides/PublishTier.kt",
+    "run": "S38 · SideEffect publishes applied state"
+  },
+  {
+    "slide": "s10c2",
+    "id": "10c2",
+    "title": "Start a coroutine from a user event",
+    "section": "Composable Lifecycle & Side Effects",
+    "extra": true,
+    "source": "app/src/main/java/dev/lessons/compose/runtime/EventCoroutine.kt",
+    "run": "S39 · Start a coroutine from a user event"
+  },
+  {
+    "slide": "stheme",
+    "id": "theme",
+    "title": "MaterialTheme and custom design tokens",
+    "section": "Theming & Design System Basics",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/slides/DesignTokens.kt",
+    "run": "S40 · MaterialTheme and custom design tokens"
+  },
+  {
+    "slide": "slocal",
+    "id": "06f",
+    "title": "CompositionLocal supplies values to a subtree",
+    "section": "Theming & Design System Basics",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/state/LocalReadingStyle.kt",
+    "run": "S41 · CompositionLocal supplies values to a subtree"
+  },
+  {
+    "slide": "slocale",
+    "id": "locale",
+    "title": "GetTextWithLocaleUseCase and localized labels",
+    "section": "Theming & Design System Basics",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/slides/LocalizedTitle.kt",
+    "run": "S42 · GetTextWithLocaleUseCase and localized labels"
+  },
+  {
+    "slide": "sdirection",
+    "id": "direction",
+    "title": "LocalLayoutDirection controls placement",
+    "section": "RTL (Right-to-Left) Rendering",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/slides/DirectionScope.kt",
+    "run": "S43 · LocalLayoutDirection controls placement"
+  },
+  {
+    "slide": "slogical",
+    "id": "logical",
+    "title": "Start and End follow reading direction",
+    "section": "RTL (Right-to-Left) Rendering",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/slides/LogicalEdges.kt",
+    "run": "S44 · Start and End follow reading direction"
+  },
+  {
+    "slide": "sicons",
+    "id": "icons",
+    "title": "Mirror directional icons once",
+    "section": "RTL (Right-to-Left) Rendering",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/slides/DirectionalIcons.kt",
+    "run": "S45 · Mirror directional icons once"
+  },
+  {
+    "slide": "sbidi",
+    "id": "bidi",
+    "title": "BiDi text, numbers and prices",
+    "section": "RTL (Right-to-Left) Rendering",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/slides/MixedPrice.kt",
+    "run": "S46 · BiDi text, numbers and prices"
+  },
+  {
+    "slide": "srtlcheck",
+    "id": "rtlcheck",
+    "title": "Preview and verify RTL",
+    "section": "RTL (Right-to-Left) Rendering",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/slides/RtlComparison.kt",
+    "run": "S47 · Preview and verify RTL"
+  },
+  {
+    "slide": "spreview",
+    "id": "preview",
+    "title": "@Preview renders a specific UI state",
+    "section": "Tooling & Previews",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/slides/TitlePreviewLab.kt",
+    "run": "S48 · @Preview renders a specific UI state"
+  },
+  {
+    "slide": "sprovider",
+    "id": "provider",
+    "title": "PreviewParameterProvider supplies sample data",
+    "section": "Tooling & Previews",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/slides/PreviewSamples.kt",
+    "run": "S49 · PreviewParameterProvider supplies sample data"
+  },
+  {
+    "slide": "smulti",
+    "id": "multi",
+    "title": "Multi-preview annotations reuse configurations",
+    "section": "Tooling & Previews",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/slides/PreviewVariants.kt",
+    "run": "S50 · Multi-preview annotations reuse configurations"
+  },
+  {
+    "slide": "sinspect",
+    "id": "inspect",
+    "title": "Which part of the screen updated?",
+    "section": "Tooling & Previews",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/slides/InspectUpdates.kt",
+    "run": "S51 · Which part of the screen updated?"
+  },
+  {
+    "slide": "finish",
+    "id": "09p",
+    "title": "Build and test the catalog",
+    "section": "Practice",
+    "extra": false,
+    "source": "app/src/main/java/dev/lessons/compose/workshop/CatalogPractice.kt",
+    "run": "S52 · Build and test the catalog"
+  }
+]

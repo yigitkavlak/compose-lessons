@@ -16,6 +16,7 @@ android {
     buildFeatures { compose = true }
 }
 dependencies {
+    implementation("androidx.constraintlayout:constraintlayout-compose:1.1.1")
     implementation("androidx.compose.material3:material3-android:1.4.0")
     androidTestImplementation("androidx.compose.ui:ui-test-junit4:1.9.5")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")

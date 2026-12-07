@@ -1,8 +1,8 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="06b · State ownership" type="AndroidRunConfigurationType" factoryName="Android App">
+  <configuration default="false" name="S26 · State hoisting · stateful parent, stateless child" type="AndroidRunConfigurationType" factoryName="Android App">
     <module name="ComposeLessons.app.main" />
     <option name="MODE" value="deepLink" />
-    <option name="DEEP_LINK" value="composelessons://lesson/06b" />
+    <option name="DEEP_LINK" value="composelessons://lesson/06b?route=all" />
     <method v="2"><option name="Android.Gradle.BeforeRunTask" enabled="true" /></method>
   </configuration>
 </component>

@@ -1,8 +1,8 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="01b · Declarative favorites" type="AndroidRunConfigurationType" factoryName="Android App">
+  <configuration default="false" name="S05 · Declarative UI describes each state" type="AndroidRunConfigurationType" factoryName="Android App">
     <module name="ComposeLessons.app.main" />
     <option name="MODE" value="deepLink" />
-    <option name="DEEP_LINK" value="composelessons://lesson/01b" />
+    <option name="DEEP_LINK" value="composelessons://lesson/01b?route=all" />
     <method v="2"><option name="Android.Gradle.BeforeRunTask" enabled="true" /></method>
   </configuration>
 </component>

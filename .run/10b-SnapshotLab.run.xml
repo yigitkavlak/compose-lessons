@@ -1,8 +1,8 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="10b · Snapshot isolation" type="AndroidRunConfigurationType" factoryName="Android App">
+  <configuration default="false" name="S30 · A snapshot can stage a change" type="AndroidRunConfigurationType" factoryName="Android App">
     <module name="ComposeLessons.app.main" />
     <option name="MODE" value="deepLink" />
-    <option name="DEEP_LINK" value="composelessons://lesson/10b" />
+    <option name="DEEP_LINK" value="composelessons://lesson/10b?route=all" />
     <method v="2"><option name="Android.Gradle.BeforeRunTask" enabled="true" /></method>
   </configuration>
 </component>

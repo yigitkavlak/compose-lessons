@@ -3,6 +3,8 @@ package dev.lessons.compose.state
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -17,8 +19,13 @@ import androidx.compose.ui.tooling.preview.Preview
 @Composable
 fun StateOwnership() {
     var quantity by rememberSaveable { mutableIntStateOf(1) }
+    var accept by rememberSaveable { mutableStateOf(true) }
     Column {
-        QuantitySelector(quantity) { quantity = it }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Checkbox(accept, { accept = it })
+            Text("Accept changes")
+        }
+        QuantitySelector(quantity) { if (accept) quantity = it }
         Text("Order quantity · $quantity")
         TextButton(onClick = { quantity = 1 }) { Text("Reset") }
     }

@@ -1,0 +1,8 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="S22 · What changes when you tap?" type="AndroidRunConfigurationType" factoryName="Android App">
+    <module name="ComposeLessons.app.main" />
+    <option name="MODE" value="deepLink" />
+    <option name="DEEP_LINK" value="composelessons://lesson/memory?route=all" />
+    <method v="2"><option name="Android.Gradle.BeforeRunTask" enabled="true" /></method>
+  </configuration>
+</component>

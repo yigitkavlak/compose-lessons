@@ -84,8 +84,8 @@ val checkpoints = mapOf(
         "Color is read inside drawBehind. Changing it invalidates drawing. Size is read during composition and changing it can require measurement and placement."
     ),
     "07b" to Checkpoint(
-        "What happens if you move the badge alignment to the outer Row?",
-        "BoxScope.align positions a child inside its Box. Row uses a different alignment contract; outer alignment positions the whole avatar relative to its neighbor."
+        "Which parent positions the star in Example?",
+        "The star is a direct child of Box. Its align modifier selects a position within that Box."
     ),
     "07c" to Checkpoint(
         "Which counter responds when you tap the outer colored padding?",

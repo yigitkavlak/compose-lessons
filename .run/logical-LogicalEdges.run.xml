@@ -1,0 +1,8 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="S44 · Start and End follow reading direction" type="AndroidRunConfigurationType" factoryName="Android App">
+    <module name="ComposeLessons.app.main" />
+    <option name="MODE" value="deepLink" />
+    <option name="DEEP_LINK" value="composelessons://lesson/logical?route=all" />
+    <method v="2"><option name="Android.Gradle.BeforeRunTask" enabled="true" /></method>
+  </configuration>
+</component>

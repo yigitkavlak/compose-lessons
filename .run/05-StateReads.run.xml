@@ -1,8 +1,8 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="05 · State reads and recomposition" type="AndroidRunConfigurationType" factoryName="Android App">
+  <configuration default="false" name="S29 · What triggers recomposition?" type="AndroidRunConfigurationType" factoryName="Android App">
     <module name="ComposeLessons.app.main" />
     <option name="MODE" value="deepLink" />
-    <option name="DEEP_LINK" value="composelessons://lesson/05" />
+    <option name="DEEP_LINK" value="composelessons://lesson/05?route=all" />
     <method v="2"><option name="Android.Gradle.BeforeRunTask" enabled="true" /></method>
   </configuration>
 </component>

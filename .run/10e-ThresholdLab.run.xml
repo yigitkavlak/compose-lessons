@@ -1,8 +1,8 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="10e · Derived state and read scope" type="AndroidRunConfigurationType" factoryName="Android App">
+  <configuration default="false" name="S32 · Observe the threshold a badge needs" type="AndroidRunConfigurationType" factoryName="Android App">
     <module name="ComposeLessons.app.main" />
     <option name="MODE" value="deepLink" />
-    <option name="DEEP_LINK" value="composelessons://lesson/10e" />
+    <option name="DEEP_LINK" value="composelessons://lesson/10e?route=all" />
     <method v="2"><option name="Android.Gradle.BeforeRunTask" enabled="true" /></method>
   </configuration>
 </component>

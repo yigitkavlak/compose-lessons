@@ -2,16 +2,16 @@
 
 **Course notes** · [Türkçe ders notları](notes/tr/README.md) · [English course notes](notes/en/README.md)
 
-Start here if you have never written a composable. Your first milestone is to change one line and see it on a device. By the last exercise you will build and test a searchable catalog using an editable starter. The compiler and runtime labs come after that exercise.
+For the live course, follow the [slide order and Run configurations](teaching/RUN.md). The exercise below starts with the first Kotlin screen. Your first milestone is to change one line and see it on a device. By the last exercise you will build and test a searchable catalog using an editable starter.
 
 ## Get your first change on screen
 
 1. Unzip the project. In Android Studio choose **Open** and select the directory containing `settings.gradle.kts`. Let Gradle sync finish. The first sync needs access to dependency repositories. In SDK Manager install Android SDK Platform 36 if it is missing. Use a compatible Android Studio with AGP 9 support and Gradle JDK 17 or 21.
 2. In **Tools → Device Manager**, create a phone, download a system image for API 24 or newer, and start it. Choose that device in the toolbar. A connected phone with USB debugging also works.
-3. Select **00 · Start here: your first screen** from the run configurations and press the green Run button. If the selector only shows **app**, run that and tap **00** in the lesson list. Look for **Hello, Ada!**
+3. Select **S06 · Where does Compose start?** from the run configurations and press the green Run button. If the selector only shows **app**, run that and tap **Where does Compose start?** in the lesson list. Look for **Hello, Ada!**
 4. Use **Navigate → File** to open [FirstScreen.kt](app/src/main/java/dev/lessons/compose/foundations/FirstScreen.kt). Change the value of `name` to your own name. Run again. The greeting should change and the second line should stay the same.
 5. In the same file choose **Split** or **Design** and build the preview if prompted. Both the device and the preview call FirstScreen. Add another Text inside Column. Move it above the greeting and predict the order before refreshing.
-6. In the app, scroll to the prediction. Say your answer out loud, reveal the explanation and use **Next**. To start any lesson fresh, go back to **All lessons** and open it again.
+6. In the app, scroll to the prediction. Say your answer out loud, reveal the explanation and use **Next**. To start any lesson fresh, tap **Reset**.
 
 **If you see the old text**, check the lesson code on the device, save the Kotlin file and run the matching configuration. **If a target is missing**, wait for the emulator to finish booting and select it. **If Preview is blank**, build the app, inspect the first build error and return to Split. You can run every core exercise without the web guide.
 

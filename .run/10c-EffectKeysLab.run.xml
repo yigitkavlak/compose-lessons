@@ -1,8 +1,8 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="10c · Effect lifetime" type="AndroidRunConfigurationType" factoryName="Android App">
+  <configuration default="false" name="S36 · When should work restart?" type="AndroidRunConfigurationType" factoryName="Android App">
     <module name="ComposeLessons.app.main" />
     <option name="MODE" value="deepLink" />
-    <option name="DEEP_LINK" value="composelessons://lesson/10c" />
+    <option name="DEEP_LINK" value="composelessons://lesson/10c?route=all" />
     <method v="2"><option name="Android.Gradle.BeforeRunTask" enabled="true" /></method>
   </configuration>
 </component>

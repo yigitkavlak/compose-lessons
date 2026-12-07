@@ -1,8 +1,8 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="07a · The phases of a frame" type="AndroidRunConfigurationType" factoryName="Android App">
+  <configuration default="false" name="S28 · Composition → Layout → Drawing" type="AndroidRunConfigurationType" factoryName="Android App">
     <module name="ComposeLessons.app.main" />
     <option name="MODE" value="deepLink" />
-    <option name="DEEP_LINK" value="composelessons://lesson/07a" />
+    <option name="DEEP_LINK" value="composelessons://lesson/07a?route=all" />
     <method v="2"><option name="Android.Gradle.BeforeRunTask" enabled="true" /></method>
   </configuration>
 </component>

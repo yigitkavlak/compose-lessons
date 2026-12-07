@@ -1,6 +1,12 @@
 # Jetpack Compose Lessons
 
-Start with **00 · Start here: your first screen**. By the catalog workshop you will have built a searchable favorites screen, tested its empty state and traced how Compose updates it. The project includes 40 independently runnable lessons. The app and Kotlin identifiers use English. Short Turkish comments explain the implementation.
+[Presentation](teaching/Presentation.html) · [Workshop](teaching/Workshop.html) · [Handbook](teaching/Handbook.html)
+
+Download the repository and open these HTML files locally. GitHub displays the source of HTML files. For live Android controls, launch the local server and open [the workshop](http://127.0.0.1:8766/Workshop.html). Each question links to its slide, handbook entry and Android example. Answers stay in the current browser tab when you switch routes.
+
+Start with [the presentation and Android run guide](teaching/RUN.md). The app follows the same seven sections. Essentials includes 42 runnable steps and All slides includes 50. Both counts include the final catalog. Another 13 exercises remain available under Extra practice. Kotlin identifiers and lesson text use English. Short Turkish comments explain how the examples work.
+
+On macOS, start an emulator and double-click **Start Slides.command**. Alternatively run `python3 run_slides.py`. Use **Open in Studio** to edit a lesson and **Run on emulator** to launch it. For manual runs, select **S03 · How Android turns XML into a screen** to begin.
 
 | Where to start | Türkçe | English |
 |---|---|---|
@@ -9,7 +15,7 @@ Start with **00 · Start here: your first screen**. By the catalog workshop you 
 | Build a feature from a starter | [Ödevler ve cevap anahtarları](homework/README.tr.md) | [Assignments and answer keys](homework/README.md) |
 | Diagnose an unexpected result | [Deney ve hata ayıklama rehberi](notes/tr/debugging.md) | [Experiment and debugging guide](notes/en/debugging.md) |
 
-For a live workshop, open the [Turkish overview slides](teaching/Compose-Ozet.html), [instructor workbook](teaching/Instructor-Workbook.html), and [UI rendering participant handout](teaching/UI-Rendering-Workshop.html). For setup and the catalog grading commands, use the [self-study guide](LEARN.md).
+For additional material, open the [Turkish overview slides](teaching/Compose-Ozet.html), [instructor workbook](teaching/Instructor-Workbook.html), and [UI rendering participant handout](teaching/UI-Rendering-Workshop.html). For setup and the catalog grading commands, use the [self-study guide](LEARN.md).
 
 ## Getting started
 
@@ -17,13 +23,13 @@ For a live workshop, open the [Turkish overview slides](teaching/Compose-Ozet.ht
 2. Start an emulator and select a lesson from the Run menu, or install the entire catalog with `./gradlew :app:installDebug` (use `gradlew.bat` on Windows).
 3. Open **Compose Lessons** to explore on your own. Each screen explains the mechanism, an experiment and its expected result.
 
-## Interactive lesson guide
+## Original self-study guide
 
 Run `python3 lesson_guide.py` with Python 3.9+ and open [the local guide](http://127.0.0.1:8765/). Navigate with the arrow keys. **Run on emulator** opens the installed example through ADB. **Full code** shows its implementation. On Android, **Open on Android** opens the example directly. Rebuild and reinstall after editing the Kotlin source.
 
 The local server listens on loopback port 8765. Set `ANDROID_SERIAL` before starting it if you have multiple devices connected. Press Ctrl+C to stop it.
 
-## Lesson catalog
+## Original lesson IDs for the handbook
 
 | Lesson | Source | Experiment |
 |---|---|---|

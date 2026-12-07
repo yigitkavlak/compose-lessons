@@ -1,8 +1,8 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="06f · Values supplied to a subtree" type="AndroidRunConfigurationType" factoryName="Android App">
+  <configuration default="false" name="S41 · CompositionLocal supplies values to a subtree" type="AndroidRunConfigurationType" factoryName="Android App">
     <module name="ComposeLessons.app.main" />
     <option name="MODE" value="deepLink" />
-    <option name="DEEP_LINK" value="composelessons://lesson/06f" />
+    <option name="DEEP_LINK" value="composelessons://lesson/06f?route=all" />
     <method v="2"><option name="Android.Gradle.BeforeRunTask" enabled="true" /></method>
   </configuration>
 </component>

@@ -1,8 +1,8 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="09p · Build your own catalog" type="AndroidRunConfigurationType" factoryName="Android App">
+  <configuration default="false" name="S52 · Build and test the catalog" type="AndroidRunConfigurationType" factoryName="Android App">
     <module name="ComposeLessons.app.main" />
     <option name="MODE" value="deepLink" />
-    <option name="DEEP_LINK" value="composelessons://lesson/09p" />
+    <option name="DEEP_LINK" value="composelessons://lesson/09p?route=all" />
     <method v="2"><option name="Android.Gradle.BeforeRunTask" enabled="true" /></method>
   </configuration>
 </component>

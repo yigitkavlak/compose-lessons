@@ -1,8 +1,8 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="05a · Remembering and observing" type="AndroidRunConfigurationType" factoryName="Android App">
+  <configuration default="false" name="S23 · Remembering and observing are separate jobs" type="AndroidRunConfigurationType" factoryName="Android App">
     <module name="ComposeLessons.app.main" />
     <option name="MODE" value="deepLink" />
-    <option name="DEEP_LINK" value="composelessons://lesson/05a" />
+    <option name="DEEP_LINK" value="composelessons://lesson/05a?route=all" />
     <method v="2"><option name="Android.Gradle.BeforeRunTask" enabled="true" /></method>
   </configuration>
 </component>

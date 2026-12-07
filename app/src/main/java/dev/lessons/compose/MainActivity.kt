@@ -5,93 +5,117 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.runtime.key
-import androidx.compose.runtime.DisposableEffect
-import androidx.core.util.Consumer
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.core.util.Consumer
+import dev.lessons.compose.workshop.CatalogWorkshop
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val initialCode = intent.data?.lastPathSegment
+        // İlk kompozisyon burada başlar. Ders değiştiğinde aynı içerik güncellenir.
         setContent {
-            MaterialTheme {
-                var code by rememberSaveable { mutableStateOf(initialCode) }
-                DisposableEffect(Unit) {
-                    // Activity zaten açıksa yeni ders bağlantısı, ekranda gösterilen dersi değiştirir.
-                    val listener = Consumer<Intent> { incoming ->
-                        if (incoming.action == Intent.ACTION_VIEW) {
-                            setIntent(incoming)
-                            code = incoming.data?.lastPathSegment
+            MaterialTheme { CourseScreen(this) }
+        }
+    }
+}
+
+private fun Intent.lessonCode() = data?.takeIf {
+    it.scheme == "composelessons" && it.host == "lesson"
+}?.lastPathSegment
+
+private fun Intent.fullRoute() = data?.takeIf { it.isHierarchical }?.getQueryParameter("route") == "all" ||
+    course.any { it.id == lessonCode() && it.extra }
+
+@Composable
+private fun CourseScreen(activity: MainActivity) {
+    var code by rememberSaveable { mutableStateOf(activity.intent.lessonCode()) }
+    var full by rememberSaveable { mutableStateOf(activity.intent.fullRoute()) }
+    var revision by rememberSaveable { mutableIntStateOf(0) }
+    DisposableEffect(activity) {
+        // Açık uygulamaya yeni bağlantı gelirse aynı ders bile baştan çalışır.
+        val listener = Consumer<Intent> { incoming ->
+            code = incoming.lessonCode()
+            full = incoming.fullRoute()
+            revision++
+        }
+        activity.addOnNewIntentListener(listener)
+        onDispose { activity.removeOnNewIntentListener(listener) }
+    }
+    val route = if (full) course else course.filterNot { it.extra }
+    val current = route.find { it.id == code }
+    val lesson = current?.lesson ?: lessons.find { it.code == code }
+    BackHandler(lesson != null) { code = null }
+    Surface(Modifier.fillMaxSize()) {
+        Column(Modifier.safeDrawingPadding().imePadding().padding(horizontal = 16.dp)) {
+            if (lesson == null) {
+                Text("Compose Lessons", style = MaterialTheme.typography.headlineMedium)
+                Row {
+                    FilterChip(!full, { full = false }, { Text("Essentials") })
+                    Spacer(Modifier.width(12.dp))
+                    FilterChip(full, { full = true }, { Text("All slides") })
+                }
+                LazyColumn {
+                    route.forEachIndexed { i, step ->
+                        if (i == 0 || route[i - 1].section != step.section) {
+                            item { Text(step.section, style = MaterialTheme.typography.titleMedium) }
+                        }
+                        item(key = step.id) {
+                            TextButton({ code = step.id }) { Text("${i + 3}. ${step.title}") }
                         }
                     }
-                    addOnNewIntentListener(listener)
-                    onDispose { removeOnNewIntentListener(listener) }
+                    item { Text("Extra practice", style = MaterialTheme.typography.titleMedium) }
+                    items(extras, key = { it.code }) { item ->
+                        TextButton({ code = item.code }) { Text("${item.code} · ${item.title}") }
+                    }
                 }
-                val lesson = lessons.find { it.code == code }
-                BackHandler(lesson != null) { code = null }
-                Surface(Modifier.fillMaxSize()) {
-                    Column(Modifier.safeDrawingPadding().imePadding().padding(16.dp)) {
-                        if (lesson == null) {
-                            Text("Compose Lessons", style = MaterialTheme.typography.headlineMedium)
-                            Text("Start with 00. Edit the example, run it and check your prediction.")
-                            LazyColumn {
-                                items(lessons) { item ->
-                                    TextButton(onClick = { code = item.code }) {
-                                        Text("${item.code}   ${item.title}")
-                                    }
-                                }
-                            }
-                        } else {
-                            TextButton(onClick = { code = null }) { Text("‹ All lessons") }
-                            key(lesson.code) {
-                                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                    Text("${lesson.code} · ${lesson.title}", style = MaterialTheme.typography.headlineSmall)
-                                    Text(lesson.explanation)
-                                    Text(lesson.exercise, color = MaterialTheme.colorScheme.primary)
-                                    HorizontalDivider()
-                                    lesson.example()
-                                    val checkpoint = checkpoints.getValue(lesson.code)
-                                    var showAnswer by rememberSaveable(lesson.code) { mutableStateOf(false) }
-                                    HorizontalDivider()
-                                    Text(checkpoint.question, style = MaterialTheme.typography.titleMedium)
-                                    TextButton(onClick = { showAnswer = !showAnswer }) {
-                                        Text(if (showAnswer) "Hide explanation" else "Check your prediction")
-                                    }
-                                    if (showAnswer) Text(checkpoint.answer)
-                                    val next = lessons.getOrNull(lessons.indexOf(lesson) + 1)
-                                    if (next != null) {
-                                        TextButton(onClick = { code = next.code }) {
-                                            Text("Next · ${next.code} · ${next.title}")
-                                        }
-                                    }
-                                }
-                            }
+            } else {
+                val index = route.indexOf(current)
+                val sequence = if (current == null) extras else route.map { it.lesson }
+                val position = sequence.indexOf(lesson)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    TextButton({ code = null }) { Text("Lessons") }
+                    TextButton({ revision++ }) { Text("Reset") }
+                    TextButton({ code = sequence[position - 1].code }, enabled = position > 0) { Text("Previous") }
+                    TextButton({ code = sequence[position + 1].code }, enabled = position in 0 until sequence.lastIndex) { Text("Next") }
+                }
+                // Yeni dersin yerel durumu ve kaydırma konumu önceki dersten bağımsızdır.
+                key(lesson.code, revision) {
+                    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        if (current != null) {
+                            Text("Slide ${index + 3} / ${route.size + 2} · ${if (full) "All slides" else "Essentials"}")
                         }
+                        Text(current?.title ?: lesson.title, style = MaterialTheme.typography.headlineSmall)
+                        Text(current?.file ?: lesson.code, style = MaterialTheme.typography.labelLarge)
+                        Text(lesson.exercise, color = MaterialTheme.colorScheme.primary)
+                        HorizontalDivider()
+                        if (lesson.code == "09p") {
+                            var solution by rememberSaveable { mutableStateOf(false) }
+                            OutlinedButton({ solution = !solution }) {
+                                Text(if (solution) "Show starter" else "Run reference solution")
+                            }
+                            if (solution) CatalogWorkshop() else lesson.example()
+                        } else lesson.example()
+                        HorizontalDivider()
+                        Text(lesson.explanation)
+                        val check = current?.check ?: checkpoints.getValue(lesson.code)
+                        var answer by rememberSaveable { mutableStateOf(false) }
+                        Text(check.question, style = MaterialTheme.typography.titleMedium)
+                        TextButton({ answer = !answer }) { Text(if (answer) "Hide answer" else "Show answer") }
+                        if (answer) Text(check.answer)
+                        Spacer(Modifier.height(20.dp))
                     }
                 }
             }
         }
     }
 }
-

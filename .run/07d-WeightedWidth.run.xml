@@ -1,8 +1,8 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="07d · Weight in a Row" type="AndroidRunConfigurationType" factoryName="Android App">
+  <configuration default="false" name="S13 · Distribute the remaining space" type="AndroidRunConfigurationType" factoryName="Android App">
     <module name="ComposeLessons.app.main" />
     <option name="MODE" value="deepLink" />
-    <option name="DEEP_LINK" value="composelessons://lesson/07d" />
+    <option name="DEEP_LINK" value="composelessons://lesson/07d?route=all" />
     <method v="2"><option name="Android.Gradle.BeforeRunTask" enabled="true" /></method>
   </configuration>
 </component>

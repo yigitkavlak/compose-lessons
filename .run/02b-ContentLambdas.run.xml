@@ -1,8 +1,8 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="02b · Content and event lambdas" type="AndroidRunConfigurationType" factoryName="Android App">
+  <configuration default="false" name="S09 · What runs now and what runs on a tap?" type="AndroidRunConfigurationType" factoryName="Android App">
     <module name="ComposeLessons.app.main" />
     <option name="MODE" value="deepLink" />
-    <option name="DEEP_LINK" value="composelessons://lesson/02b" />
+    <option name="DEEP_LINK" value="composelessons://lesson/02b?route=all" />
     <method v="2"><option name="Android.Gradle.BeforeRunTask" enabled="true" /></method>
   </configuration>
 </component>

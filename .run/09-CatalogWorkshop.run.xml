@@ -1,8 +1,8 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="09 · Catalog workshop" type="AndroidRunConfigurationType" factoryName="Android App">
+  <configuration default="false" name="S27 · Build a recoverable empty state" type="AndroidRunConfigurationType" factoryName="Android App">
     <module name="ComposeLessons.app.main" />
     <option name="MODE" value="deepLink" />
-    <option name="DEEP_LINK" value="composelessons://lesson/09" />
+    <option name="DEEP_LINK" value="composelessons://lesson/09?route=all" />
     <method v="2"><option name="Android.Gradle.BeforeRunTask" enabled="true" /></method>
   </configuration>
 </component>

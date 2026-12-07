@@ -303,7 +303,7 @@ try{
  }
 }catch{answers={}}
 function saveAnswers(){try{sessionStorage.setItem(storageKey,JSON.stringify(answers))}catch{}}
-route.value=['all','live'].includes(new URLSearchParams(location.search).get('route'))?new URLSearchParams(location.search).get('route'):'short'
+route.value=['all','live','short'].includes(new URLSearchParams(location.search).get('route'))?new URLSearchParams(location.search).get('route'):'live'
 function rebuild(){
  rounds=route.value==='live'?[...liveIds.map(id=>course.find(t=>t.id===id)),...cards]:course.filter(t=>route.value==='all'||!t.extra)
  labs=rounds.filter(t=>t.id!=='build'&&!t.file)
@@ -381,8 +381,9 @@ function progress(){
 }
 function show(){
  const hash=location.hash.slice(1),id=aliases[hash]||hash
- if(course.some(t=>t.id===id&&t.extra)&&route.value==='short'){route.value='all';rebuild()}
- else if(cards.some(t=>t.id===id)&&route.value!=='live'){route.value='live';rebuild()}
+ const known=rounds.some(t=>t.id===id)
+ if(!known&&cards.some(t=>t.id===id)&&route.value!=='live'){route.value='live';rebuild()}
+ else if(!known&&course.some(t=>t.id===id)&&route.value!=='all'){route.value='all';rebuild()}
  index=Math.max(0,rounds.findIndex(t=>t.id===id))
  if(new URLSearchParams(location.search).get('route')!==route.value)history.replaceState(null,'','?route='+route.value+'#'+rounds[index].id)
  navigation(rounds[index])

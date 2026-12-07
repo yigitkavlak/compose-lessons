@@ -4,7 +4,7 @@ Open the project folder in Android Studio. Start a phone emulator. On macOS, dou
 
 Open [Workshop](Workshop.html#xml) from the matching slide or visit [the local workshop](http://127.0.0.1:8766/Workshop.html#xml) while the launcher is running. Predict the result, reveal the answer, then try the change on Android. **Matching slide** and **Handbook** take you back to the same topic. The HTML files also work offline for reading and answering questions. Keep all three in one folder.
 
-Essentials has 41 predictions and a final catalog project. All slides adds eight optional predictions in place. Switching routes keeps your answers in the current browser tab. The reusable card lesson also links to three optional practice designs.
+Essentials has 41 predictions and a final catalog project. All slides adds eight optional predictions in place. Live 45 min keeps seven predictions and adds the three card exercises below. Switching routes keeps your answers in the current browser tab. The reusable card lesson also links to three optional practice designs.
 
 **Run on emulator** builds and installs the debug app on the first click. Save Kotlin edits before clicking again. The launcher rebuilds when source files change. With more than one connected device, set `ANDROID_SERIAL` before launching. The server listens only on this computer.
 
